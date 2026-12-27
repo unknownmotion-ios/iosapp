@@ -21,7 +21,7 @@ Skia/Metal renderer. The editor is the same Kotlin/Compose code across platforms
   AbsentMotion 5.7.1 source at commit `52719de` and applies the Unknown Motion rebrand on top of it.
 - **Not a byte-for-byte clone of the IPA.** Maki Motion 2.2.0 is newer than the public upstream snapshot. Its iOS 2.0–2.2
   additions, Google/Firebase sign-in, Maki-specific effect packs and other fork-only work are not in this tree. See
-  [Reverse-engineering notes](docs/REVERSE_ENGINEERING.md).
+  [Reverse-engineering notes](docs/REVERSE_ENGINEERING.md) and the [Maki Motion delta checklist](docs/MAKIMOTION_DELTA.md).
 - **Not compiled in this workspace.** This workspace is Windows and has no Xcode or iOS build toolchain. The source,
   project metadata and icon generator pass static checks; the iOS build must be run and signed on macOS with Xcode.
 - **Network placeholders.** Old update, community and website hosts were replaced with `unknownmotion.invalid` or

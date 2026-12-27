@@ -1,0 +1,61 @@
+workflows:
+  ios-unsigned:
+    name: iOS unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    inputs:
+      stage:
+        name: Stage
+        description: Run skia once first, then app
+        type: choice
+        options:
+          - skia
+          - app
+        default: skia
+    environment:
+      xcode: 26.6
+      java: 21
+      vars:
+        AM_UNSIGNED: '1'
+        AM_JOBS: '4'
+        HOMEBREW_NO_AUTO_UPDATE: '1'
+    cache:
+      cache_paths:
+        - $CM_BUILD_DIR/third_party/skia
+    scripts:
+      - name: Prepare the tools and submodules
+        script: |
+          set -e
+          command -v ninja >/dev/null || brew install ninja
+          command -v cmake >/dev/null || brew install cmake
+          git submodule sync
+          git submodule update --init --depth 1
+          xcodebuild -version
+          cmake --version | head -n 1
+          java -version
+      - name: Build Skia unless it is cached
+        script: |
+          set -e
+          WANT="$(cat ios/skia.sh ios/skia-args.gn tools/build_skia.sh tools/skia_sync.py tools/skia-patches/*.patch | shasum -a 256 | cut -d ' ' -f 1)"
+          STAMP=third_party/skia/.unknownmotion-stamp
+          if [ "$(cat "$STAMP" 2>/dev/null)" = "$WANT" ]; then
+            echo "Skia comes from the cache"
+          else
+            rm -rf third_party/skia
+            sh ios/skia.sh iphoneos
+            rm -rf third_party/skia/out/ios-device/obj
+            find third_party/skia -name .git -prune -exec rm -rf {} +
+            echo "$WANT" > "$STAMP"
+          fi
+          du -sh third_party/skia
+      - name: Build the app
+        script: |
+          set -e
+          if [ "${{ inputs.stage }}" = skia ]; then echo "Skia only"; exit 0; fi
+          AM_SKIA_LIBS="$PWD/third_party/skia/out/ios-device" sh ios/build.sh iphoneos Release
+          unzip -tq ios/build/UnknownMotion.ipa
+          lipo ios/build/ipa/Payload/UnknownMotion.app/Frameworks/AmApp.framework/AmApp -verify_arch arm64
+          lipo ios/build/ipa/Payload/UnknownMotion.app/Frameworks/AmEngine.framework/AmEngine -verify_arch arm64
+          ls -lh ios/build/UnknownMotion.ipa
+    artifacts:
+      - ios/build/UnknownMotion.ipa

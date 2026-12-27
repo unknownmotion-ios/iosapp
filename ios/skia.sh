@@ -32,6 +32,7 @@ for p in "$ROOT"/tools/skia-patches/*.patch; do
         exit 1
     fi
 done
+sed -i '' 's/"arm64e"/"arm64"/' "$SKIA/gn/skia/BUILD.gn"
 GN="${GN:-$("$ROOT/tools/build_gn.sh" | tail -n 1)}"
 mkdir -p "$OUT"
 { echo "ios_use_simulator = $SIMULATOR"; cat "$ROOT/ios/skia-args.gn"; } > "$OUT/args.gn"

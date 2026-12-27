@@ -56,7 +56,7 @@ cp "$TARGET/lib/UnknownMotion.png" "$ICON"
 cat > "$DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
-Name=UnknownMotion
+Name=Unknown Motion
 Comment=Video and motion graphics editor
 Exec="$TARGET/bin/unknownmotion.sh" %F
 Icon=$ICON
@@ -69,7 +69,7 @@ cat > "$MIME" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-unknownmotion-project">
-    <comment>UnknownMotion project</comment>
+    <comment>Unknown Motion project</comment>
     <glob pattern="*.umproj"/>
     <glob pattern="*.amproj"/>
   </mime-type>

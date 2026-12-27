@@ -39,7 +39,7 @@ android {
     defaultConfig {
         applicationId = if (testCopy) "app.unknownmotion.test" else if (testerBuild) "app.unknownmotion.tester" else "app.unknownmotion"
         if (testCopy) versionNameSuffix = "-test"
-        manifestPlaceholders["appLabel"] = if (testCopy) "UnknownMotion Test" else if (testerBuild) "UnknownMotion Tester" else "UnknownMotion"
+    manifestPlaceholders["appLabel"] = if (testCopy) "Unknown Motion Test" else if (testerBuild) "Unknown Motion Tester" else "Unknown Motion"
         minSdk = 33
         targetSdk = 37
         versionCode = appVersion.getProperty("versionCode").toInt()

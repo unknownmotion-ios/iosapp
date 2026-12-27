@@ -41,7 +41,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>UnknownMotion project</string>
+			<string>Unknown Motion project</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -87,7 +87,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>app.unknownmotion.project</string>
 			<key>UTTypeDescription</key>
-			<string>UnknownMotion project</string>
+			<string>Unknown Motion project</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.zip-archive</string>
@@ -108,7 +108,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>app.unknownmotion.effects</string>
 			<key>UTTypeDescription</key>
-			<string>UnknownMotion effect pack</string>
+			<string>Unknown Motion effect pack</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -127,7 +127,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>app.unknownmotion.backup</string>
 			<key>UTTypeDescription</key>
-			<string>UnknownMotion backup</string>
+			<string>Unknown Motion backup</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>

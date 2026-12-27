@@ -1,6 +1,6 @@
 # Icon sources
 
-Every icon in AbsentMotion is either taken from an open icon set whose licence allows redistribution, or drawn for this
+Every icon in UnknownMotion is either taken from an open icon set whose licence allows redistribution, or drawn for this
 project. Nothing is copied or traced from another app. This file is the single list of where each icon comes from; the
 third-party notices file is generated from it.
 
@@ -14,11 +14,11 @@ third-party notices file is generated from it.
   Discord publishes it, to link to the project's Discord server) and the website download-list platform logos (`android`,
   `googlechrome`, `apple`, `linux`, `ios`).
 - **Material Symbols** (https://github.com/google/material-design-icons, Apache-2.0): none are used.
-- **Own drawing**: made for AbsentMotion from circles, lines, rectangles and arcs; Apache-2.0 like the rest of the code (GPL-3.0 in 5.0 to 5.4.6).
+- **Own drawing**: made for UnknownMotion from circles, lines, rectangles and arcs; Apache-2.0 like the rest of the code (GPL-3.0 in 5.0 to 5.4.6).
 - **Toji Motion logo** (`shared/assets/effect-packs/toji-motion.png`): the modder Toji Motion's own logo, shown only on the tile of
   their effect pack in More Effects to name it; supplied by the project owner for that use.
 - AE Studio, AE Compositor and AE Classic pictures (shared/assets/effect-packs/studio-fx.png, compositor-fx.png, classic-fx.png): each pack's cover effect rendered on the CC0 effect thumbnail photographs listed in THIRD_PARTY_NOTICES.md (section 4, "Effect thumbnail photos").
-- **AE pack icon** (`shared/assets/effect-packs/ae.png`): own drawing made for AbsentMotion from geometric shapes and gradients; Apache-2.0 like the rest of the code.
+- **AE pack icon** (`shared/assets/effect-packs/ae.png`): own drawing made for UnknownMotion from geometric shapes and gradients; Apache-2.0 like the rest of the code.
 - **Object Tracking effect picture** (`shared/assets/effects/thumb/objecttrack.webp` and `android/src/compat/slow-assets/effects/thumb/objecttrack.webp`): frames from "Bear inside Mammoth Lakes Library" by the Mono County Office of Education, public domain, https://commons.wikimedia.org/wiki/File:Bear_inside_Mammoth_Lakes_Library.webm, with the app's own tracker box drawn on it.
 - **Effect thumbnails** are not icons: they are small renders of six CC0 photographs, listed in `THIRD_PARTY_NOTICES.md`
   (section 4, "Effect thumbnail photos").
@@ -29,9 +29,11 @@ strokes depending on the icon). Where the Notes column says "scaled" or "mirrore
 centre or flipped left to right; nothing else about the geometry was changed. "Moved" means shifted to sit inside the icon's
 own viewport (for example a 32 dp speaker). The path strings themselves live in the `*Icons.kt` files.
 
-The launcher icon is an own drawing, made by `tools/icon/make_icon.py` (source of the mark: `tools/icon/mark.svg`). The same
-script draws the rounded app icons (corners at 22% of the size, like the logo inside the app) for Windows, the site, the store
-listing and the README; the macOS and Linux icons keep their own padded frame.
+The Unknown Motion launcher icon is an own drawing made by `tools/icon/make_icon.py`: a white Anton "UM" wordmark over two
+mint motion strokes on deep ink. The source of the mark is `tools/icon/mark.svg`. The same script draws the rounded app icons
+for Windows, the site, the store listing and the README; `ios/icon.py` writes the default, dark and tinted iOS appearances.
+The macOS and Linux icons keep their own padded frame. Anton is used under the SIL Open Font License 1.1, which already sits
+beside the bundled font in `shared/assets/fonts/Anton/OFL.txt`.
 
 ## Counts
 
@@ -51,7 +53,7 @@ listing and the README; the macOS and Linux icons keep their own padded frame.
 | File | What | Source | Licence |
 | --- | --- | --- | --- |
 | `android/src/main/res/drawable/ic_launcher_foreground.xml` | adaptive icon mark | own drawing (`tools/icon/make_icon.py`) | Apache-2.0 (own) |
-| `android/src/main/res/drawable/ic_launcher_background.xml` | flat colour #FF5A36 | own | Apache-2.0 (own) |
+| `android/src/main/res/drawable/ic_launcher_background.xml` | flat colour #0A1120 | own | Apache-2.0 (own) |
 | `tools/icon/mark.svg` | the mark on its background | own drawing | Apache-2.0 (own) |
 
 ## Icons

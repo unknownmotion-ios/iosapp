@@ -8,7 +8,7 @@ template <typename T> static T property(AudioObjectID id, AudioObjectPropertySel
     return AudioObjectGetPropertyData(id, &address, 0, nullptr, &size, &value) == noErr ? value : T{};
 }
 
-extern "C" JNIEXPORT jlong JNICALL Java_app_absentmotion_audio_DeskOutput_deviceLatencyNs(JNIEnv*, jclass) {
+extern "C" JNIEXPORT jlong JNICALL Java_app_unknownmotion_audio_DeskOutput_deviceLatencyNs(JNIEnv*, jclass) {
     AudioObjectID device = property<AudioObjectID>(kAudioObjectSystemObject, kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal);
     Float64 rate = device ? property<Float64>(device, kAudioDevicePropertyNominalSampleRate, kAudioObjectPropertyScopeGlobal) : 0;
     if (rate <= 0) return -1;

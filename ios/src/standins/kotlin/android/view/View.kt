@@ -11,7 +11,7 @@ open class View(val context: Context = Desk.context) {
     var keepScreenOn = false
         set(value) {
             field = value
-            app.absentmotion.ios.Main.post { platform.UIKit.UIApplication.sharedApplication.idleTimerDisabled = value }
+            app.unknownmotion.ios.Main.post { platform.UIKit.UIApplication.sharedApplication.idleTimerDisabled = value }
         }
     var systemGestureExclusionRects: List<android.graphics.Rect> = emptyList()
     open val width: Int get() = 0
@@ -21,7 +21,7 @@ open class View(val context: Context = Desk.context) {
     val isAttachedToWindow: Boolean get() = true
     fun performHapticFeedback(type: Int): Boolean = false
     fun performHapticFeedback(type: Int, flags: Int): Boolean = false
-    fun post(action: Runnable): Boolean { app.absentmotion.ios.Main.post { action.run() }; return true }
+    fun post(action: Runnable): Boolean { app.unknownmotion.ios.Main.post { action.run() }; return true }
     fun postDelayed(action: Runnable, delay: Long): Boolean { android.os.Handler().postDelayed(action, delay); return true }
     fun removeCallbacks(action: Runnable): Boolean = true
     fun invalidate() {}

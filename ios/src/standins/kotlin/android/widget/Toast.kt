@@ -26,6 +26,6 @@ class Toast private constructor(val text: CharSequence, val duration: Int) {
         private var shown = 0
         fun done(toast: Toast) { synchronized(waiting) { if (current.value === toast) current.value = waiting.removeFirstOrNull() } }
         @JvmStatic fun makeText(context: Context?, text: CharSequence, duration: Int) = Toast(text, duration)
-        @JvmStatic fun makeText(context: Context?, id: Int, duration: Int) = Toast(app.absentmotion.ios.Strings.get(id), duration)
+        @JvmStatic fun makeText(context: Context?, id: Int, duration: Int) = Toast(app.unknownmotion.ios.Strings.get(id), duration)
     }
 }

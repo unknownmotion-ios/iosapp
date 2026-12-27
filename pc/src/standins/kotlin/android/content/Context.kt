@@ -1,7 +1,7 @@
 package android.content
 
 import android.net.Uri
-import app.absentmotion.desk.Strings
+import app.unknownmotion.desk.Strings
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
@@ -15,7 +15,7 @@ open class Context {
     open fun getExternalFilesDir(type: String?): File? = Desk.dataDir.resolve("external").resolve(type ?: "").also { it.mkdirs() }
     open fun getDir(name: String, mode: Int): File = Desk.dataDir.resolve("app_$name").also { it.mkdirs() }
     open val applicationContext: Context get() = this
-    open val packageName: String get() = "app.absentmotion"
+    open val packageName: String get() = "app.unknownmotion"
     open val assets: AssetManager get() = AssetManager
     open val contentResolver: ContentResolver get() = ContentResolver
     open val resources: android.content.res.Resources get() = android.content.res.Resources
@@ -57,7 +57,7 @@ open class Context {
 }
 
 object Desk {
-    val dataDir: File get() = (System.getProperty("am.data")?.let(::File) ?: app.absentmotion.desk.DeskOs.dataDir).also { it.mkdirs() }
+    val dataDir: File get() = (System.getProperty("am.data")?.let(::File) ?: app.unknownmotion.desk.DeskOs.dataDir).also { it.mkdirs() }
     val context = Context()
 }
 
@@ -94,7 +94,7 @@ object ContentResolver {
     }
     fun getType(uri: Uri): String? = file(uri)?.let { Desk.mime(it.name) ?: java.net.URLConnection.guessContentTypeFromName(it.name) }
     fun delete(uri: Uri, where: String?, args: Array<String>?): Int = if (file(uri)?.delete() == true) 1 else 0
-    fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): android.database.Cursor? = app.absentmotion.desk.DeskGallery.query(uri, projection, selection, args) ?: fileQuery(uri, projection)
+    fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): android.database.Cursor? = app.unknownmotion.desk.DeskGallery.query(uri, projection, selection, args) ?: fileQuery(uri, projection)
     private fun fileQuery(uri: Uri, projection: Array<String>?): android.database.Cursor? {
         val f = file(uri)?.takeIf { it.isFile } ?: return null
         val columns = projection ?: arrayOf("_display_name", "_size")
@@ -112,7 +112,7 @@ object ContentResolver {
     fun notifyChange(uri: Uri, observer: android.database.ContentObserver?) {}
     fun takePersistableUriPermission(uri: Uri, flags: Int) {}
     internal fun upright(picture: java.awt.image.BufferedImage, tag: Int): java.awt.image.BufferedImage {
-        val (degrees, mirror) = app.absentmotion.model.exifOrientation(tag)
+        val (degrees, mirror) = app.unknownmotion.model.exifOrientation(tag)
         if (degrees == 0 && !mirror) return picture
         val turned = degrees == 90 || degrees == 270
         val out = java.awt.image.BufferedImage(if (turned) picture.height else picture.width, if (turned) picture.width else picture.height, java.awt.image.BufferedImage.TYPE_INT_ARGB)
@@ -130,7 +130,7 @@ object ContentResolver {
         val f = file(uri)?.takeIf { it.isFile } ?: throw java.io.IOException("No thumbnail")
         val side = maxOf(size.width, size.height)
         val video = Desk.mime(f.name)?.startsWith("video/") == true
-        val img = if (video) app.absentmotion.desk.DeskMedia.frame(f, 0, side)
+        val img = if (video) app.unknownmotion.desk.DeskMedia.frame(f, 0, side)
             else android.graphics.BitmapFactory.decodeThumb(f, side)?.let {
                 val scale = minOf(size.width.toFloat() / it.width.coerceAtLeast(1), size.height.toFloat() / it.height.coerceAtLeast(1))
                 val tw = (it.width * scale).toInt().coerceAtLeast(1)

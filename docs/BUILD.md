@@ -1,4 +1,4 @@
-# Building AbsentMotion
+# Building UnknownMotion
 
 From a fresh checkout to a running Android app and the release files. The project is a Kotlin/Compose user interface
 with a C++ engine on top of Skia, which is built from source.
@@ -139,11 +139,11 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
 - **Release signing:** `assembleFossRelease`, `assembleCompatRelease` and `assembleCompat32Release` sign with the key named in a git-ignored `signing.properties` in the project root
   (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); without that file the release APK is left unsigned (`app-<flavour>-release-unsigned.apk`),
   and you sign it yourself with `apksigner`. Debug builds (`assembleFossDebug`) are signed with the debug key for your own phone. Make a release key with
-  `keytool -genkeypair -v -keystore release.jks -alias absentmotion -keyalg RSA -keysize 4096 -validity 10000` and never
+  `keytool -genkeypair -v -keystore release.jks -alias unknownmotion -keyalg RSA -keysize 4096 -validity 10000` and never
   commit it.
 - **The Compatible build (`compat`):** the foss build for Android 8 to 12 (`minSdk = 26`), with the same app id, version and signing key, so a
   phone that later gets Android 13 can install the Latest build over it and keep its projects. It uses the foss sources and assets, links the API 28
-  Skia (CMake option `AM_COMPAT`), and gates the features it leaves out with `Tier` (`shared/kotlin/app/absentmotion/Tier.kt`: every `Feature`
+  Skia (CMake option `AM_COMPAT`), and gates the features it leaves out with `Tier` (`shared/kotlin/app/unknownmotion/Tier.kt`: every `Feature`
   says whether it is in Compatible; left-out ones are shown locked with "Needs Android 13 (Latest version)"). Below Android 13 video export renders
   into its own GPU buffer and copies it into the encoder with OpenGL ES (`encoder_copy.cpp`), because the encoder's input surface cannot always be a
   Vulkan swapchain there; with the OpenGL back end the engine draws into the encoder's surface directly at every Android version. Below Android 9
@@ -154,7 +154,7 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
   `tools/smoke_check.py` and `tools/compat/export_smoke.py` (GIF and MP4) on it and deletes it again.
 - **The 32-bit Compatible build (`compat32`):** the `compat` build for 32-bit ARM (`armeabi-v7a`, `minSdk = 26`), for phones with a 32-bit system
   such as many Android Go phones, on any Android from 8. Same sources, features, app id and key; the updater names its file
-  `AbsentMotion-<version>-compatible-32bit.apk`. CMake links `out/android-arm-compat` when `ANDROID_ABI` is `armeabi-v7a`; the NEON paths of
+  `UnknownMotion-<version>-compatible-32bit.apk`. CMake links `out/android-arm-compat` when `ANDROID_ABI` is `armeabi-v7a`; the NEON paths of
   `absent_bg` and the faster caption library are arm64 only, so 32-bit runs the portable code. Apple silicon cannot run 32-bit ARM, so emulators
   there cannot run it: check it with `tools/api_floor.py --abi armeabi-v7a --min 26` and `tools/apk_check.py`, and test it on a real 32-bit phone.
 - **Drawing back ends:** the engine (`shared/cpp/engine.cpp`) starts Skia's Graphite on Vulkan 1.1. When Vulkan cannot start, or when
@@ -183,9 +183,9 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
   `AM_PACKAGE=<app id>` points the device tools at a debug copy installed under another app id (an `applicationIdSuffix`), so a
   device that has the real app can be tested without touching it.
 - **A test copy beside the real app:** add `-PamTest=true` to any Android build (for example
-  `./gradlew -PamTest=true :app:assembleFossDebug`). The APK is `app.absentmotion.test`, named **AbsentMotion Test**, with `-test` after the
+  `./gradlew -PamTest=true :app:assembleFossDebug`). The APK is `app.unknownmotion.test`, named **UnknownMotion Test**, with `-test` after the
   version. It installs next to the normal app with its own projects and settings, so a test build never touches the real one, and it cannot
-  update itself. Pair it with `AM_PACKAGE=app.absentmotion.test` for the device tools.
+  update itself. Pair it with `AM_PACKAGE=app.unknownmotion.test` for the device tools.
 
 - **Assets in the APK:** the task `packLanguages` (`android/build.gradle.kts`) copies `shared/assets` into the APK without the translated help pages
   and effect names, and adds one gzip pack per language (`assets/langpacks/<tag>.pack`), which the app unpacks the first time that language is
@@ -195,15 +195,15 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
   translated pages outside their pack, or a Compatible APK that carries a 30 fps picture. `tools/effect_thumbs.py` saves every picture again at a
   slightly lower quality when its bytes happen to spell a word that `tools/publish_check.sh` refuses.
 - **Baseline profile:** `android/src/main/baseline-prof.txt` names the app's own classes that run when the app starts, a project opens and the
-  editor is used: one `HSPL<class>*;->**(**)**` rule and one `L<class>*;` rule for each outer class under `app/absentmotion`. The Android
+  editor is used: one `HSPL<class>*;->**(**)**` rule and one `L<class>*;` rule for each outer class under `app/unknownmotion`. The Android
   Gradle plugin merges it with the profiles the libraries bring and puts the result in the APK (`assets/dexopt/baseline.prof`), and the phone
   compiles those methods ahead of time instead of interpreting them (in the background after the first start; it costs about 13 MB of storage
   for compiled code). To refresh the list, install a release build on a rooted emulator, run
-  `adb shell cmd package compile --reset app.absentmotion`, use the app (start it, open a project, play, select a layer, open the panels and the
+  `adb shell cmd package compile --reset app.unknownmotion`, use the app (start it, open a project, play, select a layer, open the panels and the
   **+** menu, export, visit the Home tabs and Settings), save the profile with `adb shell kill -USR1 <pid>` and dump it:
-  `adb shell cmd package dump-profiles --dump-classes-and-methods app.absentmotion` on Android 14 (it prints where it saved the text), or
-  `profman --dump-classes-and-methods --profile-file=/data/misc/profiles/cur/0/app.absentmotion/primary.prof --apk=<base.apk> --dex-location=<base.apk>`
-  on Android 8.1. Write the two rules for every outer class under `app/absentmotion` in the dump. A rule for a class that no longer exists
+  `adb shell cmd package dump-profiles --dump-classes-and-methods app.unknownmotion` on Android 14 (it prints where it saved the text), or
+  `profman --dump-classes-and-methods --profile-file=/data/misc/profiles/cur/0/app.unknownmotion/primary.prof --apk=<base.apk> --dex-location=<base.apk>`
+  on Android 8.1. Write the two rules for every outer class under `app/unknownmotion` in the dump. A rule for a class that no longer exists
   does nothing.
 
 The signing helper uses each APK's manifest minimum Android version and build-tools 37.0.0. `python3 tools/apk_check.py <apk> [<apk> ...]` checks signatures at every supported API through 37, resource-table and native-library packaging, ELF alignment (16 KB pages on arm64 and x86_64, 4 KB on 32-bit ARM), and matching app IDs, versions and certificates across the supplied APKs. Use `--unsigned` for unsigned CI output and `--libraries <folder>` to check only the 16 KB alignment of built `.so` files. Signed APKs must carry the release certificate pinned as `RELEASE_SIGNER` in `UpdateSource.kt`, the key the in-app updater accepts. This validates packaging; installation and runtime testing on emulators and real devices remain necessary.
@@ -227,7 +227,7 @@ The unit test tasks name what the tests read as inputs (the shared assets and te
 `version.properties`), so Gradle runs the tests again when one of those changes and skips them otherwise. A test that reads another file needs
 its own `inputs` line in `android/build.gradle.kts` or `pc/build.gradle.kts`.
 
-`tools/publish_check.sh` also refuses a commit or tag that is not signed as `AbsentMotion <noreply@absentmotion.invalid>` (commits made on
+`tools/publish_check.sh` also refuses a commit or tag that is not signed as `UnknownMotion <noreply@unknownmotion.invalid>` (commits made on
 GitHub's website carry GitHub as committer), an attribution line (`Co-Authored-By:`) in a commit or tag message, a link whose target names a
 refused word, and a file name it cannot read back (a quote, a backslash or a control character).
 
@@ -239,10 +239,10 @@ than 15% slower; run it yourself after any change that adds work per frame), bui
 of every flavour (signed as described in section 6), runs the full `tools/check.sh` against those builds, and then `tools/api_floor.py`,
 `tools/apk_check.py` and `tools/publish_check.sh --apk` on every APK. When a step fails, a bumped version is put back. Results:
 
-- `build/release/AbsentMotion-<version>-foss.apk` (the `foss` flavour; 4.x Play installs update to this file, see below)
-- `build/release/AbsentMotion-<version>-compatible.apk` (the `compat` flavour, Android 8 to 12)
-- `build/release/AbsentMotion-<version>-compatible-32bit.apk` (the `compat32` flavour, phones with a 32-bit system, Android 8 or newer)
-- `build/release/AbsentMotion-<version>-foss-x86_64.apk` and `-compatible-x86_64.apk` (the same two for `x86_64`: Chromebooks with Intel or AMD chips)
+- `build/release/UnknownMotion-<version>-foss.apk` (the `foss` flavour; 4.x Play installs update to this file, see below)
+- `build/release/UnknownMotion-<version>-compatible.apk` (the `compat` flavour, Android 8 to 12)
+- `build/release/UnknownMotion-<version>-compatible-32bit.apk` (the `compat32` flavour, phones with a 32-bit system, Android 8 or newer)
+- `build/release/UnknownMotion-<version>-foss-x86_64.apk` and `-compatible-x86_64.apk` (the same two for `x86_64`: Chromebooks with Intel or AMD chips)
 
 The in-app updater picks the file by flavour and, for `foss` and `compat`, adds `-x86_64` when the device's first ABI (`Build.SUPPORTED_ABIS`)
 is `x86_64`; a release without that file only links to the release page.
@@ -285,7 +285,7 @@ FFamp's H.264 decoder. The app reads, plays, exports and converts media with FFa
     cd pc
     ./gradlew run                    # start the app
     ./gradlew test                   # desktop tests
-    ./gradlew createDistributable    # AbsentMotion.app / the Windows or Linux app folder
+    ./gradlew createDistributable    # UnknownMotion.app / the Windows or Linux app folder
 
 **Linux.** `linux/Dockerfile` is the build machine: Ubuntu 24.04 with Temurin 21.0.13, clang 18, CMake, Ninja, patchelf,
 `dpkg-deb`, Xvfb, Mesa's software Vulkan driver (so the tests also run the Vulkan path) and appimagetool 1.9.1 with the AppImage
@@ -306,10 +306,10 @@ any such checkout through `SKIA_DIR`), and applies the patches in `tools/skia-pa
 source can be read-only when `SKIA_OUT` points elsewhere and the patches are already applied).
 The native library links libstdc++ statically and `linux/native/glibc_compat.c` maps the C23 `strtol` and `scanf` names,
 `fmod` and `arc4random` that Ubuntu 24.04's headers pick to older glibc symbols, so the build needs only glibc 2.35 (Ubuntu
-22.04, Debian 12 or newer). `linux/package.sh` writes `pc/build/linux-release/AbsentMotion-<version>-linux-<arm64|x86_64>.deb`,
+22.04, Debian 12 or newer). `linux/package.sh` writes `pc/build/linux-release/UnknownMotion-<version>-linux-<arm64|x86_64>.deb`,
 `.AppImage` and `.tar.gz` (`linux/README.md` lists what it changes in the Compose `.deb` and what the start script
-`linux/start.sh` and the per-user `linux/install.sh` in the `.tar.gz` do). The `.deb` installs to `/opt/absentmotion`
-with a menu entry and the `.absproj` file type. The packaging tasks always run again, because Compose does not notice
+`linux/start.sh` and the per-user `linux/install.sh` in the `.tar.gz` do). The `.deb` installs to `/opt/unknownmotion`
+with a menu entry and the `.umproj` file type. The packaging tasks always run again, because Compose does not notice
 when only the native library changed. `linux/distro_check.sh` (needs Docker) installs the `.tar.gz` on seven distributions
 and checks that it renders, exports and starts there.
 
@@ -321,16 +321,16 @@ all copy: it copies the build JDK's `java` launcher into the image for a moment,
 the app's own classes go into a per-user archive the JVM writes when the app quits the first time
 (`-XX:+AutoCreateSharedArchive`): on Windows `app-<key>.jsa` in the install folder, named in the app's `jvmArgs` (the key
 is the build time in hex, so every build gets a fresh name, and the app deletes older ones), on Linux in
-`~/.cache/absentmotion` through `linux/start.sh`. A JDK 21 dynamic archive is only made when none exists and is not
+`~/.cache/unknownmotion` through `linux/start.sh`. A JDK 21 dynamic archive is only made when none exists and is not
 rebuilt when it no longer matches, which is why the file name carries the key. A Mac build for a release
 (`-Ptarget=macos-<arch>`) gets the same base archive in its runtime image and no app archive, because the signed app must not be
 written to; `installMac` keeps making its own full archive in the installed copy. The runtime image also carries `jdk.localedata`, so dates use each language's own month names and order, and `jdk.management`, so the AI time and memory checks see the computer's real memory.
 
-**Timing tests.** `AM_TIMING=1 ./gradlew test --tests app.absentmotion.pc.ExportTimingTest` exports a 10-second 1080x1920
+**Timing tests.** `AM_TIMING=1 ./gradlew test --tests app.unknownmotion.pc.ExportTimingTest` exports a 10-second 1080x1920
 scene (a video, a picture and four effects) and prints frames per second for each stage (engine drawing and read-back,
 hand-over to the encoder, colour conversion, the hardware and the software encoder, the whole export) and the export screen's time
 estimate; `AM_TIMING_SECONDS` shortens the scene and `AM_SOFTWARE_RENDER=1` draws on the CPU. `AM_TIMING=1 ./gradlew test
---tests app.absentmotion.pc.FirstProjectTimingTest` opens two new projects from the home screen and prints the time to the
+--tests app.unknownmotion.pc.FirstProjectTimingTest` opens two new projects from the home screen and prints the time to the
 editor's first frame (`AM_TIMING_PRELOAD=off` turns the background start-up preload off, `AM_TIMING_IDLE_MS` sets how long
 the home screen waits first). Without `AM_TIMING` both are skipped.
 
@@ -352,14 +352,14 @@ restart. It saves the open project, closes, replaces itself and opens again. Not
 
 | System | Installed by | What the update installs | How it is applied |
 |---|---|---|---|
-| Windows | the setup (`-windows-x64-setup.exe`) | `AbsentMotion-<v>-windows-x64.ampack` | a copy of the installed `AbsentMotionSetup.exe` runs with `--update`: it unpacks and checks the new version next to the app, waits for the app to close, swaps the folders and opens the app again (`windows/README.md`) |
-| Windows, installed from an MSI (5.4.3 and older) | per-user MSI | from 5.3: `AbsentMotion-<v>-windows-x64-setup.exe`; 5.0.3 to 5.2.3: none, releases no longer carry an MSI | from 5.3 the downloaded setup runs with `--update` and moves the install off Windows Installer; 5.0.3 to 5.2.3 download the setup and open it, and the setup takes over the MSI install |
-| macOS | DMG, app in a user-writable folder | `AbsentMotion-<v>-macos-<arch>-update.zip` (the signed `.app`, made with `ditto -c -k --keepParent`) | the app is unpacked next to the installed one, checked with `codesign --verify`, then a shell script swaps the folders and runs `open` |
-| Linux, user install (`install.sh`) | `.tar.gz` | `AbsentMotion-<v>-linux-<arch>.tar.gz` | the folder `~/.local/opt/absentmotion` is swapped and `install.sh` refreshes the menu entry |
-| Linux AppImage | `.AppImage` | `AbsentMotion-<v>-linux-<arch>.AppImage` | the file is replaced in place |
-| Linux `.deb` | package | `AbsentMotion-<v>-linux-<arch>.deb` | after the app has closed, `pkexec apt-get install -y <file>` asks for the password in the system dialog and the app is started again; without `pkexec` the file is opened for the package installer |
+| Windows | the setup (`-windows-x64-setup.exe`) | `UnknownMotion-<v>-windows-x64.ampack` | a copy of the installed `UnknownMotionSetup.exe` runs with `--update`: it unpacks and checks the new version next to the app, waits for the app to close, swaps the folders and opens the app again (`windows/README.md`) |
+| Windows, installed from an MSI (5.4.3 and older) | per-user MSI | from 5.3: `UnknownMotion-<v>-windows-x64-setup.exe`; 5.0.3 to 5.2.3: none, releases no longer carry an MSI | from 5.3 the downloaded setup runs with `--update` and moves the install off Windows Installer; 5.0.3 to 5.2.3 download the setup and open it, and the setup takes over the MSI install |
+| macOS | DMG, app in a user-writable folder | `UnknownMotion-<v>-macos-<arch>-update.zip` (the signed `.app`, made with `ditto -c -k --keepParent`) | the app is unpacked next to the installed one, checked with `codesign --verify`, then a shell script swaps the folders and runs `open` |
+| Linux, user install (`install.sh`) | `.tar.gz` | `UnknownMotion-<v>-linux-<arch>.tar.gz` | the folder `~/.local/opt/unknownmotion` is swapped and `install.sh` refreshes the menu entry |
+| Linux AppImage | `.AppImage` | `UnknownMotion-<v>-linux-<arch>.AppImage` | the file is replaced in place |
+| Linux `.deb` | package | `UnknownMotion-<v>-linux-<arch>.deb` | after the app has closed, `pkexec apt-get install -y <file>` asks for the password in the system dialog and the app is started again; without `pkexec` the file is opened for the package installer |
 | macOS in a protected folder, Windows without a launcher path | manual | the usual installer, opened for the user | as before (open the file) |
-| Android | APK | `AbsentMotion-<v>-foss.apk` and the other APKs | `PackageInstaller` with `USER_ACTION_NOT_REQUIRED`: no dialog on Android 12+ when the OS allows it, a notification opens the app afterwards |
+| Android | APK | `UnknownMotion-<v>-foss.apk` and the other APKs | `PackageInstaller` with `USER_ACTION_NOT_REQUIRED`: no dialog on Android 12+ when the OS allows it, a notification opens the app afterwards |
 
 The helper scripts are small and live in the app (`DeskUpdateInstall.kt`), so every release carries the updater that installs
 the next one. A release that needs a newer updater sets `minUpdater` in the signed list; older apps then tell the user to

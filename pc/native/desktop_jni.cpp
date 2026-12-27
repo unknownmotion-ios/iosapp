@@ -349,7 +349,7 @@ sk_sp<SkImage> PictureAsStored(sk_sp<SkData> data, bool raw) {
 }
 }
 
-#define JNI(name) Java_app_absentmotion_pc_engine_DesktopNative_##name
+#define JNI(name) Java_app_unknownmotion_pc_engine_DesktopNative_##name
 extern "C" {
 JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM*, void*) {
     setlocale(LC_NUMERIC, "C");

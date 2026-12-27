@@ -1,6 +1,6 @@
 package android.content.res
 
-import app.absentmotion.ios.Strings
+import app.unknownmotion.ios.Strings
 
 object Resources {
     fun getString(id: Int): String = Strings.get(id)

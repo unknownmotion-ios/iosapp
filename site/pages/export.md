@@ -16,14 +16,14 @@ The button turns gray with a reason when the export cannot run: **Not enough sto
 
 | Card | Result | Saved in |
 |---|---|---|
-| **Video** | MP4, MOV, MKV or WebM | Movies/AbsentMotion, or the **Videos and GIFs folder** you chose |
-| **Audio Only** | WAV, FLAC, M4A, OGG or MP3 | Music/AbsentMotion, or the **Sounds folder** you chose |
-| **Project Bundle** | An `.absproj` file with the project and its media | Documents/AbsentMotion, or the **Bundles folder** you chose |
-| **Current Frame as PNG** | One PNG image of the frame at the playhead | Pictures/AbsentMotion |
-| **Current Frame as...** | One image: PNG, JPEG, WebP, WebP lossless or BMP | Pictures/AbsentMotion |
-| **Image Sequence** | One image per frame, in a folder | Pictures/AbsentMotion |
-| **GIF** | An animated GIF | Pictures/AbsentMotion |
-| **XML** | The project file only, for other tools (only from the project list) | Documents/AbsentMotion |
+| **Video** | MP4, MOV, MKV or WebM | Movies/UnknownMotion, or the **Videos and GIFs folder** you chose |
+| **Audio Only** | WAV, FLAC, M4A, OGG or MP3 | Music/UnknownMotion, or the **Sounds folder** you chose |
+| **Project Bundle** | An `.umproj` file with the project and its media | Documents/UnknownMotion, or the **Bundles folder** you chose |
+| **Current Frame as PNG** | One PNG image of the frame at the playhead | Pictures/UnknownMotion |
+| **Current Frame as...** | One image: PNG, JPEG, WebP, WebP lossless or BMP | Pictures/UnknownMotion |
+| **Image Sequence** | One image per frame, in a folder | Pictures/UnknownMotion |
+| **GIF** | An animated GIF | Pictures/UnknownMotion |
+| **XML** | The project file only, for other tools (only from the project list) | Documents/UnknownMotion |
 
 The **Filename** field starts as the project name and you can change it; letters, digits and the signs space, dot, dash, underscore, comma and plus are kept. In the options of Video, Current Frame, GIF and Image Sequence the switch **Random numeric filename** gives each export a random 16-digit name instead, and the field then says "Generated on export". The files are saved through Android's normal media storage, so other apps and the Gallery can see them. If an export fails or you cancel, the half-written file is removed.
 
@@ -111,11 +111,11 @@ One image per frame, saved in a folder named like the **Filename** (the project 
 
 ## Project Bundle and XML
 
-- **Project Bundle** makes one `.absproj` file with the project and the original media it uses. Keep it as a backup or move the project to another phone: see [Projects, backup and import](@projects).
+- **Project Bundle** makes one `.umproj` file with the project and the original media it uses. Keep it as a backup or move the project to another phone: see [Projects, backup and import](@projects).
 - The arrow on the **Project Bundle** card opens its page, with two choices: **Project bundle** (the normal file) and **Community bundle**.
-- A **Community bundle** is the same file with details for sharing it with the AbsentMotion community: a **Title**, a **Thumbnail** from a moment of your project (on a phone or tablet, **Choose thumbnail** opens the project in a view-only editor: slide the timeline to the moment you want and tap **Confirm thumbnail**; on a computer, drag the slider), a **Description**, up to 8 **Tags** (pick from the list or add your own) and **Created by** (your name, remembered for next time). Tick **I made this, or I credited who did, and I'm happy for it to be shared** before you export. A Community bundle can be at most 20 MB, media and fonts included; the **File size** line shows how big it will be.
+- A **Community bundle** is the same file with details for sharing it with the UnknownMotion community: a **Title**, a **Thumbnail** from a moment of your project (on a phone or tablet, **Choose thumbnail** opens the project in a view-only editor: slide the timeline to the moment you want and tap **Confirm thumbnail**; on a computer, drag the slider), a **Description**, up to 8 **Tags** (pick from the list or add your own) and **Created by** (your name, remembered for next time). Tick **I made this, or I credited who did, and I'm happy for it to be shared** before you export. A Community bundle can be at most 20 MB, media and fonts included; the **File size** line shows how big it will be.
 - Presets are shared from **Templates**, **My Presets**: choose **Share to Community** in a preset's menu. See [Assets, templates and presets](@assets-templates).
-- **Save in**, at the bottom of the page, shows where the bundle goes. Tap it to pick a folder; it is the same **Bundles folder** as in [Settings](@settings). Until you pick one, bundles go to Documents/AbsentMotion. If the folder can no longer be reached (it was deleted, or it was on an SD card or drive that is not there), the page says so and the bundle goes to Documents/AbsentMotion instead.
+- **Save in**, at the bottom of the page, shows where the bundle goes. Tap it to pick a folder; it is the same **Bundles folder** as in [Settings](@settings). Until you pick one, bundles go to Documents/UnknownMotion. If the folder can no longer be reached (it was deleted, or it was on an SD card or drive that is not there), the page says so and the bundle goes to Documents/UnknownMotion instead.
 - **XML** saves only the project file, without media. It is only offered from the project list.
 
 ## Check before and during export
@@ -125,14 +125,14 @@ One image per frame, saved in a folder named like the **Filename** (the project 
 - **Busy encoder.** If the phone's hardware video encoder is busy (for example another app holds it) or refuses the size and frame rate, the export first asks it to work at its own pace, then uses the slower software encoder and says so while it runs. Only if every encoder refuses does it stop, with "This phone's video encoder is busy or cannot make this size".
 - **Missing media.** If a project uses files that are not on the phone, the app lists them first ("Media Missing"). **Export Anyway** leaves those layers out.
 - **Heat.** If the phone gets warm, the export slows down on purpose by pausing a little after each frame, and a message says so. When it is very hot, it pauses between frames until it cools down.
-- **Leaving the app.** A video, audio, GIF, image sequence or project bundle export keeps going when you switch to another app: a notification shows its progress and has a **Cancel** button, and when the export finishes while you are away it says so. On Android 13 and newer the app asks once, at the first export, whether it may show notifications; if you say no, the export still continues, only the notification is not shown. Closing AbsentMotion from the recent apps list stops the export. While the app is open the screen stays on. There is no pause button; **Cancel** (or the Back button) stops the export at once and deletes the unfinished file.
+- **Leaving the app.** A video, audio, GIF, image sequence or project bundle export keeps going when you switch to another app: a notification shows its progress and has a **Cancel** button, and when the export finishes while you are away it says so. On Android 13 and newer the app asks once, at the first export, whether it may show notifications; if you say no, the export still continues, only the notification is not shown. Closing UnknownMotion from the recent apps list stops the export. While the app is open the screen stays on. There is no pause button; **Cancel** (or the Back button) stops the export at once and deletes the unfinished file.
 - **Check afterwards.** Finished video and audio files are opened again and checked: tracks present, length right, first and last frame readable, and a picture from the middle compared with what the project shows there, so a black or frozen video is caught. The result shows as "Checked: plays correctly". Pictures and GIFs are checked too. If something is wrong, it tells you what.
 
 ## When it is done
 
 The **Saved to storage** screen shows where the file is, plays it back (or shows the image or the pictures one by one; if the phone cannot play the video right now, it shows its first frame with a play button that tries again), and has **Share Video**, **Share GIF**, **Share Image Sequence**, **Share Image**, **Share Audio** or **Share Project XML** to send it with Android's share sheet, and **OK**.
 
-A video, GIF or image is not saved on its own: the screen says **Ready to save**, shows it, and **Save video**, **Save GIF** or **Save image** saves it to Movies/AbsentMotion or Pictures/AbsentMotion; videos and GIFs go to the **Videos and GIFs folder** instead if you chose one in [Settings](@settings). The share button sends it without saving it. If you leave without saving, exporting the same project again with the same settings (and, for an image, the same frame) shows it at once, without exporting it again. On a computer, they are saved straight away.
+A video, GIF or image is not saved on its own: the screen says **Ready to save**, shows it, and **Save video**, **Save GIF** or **Save image** saves it to Movies/UnknownMotion or Pictures/UnknownMotion; videos and GIFs go to the **Videos and GIFs folder** instead if you chose one in [Settings](@settings). The share button sends it without saving it. If you leave without saving, exporting the same project again with the same settings (and, for an image, the same frame) shows it at once, without exporting it again. On a computer, they are saved straight away.
 
 ## Keep a copy as a Template
 

@@ -4,4 +4,4 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "AbsentMotionIOS"
+rootProject.name = "UnknownMotionIOS"

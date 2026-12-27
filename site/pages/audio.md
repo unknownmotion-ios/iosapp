@@ -6,7 +6,7 @@ summary: Add music and sounds, set volume, use audio effects and voice filters, 
 ---
 ## Getting sound into a project
 
-AbsentMotion has no built-in music or sound library: you use the audio files on your phone, the sound of your videos and voices made from text.
+UnknownMotion has no built-in music or sound library: you use the audio files on your phone, the sound of your videos and voices made from text.
 
 - **Add**, **Audio** tab: music and sounds stored on your phone. Tap a tile to hear it and tap its **+** strip to add it at the playhead. **View all** shows all your music, with Albums, Artists and Folders as tiles. The app asks for permission to read audio files the first time.
 - **Record** (same tab) records your own voice: see below.

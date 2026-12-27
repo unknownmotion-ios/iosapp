@@ -16,7 +16,7 @@ fun <I, O> rememberLauncherForActivityResult(contract: ActivityResultContract<I,
 }
 
 @Composable
-fun BackHandler(enabled: Boolean = true, onBack: () -> Unit) = app.absentmotion.desk.DeskBack.Handler(enabled, onBack)
+fun BackHandler(enabled: Boolean = true, onBack: () -> Unit) = app.unknownmotion.desk.DeskBack.Handler(enabled, onBack)
 
 class DeskActivity { fun shouldShowRequestPermissionRationale(permission: String) = false; fun recreate() {}; fun finish() {} }
 

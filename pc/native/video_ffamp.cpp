@@ -410,7 +410,7 @@ Video* video(jlong v) { return reinterpret_cast<Video*>(v); }
 
 }
 
-#define JNI(name) Java_app_absentmotion_pc_engine_DesktopNative_##name
+#define JNI(name) Java_app_unknownmotion_pc_engine_DesktopNative_##name
 extern "C" {
 JNIEXPORT jlong JNICALL JNI(ffampVideoOpen)(JNIEnv* e, jobject, jstring path) { return reinterpret_cast<jlong>(Open(DesktopString(e, path))); }
 JNIEXPORT jdoubleArray JNICALL JNI(ffampVideoInfo)(JNIEnv* e, jobject, jlong v) {

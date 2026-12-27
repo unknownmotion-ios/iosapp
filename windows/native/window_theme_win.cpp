@@ -7,12 +7,12 @@
 static constexpr UINT_PTR kKeyMenuSubclassId = 0x414D4B4D;
 
 static UINT menuMessage() {
-    static UINT message = RegisterWindowMessageW(L"AbsentMotionSystemMenu");
+    static UINT message = RegisterWindowMessageW(L"UnknownMotionSystemMenu");
     return message;
 }
 
 static UINT suppressMenuMessage() {
-    static UINT message = RegisterWindowMessageW(L"AbsentMotionSuppressKeyMenu");
+    static UINT message = RegisterWindowMessageW(L"UnknownMotionSuppressKeyMenu");
     return message;
 }
 
@@ -76,22 +76,22 @@ static bool postToWindowThread(jlong handle, UINT message) {
     return hook && PostMessageW(window, message, 0, 0);
 }
 
-extern "C" JNIEXPORT jboolean JNICALL Java_app_absentmotion_pc_engine_DesktopNative_systemMenu(JNIEnv*, jobject, jlong handle) {
+extern "C" JNIEXPORT jboolean JNICALL Java_app_unknownmotion_pc_engine_DesktopNative_systemMenu(JNIEnv*, jobject, jlong handle) {
     return postToWindowThread(handle, menuMessage()) ? JNI_TRUE : JNI_FALSE;
 }
 
-extern "C" JNIEXPORT jboolean JNICALL Java_app_absentmotion_pc_engine_DesktopNative_suppressKeyMenu(JNIEnv*, jobject, jlong handle) {
+extern "C" JNIEXPORT jboolean JNICALL Java_app_unknownmotion_pc_engine_DesktopNative_suppressKeyMenu(JNIEnv*, jobject, jlong handle) {
     return postToWindowThread(handle, suppressMenuMessage()) ? JNI_TRUE : JNI_FALSE;
 }
 
-extern "C" JNIEXPORT jboolean JNICALL Java_app_absentmotion_desk_DeskWindow_nativeSystemDark(JNIEnv*, jclass) {
+extern "C" JNIEXPORT jboolean JNICALL Java_app_unknownmotion_desk_DeskWindow_nativeSystemDark(JNIEnv*, jclass) {
     DWORD light = 1;
     DWORD size = sizeof(light);
     if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme", RRF_RT_REG_DWORD, nullptr, &light, &size) != ERROR_SUCCESS) return JNI_FALSE;
     return light == 0 ? JNI_TRUE : JNI_FALSE;
 }
 
-extern "C" JNIEXPORT void JNICALL Java_app_absentmotion_desk_DeskWindow_nativeDarkTitleBar(JNIEnv*, jclass, jlong handle, jboolean dark) {
+extern "C" JNIEXPORT void JNICALL Java_app_unknownmotion_desk_DeskWindow_nativeDarkTitleBar(JNIEnv*, jclass, jlong handle, jboolean dark) {
     HWND window = GetAncestor(reinterpret_cast<HWND>(handle), GA_ROOT);
     if (!window) return;
     BOOL value = dark ? TRUE : FALSE;

@@ -8,7 +8,7 @@
 #import <Vision/Vision.h>
 
 extern "C" JNIEXPORT jbyteArray JNICALL
-Java_app_absentmotion_pc_engine_DesktopNative_subjectLabels(JNIEnv *env, jobject, jintArray pixels, jint width, jint height) {
+Java_app_unknownmotion_pc_engine_DesktopNative_subjectLabels(JNIEnv *env, jobject, jintArray pixels, jint width, jint height) {
     if (!pixels || width < 1 || height < 1 || int64_t(width) * height > env->GetArrayLength(pixels)) return nullptr;
     if (@available(macOS 14.0, *)) {
         std::vector<jint> argb(static_cast<size_t>(width) * height);

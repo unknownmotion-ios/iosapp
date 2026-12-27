@@ -74,9 +74,9 @@ Only the color in the Color tab can be keyframed.
 A palette is a set of colors you can use in every project. The color bar in **Fill & Color**, the **Full color picker** and the color popup of an effect setting show the colors of the chosen palette. Tap the palette's name there to open **Palettes**.
 
 - Tap a palette to use it. The pencil opens it to edit.
-- **New** makes a palette with the color you are on. **From picture** makes one from the 8 main colors of a photo; a palette picture exported from AbsentMotion comes back with every color. **From file** reads a palette file: GIMP `.gpl`, Adobe `.ase` or `.act`, `.pal`, or a list of hex colors, like the palettes you can download from Lospec.
+- **New** makes a palette with the color you are on. **From picture** makes one from the 8 main colors of a photo; a palette picture exported from UnknownMotion comes back with every color. **From file** reads a palette file: GIMP `.gpl`, Adobe `.ase` or `.act`, `.pal`, or a list of hex colors, like the palettes you can download from Lospec.
 - In an open palette, tap the name to rename it, and **Use** to choose it. Tap a color to select it: **Add** adds the color you are on, **Duplicate** copies the selected color and **Delete** removes it. **Sort** orders the colors by **Hue**, **Lightness** or **Saturation**.
-- **Export** saves the palette as **Picture (PNG)** in Pictures/AbsentMotion, or as **GIMP palette (.gpl)** or **Adobe swatches (.ase)** in Documents/AbsentMotion. **Make a copy** makes a copy you can edit, and **Delete palette** removes it after asking.
+- **Export** saves the palette as **Picture (PNG)** in Pictures/UnknownMotion, or as **GIMP palette (.gpl)** or **Adobe swatches (.ase)** in Documents/UnknownMotion. **Make a copy** makes a copy you can edit, and **Delete palette** removes it after asking.
 - **Lock** keeps colors from being added, duplicated or deleted until you turn it off.
 
 Eight palettes are built in: **Default**, **Pastel**, **Neon**, **Earth**, **Skin tones**, **Grays**, **PICO-8** and **Game Boy**. They are locked for good: use **Make a copy** to change one. While a built-in palette is chosen, your saved colors show after its own and the **+** saves to them. While one of your own palettes is chosen, the **+** adds the color to that palette, unless it is locked.
@@ -134,7 +134,7 @@ For sound and for videos. See [Audio](@audio).
 
 These four buttons are on page 2 of a video clip's grid (a GIF counts as a video). **AI** opens the AI category of the Effects Library; a photo has it on page 2 too (for Remove Background), and an audio layer has the same button on its only page. **Auto Captions** makes captions for this clip alone: see [AI tools](@ai-tools). **Reverse** plays the clip backwards: see [Media](@media).
 
-**Screenshot** saves the clip's frame under the playhead as a picture, at the clip's own full size. It is the plain footage: effects, crop, borders and the layer's position are left out, while trims, speed changes and Reverse are followed. The picture goes to the phone's gallery (Pictures/AbsentMotion) and is added to the project as a new layer above the clip. If you delete that new layer within 10 seconds, the picture is also removed from the gallery. The playhead must be on the clip.
+**Screenshot** saves the clip's frame under the playhead as a picture, at the clip's own full size. It is the plain footage: effects, crop, borders and the layer's position are left out, while trims, speed changes and Reverse are followed. The picture goes to the phone's gallery (Pictures/UnknownMotion) and is added to the project as a new layer above the clip. If you delete that new layer within 10 seconds, the picture is also removed from the gallery. The playhead must be on the clip.
 
 ### Effects and Presets
 

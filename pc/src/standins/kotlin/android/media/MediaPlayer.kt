@@ -4,11 +4,11 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
-import app.absentmotion.audio.DeskOutput
-import app.absentmotion.media.MediaEngine
-import app.absentmotion.media.MediaStream
-import app.absentmotion.desk.DeskOs
-import app.absentmotion.desk.DeskProbe
+import app.unknownmotion.audio.DeskOutput
+import app.unknownmotion.media.MediaEngine
+import app.unknownmotion.media.MediaStream
+import app.unknownmotion.desk.DeskOs
+import app.unknownmotion.desk.DeskProbe
 import java.io.File
 import javax.sound.sampled.AudioFormat
 import javax.sound.sampled.AudioSystem

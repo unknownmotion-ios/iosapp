@@ -170,9 +170,9 @@
     } else if (tier === "compatible") {
       reason = "Its newest Android version is " + max + ", so it should work with the Compatible version (Android 8 to 12). It cannot run the Latest version, which needs Android 13 or newer.";
     } else {
-      reason = "Its newest Android version is " + max + " and AbsentMotion needs Android 8 or newer.";
+      reason = "Its newest Android version is " + max + " and UnknownMotion needs Android 8 or newer.";
     }
-    if (tier !== "unsupported" && device.vulkan11 === false) reason += " Its graphics chip has no Vulkan 1.1, so AbsentMotion draws with OpenGL there: everything works except AI Smooth, AI Enhance, AI background removal 2.0 and Optical flow High, and the preview is slower.";
+    if (tier !== "unsupported" && device.vulkan11 === false) reason += " Its graphics chip has no Vulkan 1.1, so UnknownMotion draws with OpenGL there: everything works except AI Smooth, AI Enhance, AI background removal 2.0 and Optical flow High, and the preview is slower.";
     var ai = { great: "AI features (captions, background removal) should run fast.", good: "AI features should run at a reasonable speed.", slow: "AI features will probably be slow here; short clips are fine." }[device.aiClass];
     return { tier: tier, reason: reason, ai: tier === "unsupported" ? "" : ai };
   }
@@ -211,7 +211,7 @@
     var verdictInfo = device ? verdict(device) : null;
     switch (rec.kind) {
       case "latest":
-        heading = "AbsentMotion " + version + " should work on your phone";
+        heading = "UnknownMotion " + version + " should work on your phone";
         kids.push(el("p", { text: seen + " The Latest version needs Android 13 or newer, and it should run on it." }));
         actions.push(el("a", { "class": "btn big", href: link("dl-foss") }, ["Download for your phone", el("span", { "class": "sub", text: "Latest, Android 13 or newer, " + version })]));
         if (verdictInfo && verdictInfo.ai) kids.push(el("p", { "class": "small", text: verdictInfo.ai }));
@@ -233,8 +233,8 @@
         if (verdictInfo && verdictInfo.ai) kids.push(el("p", { "class": "small", text: verdictInfo.ai }));
         break;
       case "old":
-        heading = "This phone is too old for AbsentMotion";
-        kids.push(el("p", { text: "Your phone runs Android " + env.android + ". AbsentMotion needs Android 8 or newer (Android 13 or newer for the Latest version)." }));
+        heading = "This phone is too old for UnknownMotion";
+        kids.push(el("p", { text: "Your phone runs Android " + env.android + ". UnknownMotion needs Android 8 or newer (Android 13 or newer for the Latest version)." }));
         kids.push(el("p", { text: "If you have another phone, open this page on it or pick a download from the list below." }));
         break;
       case "unknown":
@@ -244,12 +244,12 @@
         if (link("dl-compatible")) actions.push(el("a", { "class": "btn alt", href: link("dl-compatible"), text: "Android 8 to 12: Compatible" }));
         break;
       case "ios":
-        heading = "AbsentMotion for iPhone and iPad";
+        heading = "UnknownMotion for iPhone and iPad";
         kids.push(el("p", { text: "The same app, for iOS and iPadOS 17 or newer. The file is not from the App Store, so install it with a sideloading app such as AltStore, SideStore, Sideloadly or Feather." }));
         actions.push(el("a", { "class": "btn big", href: link("dl-ios") }, ["Download for iPhone and iPad", el("span", { "class": "sub", text: ".ipa, " + version })]));
         break;
       case "chromebook":
-        heading = "AbsentMotion for your Chromebook";
+        heading = "UnknownMotion for your Chromebook";
         kids.push(el("p", { text: "Chromebooks run the Android app. " + (rec.arm ? "This one has an ARM chip, so it uses the phone file." : "Chromebooks with an Intel or AMD chip have their own file.") + " Chromebooks from the last few years run Android 13 or newer; older ones use the Compatible file." }));
         if (rec.arm) {
           actions.push(el("a", { "class": "btn big", href: link("dl-foss") }, ["Download for your Chromebook", el("span", { "class": "sub", text: "Latest, Android 13 or newer, " + version })]));
@@ -261,21 +261,21 @@
         break;
       case "desktop":
         if (rec.os === "mac" && link("dl-mac-arm64") !== "#all") {
-          heading = "AbsentMotion for Mac";
+          heading = "UnknownMotion for Mac";
           kids.push(el("p", { text: "Pick the file for your Mac's chip: Apple silicon (M1 or newer) or Intel. The first time, macOS asks you to allow it in System Settings, Privacy & Security, Open Anyway." }));
           actions.push(el("a", { "class": "btn big", href: link("dl-mac-arm64") }, ["Download for Apple silicon", el("span", { "class": "sub", text: "M1 or newer, macOS 11 or newer, " + version })]));
           actions.push(el("a", { "class": "btn alt", href: link("dl-mac-x64"), text: "Mac with an Intel chip" }));
           break;
         }
         if (rec.os === "windows" && link("dl-windows") !== "#all") {
-          heading = "AbsentMotion for Windows";
+          heading = "UnknownMotion for Windows";
           kids.push(el("p", { text: "For 64-bit Windows 10 and 11. If your browser says the file isn't commonly downloaded, keep it. If Windows says it protected your PC, choose More info, then Run anyway." }));
           actions.push(el("a", { "class": "btn big", href: link("dl-windows") }, ["Download for Windows", el("span", { "class": "sub", text: "Installer (.exe), " + version })]));
           break;
         }
         if (rec.os === "linux" && link("dl-linux-x86_64-appimage") !== "#all") {
           var chip = rec.arm ? "arm64" : "x86_64";
-          heading = "AbsentMotion for Linux";
+          heading = "UnknownMotion for Linux";
           kids.push(el("p", { text: "For " + (rec.arm ? "ARM (arm64)" : "Intel or AMD (x86_64)") + " computers with glibc 2.35 or newer: Ubuntu 22.04, Debian 12 and later. The AppImage runs without installing, the .deb installs on Ubuntu and Debian, and the .tar.gz installs for your user on any distribution." }));
           actions.push(el("a", { "class": "btn big", href: link("dl-linux-" + chip + "-appimage") }, ["Download AppImage", el("span", { "class": "sub", text: chip + ", " + (link("dl-linux-" + chip + "-appimage").match(/download\/v([\d.]+)/) || [0, version])[1] })]));
           actions.push(el("a", { "class": "btn alt", href: link("dl-linux-" + chip + "-deb"), text: ".deb" }));
@@ -284,7 +284,7 @@
         }
       default:
         heading = "Open this page on your Android phone";
-        kids.push(el("p", { text: "AbsentMotion is an Android app, and this looks like a computer. On your phone, this page will pick the right file for it. You can also see every download below." }));
+        kids.push(el("p", { text: "UnknownMotion is an Android app, and this looks like a computer. On your phone, this page will pick the right file for it. You can also see every download below." }));
         var copy = el("button", { "class": "btn", type: "button", text: "Copy this page's link" });
         copy.addEventListener("click", function () {
           var done = function () { copy.textContent = "Link copied"; };

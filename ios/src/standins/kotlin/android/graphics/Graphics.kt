@@ -95,7 +95,7 @@ class Bitmap(val width: Int, val height: Int, internal val pixels: IntArray = In
                 rgba[4 * i + 2] = c.toByte()
                 rgba[4 * i + 3] = (c ushr 24).toByte()
             }
-            app.absentmotion.pc.engine.DesktopNative.encodeWebp(rgba, width, height, q, format == CompressFormat.WEBP_LOSSLESS || (format == CompressFormat.WEBP && q == 100))
+            app.unknownmotion.pc.engine.DesktopNative.encodeWebp(rgba, width, height, q, format == CompressFormat.WEBP_LOSSLESS || (format == CompressFormat.WEBP && q == 100))
         } else {
             val kind = if (format == CompressFormat.PNG) EncodedImageFormat.PNG else EncodedImageFormat.JPEG
             image.use { it.encodeToData(kind, q)?.use { d -> d.bytes } }

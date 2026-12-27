@@ -1,4 +1,4 @@
-# Making tools for AbsentMotion
+# Making tools for UnknownMotion
 
 A tool is a small add-on that anyone can write and share. It can add a button to the layer tools, show a form in Home › Tools,
 change the background of Home, vibrate the phone, show a label at the top of the editor, read and change the open project, work
@@ -8,9 +8,9 @@ Tools are written in **JavaScript**. Heavy maths can go in a **WebAssembly** mod
 JavaScript loads. Everything runs inside the app, in a sandbox, with limits on time and memory and only the permissions the
 tool asks for.
 
-Tools come from **Home › Community › Tools**. Every tool is read, scanned and signed by the AbsentMotion
+Tools come from **Home › Community › Tools**. Every tool is read, scanned and signed by the UnknownMotion
 maintainer. The app refuses a tool that is not signed, that was changed after signing, or that was signed with another key:
-"This tool is not signed by AbsentMotion." To try your own tool, use **AbsentMotion Tester**
+"This tool is not signed by UnknownMotion." To try your own tool, use **UnknownMotion Tester**
 (see [Testing your tool](#testing-your-tool)).
 
 The four example tools are in the Community repository, `tools/`: **Text Physics**, **Background Gradient**, **Haptics Demo**
@@ -100,7 +100,7 @@ bytes), and a file may not unpack to more than 100 times its packed size.
 Big packages are unpacked straight to storage, so sounds never sit in memory all at once.
 
 A **sound pack** is a tool with sounds in it: list them with `am.assets()` and add one with
-`am.project.addMedia(am.asset("whoosh.mp3"), {at: ms})`. Effect packs (`.abmfx`) only hold effects; sounds in them are left out
+`am.project.addMedia(am.asset("whoosh.mp3"), {at: ms})`. Effect packs (`.umfx`) only hold effects; sounds in them are left out
 because an effect cannot play sound, so ship sound effects as a tool.
 
 Make one with the script in this repository (it needs Java 17 or later):
@@ -110,7 +110,7 @@ java tools/ToolPack.java pack my-tool my-tool.amtool
 java tools/ToolPack.java verify my-tool.amtool
 ```
 
-`verify` says "not signed" for your own packages. Packages from Community say "signed by AbsentMotion".
+`verify` says "not signed" for your own packages. Packages from Community say "signed by UnknownMotion".
 
 ## tool.json
 
@@ -323,7 +323,7 @@ function run(input, am) {
 
 | Call | What it does |
 |---|---|
-| `am.save(file)` | Saves a picture or video the tool made to the gallery (Pictures or Movies › AbsentMotion; on computers the Pictures and Videos folders). Returns where it went. At most 10 a run. |
+| `am.save(file)` | Saves a picture or video the tool made to the gallery (Pictures or Movies › UnknownMotion; on computers the Pictures and Videos folders). Returns where it went. At most 10 a run. |
 
 ### Internet (`network`, `download`)
 
@@ -498,20 +498,20 @@ Every tool has `logo.svg`, drawn like the app's own icons so tools sit well next
   `stroke-linejoin`, `stroke-miterlimit`, `fill-rule`, `clip-rule`, `opacity`, `fill-opacity`, `stroke-opacity` (and `viewBox`,
   `width`, `height`, `version`, `xmlns` on the root). No colours, styles, gradients, images, links, scripts or text.
   At most 200 elements and 16 KB.
-- Do not use the AbsentMotion logo, other apps' logos or a tick mark that looks like a badge.
+- Do not use the UnknownMotion logo, other apps' logos or a tick mark that looks like a badge.
 
 The app refuses a logo that breaks these rules ("The tool's logo.svg isn't a plain icon of shapes.").
 
 ## Testing your tool
 
-**AbsentMotion Tester** is the latest AbsentMotion with tool verification off, for Android, Mac and Windows. Download it from
-[AbsentMotion-Testing](https://github.com/Comett1225/AbsentMotion-Testing/releases). It is a separate app next to
-AbsentMotion, with its own projects and settings. Then:
+**UnknownMotion Tester** is the latest UnknownMotion with tool verification off, for Android, Mac and Windows. Download it from
+[UnknownMotion-Testing](https://github.com/your-org/UnknownMotion-Testing/releases). It is a separate app next to
+UnknownMotion, with its own projects and settings. Then:
 
 - Home › Tools › Added tools has **Add from file**. Pick your `.amtool`; the app shows its permissions as people will see them,
-  with "Not checked: tool verification is off" instead of "Signed by AbsentMotion".
+  with "Not checked: tool verification is off" instead of "Signed by UnknownMotion".
 - Everything else works as for a signed tool: permissions, limits, one undo step.
-- AbsentMotion itself still refuses unsigned tools ("This tool is not signed by AbsentMotion.").
+- UnknownMotion itself still refuses unsigned tools ("This tool is not signed by UnknownMotion.").
 
 The tester apps are built from this repository with `-PtesterBuild=true` on release builds (Android `assembleFossRelease`, computers `packageDmg` or `createRelease`).
 
@@ -545,16 +545,16 @@ To try the maths of a WebAssembly module quickly, keep a small `run` that calls 
   A lower version is refused, also after the tool was removed. The same version with other files is refused too.
 - A tool's page in Home › Tools turns it off and on, changes its settings, and removes it with everything it kept.
 - If a signed tool turns out to be unsafe, the maintainer lists it in Community, and every app that opens Community turns it
-  off: "AbsentMotion turned this tool off because it isn't safe."
+  off: "UnknownMotion turned this tool off because it isn't safe."
 
 ## Error messages
 
 | Message | Why |
 |---|---|
-| This tool is not signed by AbsentMotion. | No signature, a changed file, or another key. |
+| This tool is not signed by UnknownMotion. | No signature, a changed file, or another key. |
 | tool.json has a missing or wrong value: X | Check the key X against the tables above. |
 | The tool's logo.svg isn't a plain icon of shapes. | See [Logo](#logo). |
-| Update AbsentMotion to use this tool. | `minVersion` or `api` is newer than the app. |
+| Update UnknownMotion to use this tool. | `minVersion` or `api` is newer than the app. |
 | A newer version of this tool was already added (N). | Raise `version`. |
 | main.js has no function onButton | Declare it with `function onButton(id, event, am) {}`. |
 | am.X is not a function / cannot read property of undefined | The tool did not ask for the permission that call needs. |

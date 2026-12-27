@@ -12,6 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AbsentMotion"
+rootProject.name = "UnknownMotion"
 include(":app")
 project(":app").projectDir = file("android")

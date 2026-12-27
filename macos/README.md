@@ -5,13 +5,13 @@ files, sound and frames; FFamp is the submodule `../third_party/FFamp`), the sou
 native build (`build.sh`, using `native/macos.cmake`) and the app icon.
 
 The macOS app reads, plays, exports and converts media with FFamp (`MediaEngine` in
-`pc/src/standins/kotlin/app/absentmotion/media`); the app has no FFmpeg. FFamp uses libopus, LAME, libvorbis, libogg, OpenAPV,
+`pc/src/standins/kotlin/app/unknownmotion/media`); the app has no FFmpeg. FFamp uses libopus, LAME, libvorbis, libogg, OpenAPV,
 libvpx, dav1d and SVT-AV1 (and mpg123 when LAME is built with its decoder) when CMake finds them; DivX and Xvid video play
 through FFamp's own MPEG-4 Part 2 decoder, and H.264 export falls back to FFamp's own encoder when VideoToolbox refuses.
 `build.sh arm64` and `build.sh x64` stop when the codec folder lacks dav1d, SVT-AV1, libvpx or libopus.
 
 Needs Skia built for macOS in `../third_party/skia/out/mac-v2-2-arm64` (Apple silicon) or `out/mac-x64` (Intel, same
-`args.gn` with `target_cpu = "x64"`). `cd ../pc && ./gradlew createDistributable` makes `AbsentMotion.app` for this Mac
+`args.gn` with `target_cpu = "x64"`). `cd ../pc && ./gradlew createDistributable` makes `UnknownMotion.app` for this Mac
 against the codec libraries Homebrew has installed, so that copy only runs where those are installed. `./gradlew installMac` copies it to `/Applications` (or `-PinstallDir=<folder>`), records a start-up class archive
 there and signs the app. The archive is made after the copy because Java 21 only accepts it while the app's files sit at the
 exact paths and dates they had when it was made; it saves about a second of start-up work. A copy moved elsewhere still
@@ -35,7 +35,7 @@ under Rosetta:
 `build.sh arm64` or `build.sh x64` puts the native library in `pc/build/native-arm64` or `pc/build/native-x64`. It ignores
 Homebrew and stops if the library links anything outside the system.
 The minimum macOS is 11, so whisper is built without its BLAS back end (Accelerate's new BLAS needs macOS 13.3).
-`createDistributable` signs the app ad hoc and `packageDmg` puts it in a disk image. `bundle_check.sh <AbsentMotion.app>`
+`createDistributable` signs the app ad hoc and `packageDmg` puts it in a disk image. `bundle_check.sh <UnknownMotion.app>`
 fails if any FFmpeg program or library is in the app or linked by it, checks that the app carries FFamp, then runs the media
 tests against that build's native library; those tests point `ffmpeg` and `ffprobe` at a missing file, so FFamp has to work
 without them. Tests may still use Homebrew's `ffmpeg` and `ffprobe` to make test files and judge results; the app never

@@ -5,7 +5,7 @@ open class ApplicationInfo {
     @JvmField var dataDir: String = android.content.Desk.dataDir.path
     @JvmField var nativeLibraryDir: String = ""
     @JvmField var sourceDir: String = ""
-    @JvmField var packageName: String = "app.absentmotion"
+    @JvmField var packageName: String = "app.unknownmotion"
     @JvmField var targetSdkVersion = 36
     companion object {
         const val FLAG_DEBUGGABLE = 2

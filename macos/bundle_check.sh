@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
-APP="${1:?usage: macos/bundle_check.sh <AbsentMotion.app> [gradle test arguments]}"
+APP="${1:?usage: macos/bundle_check.sh <UnknownMotion.app> [gradle test arguments]}"
 shift
 RES="$APP/Contents/app/resources"
 LIB="$RES/libamdesktop.dylib"
@@ -13,10 +13,10 @@ linked="$(find "$APP" -type f \( -name '*.dylib' -o -perm -u+x \) -print | while
 done)"
 [ -z "$linked" ] || fail "these link FFmpeg: $linked"
 for symbol in media_FfampNative_probe pc_engine_DesktopNative_ffampVideoOpen; do
-    nm -gU "$LIB" | grep -q "_Java_app_absentmotion_$symbol\$" || fail "libamdesktop.dylib has no $symbol"
+    nm -gU "$LIB" | grep -q "_Java_app_unknownmotion_$symbol\$" || fail "libamdesktop.dylib has no $symbol"
 done
 echo "no FFmpeg in the app, libamdesktop.dylib carries FFamp"
 ARCH="$(lipo -archs "$LIB")"
 [ "$ARCH" = x86_64 ] && ARCH=x64
 cd "$ROOT/pc"
-./gradlew -Ptarget=macos-$ARCH test -x nativeBuild --tests 'app.absentmotion.media.*' "$@"
+./gradlew -Ptarget=macos-$ARCH test -x nativeBuild --tests 'app.unknownmotion.media.*' "$@"

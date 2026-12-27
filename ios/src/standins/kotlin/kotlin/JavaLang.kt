@@ -318,14 +318,14 @@ object System {
 
 class Runtime private constructor() {
     fun maxMemory(): Long {
-        val used = app.absentmotion.ios.engine.am_jni_mem_used().coerceAtLeast(0L)
-        val avail = app.absentmotion.ios.engine.am_jni_mem_avail()
+        val used = app.unknownmotion.ios.engine.am_jni_mem_used().coerceAtLeast(0L)
+        val avail = app.unknownmotion.ios.engine.am_jni_mem_avail()
         return if (avail > 0L) used + avail else (NSProcessInfo.processInfo.physicalMemory.toLong() / 2).coerceAtLeast(used)
     }
     fun totalMemory(): Long = maxMemory()
     fun freeMemory(): Long {
-        val used = app.absentmotion.ios.engine.am_jni_mem_used().coerceAtLeast(0L)
-        val avail = app.absentmotion.ios.engine.am_jni_mem_avail()
+        val used = app.unknownmotion.ios.engine.am_jni_mem_used().coerceAtLeast(0L)
+        val avail = app.unknownmotion.ios.engine.am_jni_mem_avail()
         return if (avail > 0L) avail else ((NSProcessInfo.processInfo.physicalMemory.toLong() / 2).coerceAtLeast(used) - used).coerceAtLeast(0L)
     }
     fun availableProcessors(): Int = NSProcessInfo.processInfo.activeProcessorCount.toInt()

@@ -42,7 +42,7 @@ Load it with **Settings > Select your theme > Import theme file…**. The app lo
 - Every other line is a color name from the tables below, a colon, and the color in quotes. Names are written exactly as in the tables, with capital letters. Put a comma after every line except the last.
 - Colors are written as `"#RRGGBB"` (red, green, blue) or `"#AARRGGBB"` (alpha first). `#RGB` is not accepted.
 - **Alpha** is how solid a color is: `FF` is fully solid, `80` is half see-through and `00` is invisible. Most colors should be solid. Alpha is meant for the veils and press colors: `Scrim`, `MenuScrim`, `PressEditor` and `PressHome`.
-- Colors you leave out keep the AbsentMotion look. If you set `Gold` and leave out `Favorite`, the favorite star takes the `Gold` color. `SelectionBorder` and `SelectionHandle` follow `Accent` and `OnDark` the same way.
+- Colors you leave out keep the UnknownMotion look. If you set `Gold` and leave out `Favorite`, the favorite star takes the `Gold` color. `SelectionBorder` and `SelectionHandle` follow `Accent` and `OnDark` the same way.
 - A name that is not in the tables is ignored. The file needs at least one color, and if a color is written the wrong way, the app refuses the file and names the color.
 
 ## Phones, tablets and computers
@@ -66,7 +66,7 @@ A theme can look different on each kind of device. Add a `"phone"`, `"tablet"` o
 
 ## Tips
 
-- The editor and the home screen are separate. The editor colors are dark in the AbsentMotion look and the home screen colors are light; you can make either one light or dark.
+- The editor and the home screen are separate. The editor colors are dark in the UnknownMotion look and the home screen colors are light; you can make either one light or dark.
 - Keep text readable: text colors (`OnDark`, `HomeInk` and the others starting with `On`) need to stand out against the colors behind them.
 - Some colors only show in a few places, such as the number keypad, the export preview or a switch that is on. Open those places while you edit to check them.
 - To share a theme, export it from **Create theme…** and send the `.json` file. Anyone can load it with **Import theme file…**.

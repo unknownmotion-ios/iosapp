@@ -91,7 +91,7 @@
                 <data android:mimeType="application/xml" />
                 <data android:mimeType="application/zip" />
                 <data android:mimeType="application/json" />
-                <data android:mimeType="application/x-abmfx" />
+                <data android:mimeType="application/x-umfx" />
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
             <intent-filter>
@@ -114,7 +114,7 @@
                 <data android:mimeType="application/xml" />
                 <data android:mimeType="application/zip" />
                 <data android:mimeType="application/json" />
-                <data android:mimeType="application/x-abmfx" />
+                <data android:mimeType="application/x-umfx" />
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
             <intent-filter>
@@ -125,16 +125,16 @@
                 <data android:scheme="file" />
                 <data android:host="*" />
                 <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\\.absproj" />
-                <data android:pathPattern=".*\\..*\\.absproj" />
+                <data android:pathPattern=".*\\.umproj" />
+                <data android:pathPattern=".*\\..*\\.umproj" />
                 <data android:pathPattern=".*\\.amproj" />
                 <data android:pathPattern=".*\\..*\\.amproj" />
                 <data android:pathPattern=".*\\.fla" />
                 <data android:pathPattern=".*\\..*\\.fla" />
                 <data android:pathPattern=".*\\.xml" />
                 <data android:pathPattern=".*\\..*\\.xml" />
-                <data android:pathPattern=".*\\.abmfx" />
-                <data android:pathPattern=".*\\..*\\.abmfx" />
+                <data android:pathPattern=".*\\.umfx" />
+                <data android:pathPattern=".*\\..*\\.umfx" />
                 <data android:pathPattern=".*\\.json" />
                 <data android:pathPattern=".*\\..*\\.json" />
             </intent-filter>
@@ -145,8 +145,8 @@
                 <data android:scheme="file" />
                 <data android:scheme="content" />
                 <data android:host="*" />
-                <data android:pathPattern=".*\\.abmfx" />
-                <data android:pathPattern=".*\\..*\\.abmfx" />
+                <data android:pathPattern=".*\\.umfx" />
+                <data android:pathPattern=".*\\..*\\.umfx" />
                 <data android:pathPattern=".*\\.json" />
                 <data android:pathPattern=".*\\..*\\.json" />
             </intent-filter>
@@ -172,7 +172,7 @@
             </intent-filter>
         </receiver>
 
-        <meta-data android:name="app.absentmotion.variant" android:value="${variant}" />
+        <meta-data android:name="app.unknownmotion.variant" android:value="${variant}" />
 
         <service
             android:name=".engine.VulkanProbeService"

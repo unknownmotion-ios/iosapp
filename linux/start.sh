@@ -1,7 +1,7 @@
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
 OPTIONS=""
-CACHE="${XDG_CACHE_HOME:-${HOME:+$HOME/.cache}}/absentmotion"
+CACHE="${XDG_CACHE_HOME:-${HOME:+$HOME/.cache}}/unknownmotion"
 INSIDE=""
 if [ -n "${APPIMAGE:-}" ] && [ -n "${APPDIR:-}" ]; then
     case "$HERE/" in
@@ -9,7 +9,7 @@ if [ -n "${APPIMAGE:-}" ] && [ -n "${APPDIR:-}" ]; then
     esac
 fi
 case "$INSIDE:$CACHE" in
-    1:* | :/absentmotion | *[[:space:]]* | *\'* | *\"* | *\\*) ;;
+    1:* | :/unknownmotion | *[[:space:]]* | *\'* | *\"* | *\\*) ;;
     *)
         KEY="$(stat -c '%n %s %Y' "$(dirname "$HERE")"/lib/app/*.jar 2>/dev/null | cksum | cut -d ' ' -f 1)"
         if [ -n "$KEY" ] && mkdir -p "$CACHE" 2>/dev/null && [ -w "$CACHE" ]; then
@@ -44,4 +44,4 @@ if [ -n "$OPTIONS" ]; then
     export JAVA_TOOL_OPTIONS
 fi
 unset _JPACKAGE_LAUNCHER
-exec "$HERE/AbsentMotion" "$@"
+exec "$HERE/UnknownMotion" "$@"

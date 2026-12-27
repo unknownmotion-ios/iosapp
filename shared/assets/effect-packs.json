@@ -1,5 +1,5 @@
 {
- "format": "absentmotion-community",
+ "format": "unknownmotion-community",
  "version": 2,
  "items": [
   {
@@ -17,7 +17,7 @@
     "Color"
    ],
    "added": "2026-11-28T12:22:06Z",
-   "file": "effects/toji-motion/toji-motion.abmfx",
+   "file": "effects/toji-motion/toji-motion.umfx",
    "bytes": 3036294,
    "sha256": "d246bd345f5f23c227d2f67b9d08285225e3085a6f79c1c14e7b01cb64ee1507",
    "minVersion": 61,
@@ -2189,7 +2189,7 @@
     "Transition"
    ],
    "added": "2026-12-03T14:18:16Z",
-   "file": "effects/ultra-motion/ultra-motion.abmfx",
+   "file": "effects/ultra-motion/ultra-motion.umfx",
    "bytes": 1046121,
    "sha256": "50c0d93a779ffff8b956919020c1c11563a1ed5ed41f321e31c6ca7cf714b631",
    "minVersion": 61,
@@ -3773,7 +3773,7 @@
    "kind": "effect",
    "name": "studio-fx",
    "title": "AE Studio",
-   "creator": "AbsentMotion",
+   "creator": "UnknownMotion",
    "description": "247 effects inspired by the Sapphire plugins for After Effects: glows, glints, flares and light leaks, blurs and defocus, distortions and warps, kaleidoscopes, textures and generators, lightning, film and video damage looks, and dozens of transitions and wipes. Each effect's description names the effect it is based on.",
    "tags": [
     "Glow",
@@ -3786,11 +3786,11 @@
     "Film"
    ],
    "added": "2026-12-10T10:32:16Z",
-   "file": "effects/studio-fx/studio-fx.abmfx",
+   "file": "effects/studio-fx/studio-fx.umfx",
    "bytes": 392079,
    "sha256": "693686fa5465c0839cd14240bbbae464f5a0da48c851bf63d79c660b690b1f99",
    "minVersion": 61,
-   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the AbsentMotion team",
+   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the UnknownMotion team",
    "contents": [
     {
      "id": "studio-fx.advanced-defocus",
@@ -5591,7 +5591,7 @@
    "kind": "effect",
    "name": "compositor-fx",
    "title": "AE Compositor",
-   "creator": "AbsentMotion",
+   "creator": "UnknownMotion",
    "description": "147 effects inspired by the effects that come with After Effects: colour correction, keying and mattes, blurs and sharpening, distortions, noise and generators, stylize looks, simulations and transitions. Each effect's description names the effect it is based on.",
    "tags": [
     "Color",
@@ -5604,11 +5604,11 @@
     "Transition"
    ],
    "added": "2026-12-10T10:32:16Z",
-   "file": "effects/compositor-fx/compositor-fx.abmfx",
+   "file": "effects/compositor-fx/compositor-fx.umfx",
    "bytes": 156907,
    "sha256": "9390f07d57432a1dbea6a6e57435d0918a9eb333275a4d4a8a6511614d881fba",
    "minVersion": 61,
-   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the AbsentMotion team",
+   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the UnknownMotion team",
    "contents": [
     {
      "id": "compositor-fx.3d-glasses",
@@ -6665,7 +6665,7 @@
    "kind": "effect",
    "name": "classic-fx",
    "title": "AE Classic",
-   "creator": "AbsentMotion",
+   "creator": "UnknownMotion",
    "description": "69 effects inspired by the CC effects in After Effects: bends, spheres and other distortions, transitions and wipes, particle systems, rain and snow, light bursts and rays, and stylize looks. Each effect's description names the effect it is based on.",
    "tags": [
     "Distort",
@@ -6678,11 +6678,11 @@
     "3D"
    ],
    "added": "2026-12-10T10:32:16Z",
-   "file": "effects/classic-fx/classic-fx.abmfx",
+   "file": "effects/classic-fx/classic-fx.umfx",
    "bytes": 79810,
    "sha256": "e5af510ed6d38a7b3f98d98986b30a8340eb62ae925907c4896498b3fccf274a",
    "minVersion": 61,
-   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the AbsentMotion team",
+   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the UnknownMotion team",
    "contents": [
     {
      "id": "classic-fx.ball-action",

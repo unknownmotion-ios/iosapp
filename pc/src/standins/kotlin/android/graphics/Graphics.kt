@@ -46,7 +46,7 @@ class Bitmap(val image: BufferedImage) {
         val data = if (jpeg) {
             val info = org.jetbrains.skia.ImageInfo(width, height, org.jetbrains.skia.ColorType.RGBA_8888, org.jetbrains.skia.ColorAlphaType.UNPREMUL)
             org.jetbrains.skia.Image.makeRaster(info, rgba, width * 4).use { it.encodeToData(org.jetbrains.skia.EncodedImageFormat.JPEG, q)?.use { d -> d.bytes } }
-        } else app.absentmotion.pc.engine.DesktopNative.encodeWebp(rgba, width, height, q, format == CompressFormat.WEBP_LOSSLESS || (format == CompressFormat.WEBP && q == 100))
+        } else app.unknownmotion.pc.engine.DesktopNative.encodeWebp(rgba, width, height, q, format == CompressFormat.WEBP_LOSSLESS || (format == CompressFormat.WEBP && q == 100))
         out.write(data ?: return false)
         return true
     }

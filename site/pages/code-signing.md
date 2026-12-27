@@ -1,7 +1,7 @@
 ---
 title: Code signing policy
 site_only: true
-summary: Who signs the Windows version of AbsentMotion, what is signed, and what the app sends over the internet.
+summary: Who signs the Windows version of UnknownMotion, what is signed, and what the app sends over the internet.
 ---
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
@@ -9,7 +9,7 @@ Releases are not signed yet. Signing starts with the first release after SignPat
 
 ## What is signed
 
-The Windows files built from the [source code](@repo) by its GitHub Actions workflow: the app launcher `AbsentMotion.exe`, the engine `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program (`-windows-x64-setup.exe`). Files made by other projects that ship inside the app are not signed with this certificate: the Java runtime's files are signed by JetBrains and Microsoft, and Skiko's `skiko-windows-x64.dll` (JetBrains) comes unsigned from its project. Windows shows SignPath Foundation as the publisher of the signed files.
+The Windows files built from the [source code](@repo) by its GitHub Actions workflow: the app launcher `UnknownMotion.exe`, the engine `amdesktop.dll`, the updater `UnknownMotionSetup.exe` and the setup program (`-windows-x64-setup.exe`). Files made by other projects that ship inside the app are not signed with this certificate: the Java runtime's files are signed by JetBrains and Microsoft, and Skiko's `skiko-windows-x64.dll` (JetBrains) comes unsigned from its project. Windows shows SignPath Foundation as the publisher of the signed files.
 
 ## Team roles
 
@@ -29,4 +29,4 @@ The full text is the [privacy policy](@privacy-file). The app has no account, an
 
 These are plain HTTPS downloads from GitHub, Google Fonts, Hugging Face, python.org (the Video Downloader on Android) and the sites of the links you give and where they redirect. Send between devices goes straight between your own devices on your local network, encrypted.
 
-On a computer, while "Show in Discord status" is on, the app tells the Discord app on the same computer that AbsentMotion is open (no project details); nothing goes online from AbsentMotion for this.
+On a computer, while "Show in Discord status" is on, the app tells the Discord app on the same computer that UnknownMotion is open (no project details); nothing goes online from UnknownMotion for this.

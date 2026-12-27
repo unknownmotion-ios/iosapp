@@ -2,9 +2,8 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M31.447,45.792 A24,24 0 0 1 74.785,42" android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineCap="round" />
-    <path android:pathData="M44.238,75.925 A24,24 0 0 1 30.131,56.509" android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineCap="round" />
-    <path android:pathData="M64.521,75.571 A24,24 0 0 1 54.838,77.985" android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineCap="round" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M69.412,68.776 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M47,54 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 z" />
+    <path android:fillColor="#FF4FF5DC" android:pathData="M25.35,70.5 H82.65 C83.948,70.5 85,71.552 85,72.85 V72.85 C85,74.148 83.948,75.2 82.65,75.2 H25.35 C24.052,75.2 23,74.148 23,72.85 V72.85 C23,71.552 24.052,70.5 25.35,70.5 Z" />
+    <path android:fillColor="#B84FF5DC" android:pathData="M32.4,79.2 H75.6 C76.373,79.2 77,79.827 77,80.6 V80.6 C77,81.373 76.373,82 75.6,82 H32.4 C31.627,82 31,81.373 31,80.6 V80.6 C31,79.827 31.627,79.2 32.4,79.2 Z" />
+    <path android:fillColor="#FFF8FBFF" android:pathData="M52.604 141.768Q37.644 141.768 30.572 133.37Q23.5 124.97200000000001 23.5 108.652V21.0H46.756V107.7Q46.756 110.69200000000001 47.096000000000004 113.446Q47.436 116.2 48.66 117.968Q49.884 119.736 52.604 119.736Q55.391999999999996 119.736 56.616 118.00200000000001Q57.84 116.268 58.146 113.48Q58.452 110.69200000000001 58.452 107.7V21.0H81.708V108.652Q81.708 124.97200000000001 74.636 133.37Q67.56400000000001 141.768 52.604 141.768Z" />
+    <path android:fillColor="#FFF8FBFF" android:pathData="M48.8 140.68V21.0H85.24799999999999L95.312 93.964L105.30799999999999 21.0H142.096V140.68H120.2V54.456L106.464 140.68H84.976L70.42399999999999 54.456V140.68Z" />
 </vector>

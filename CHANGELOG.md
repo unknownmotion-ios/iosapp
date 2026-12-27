@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to AbsentMotion are listed here, newest first. The format follows
+All notable changes to UnknownMotion are listed here, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions use `major.minor.patch`.
 
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
@@ -39,12 +39,12 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 
 ## [5.7.0]
 
-I want to make 6.0 a big update. Because of this, there will be 1 single patch for 5.7, with there being a week delay before it reaches the 6.0 update. There will be no 5.8. I hope everyone enjoys this version and reports back any bugs in the <ins>[Discord](https://discord.gg/absentmotion)</ins>, or on the <ins>[Form](https://forms.gle/6bY8KBPMKc2iUypV6)</ins>.
+I want to make 6.0 a big update. Because of this, there will be 1 single patch for 5.7, with there being a week delay before it reaches the 6.0 update. There will be no 5.8. I hope everyone enjoys this version and reports back any bugs in the <ins>[Discord](https://discord.gg/unknownmotion)</ins>, or on the <ins>[Form](https://unknownmotion.invalid/feedback)</ins>.
 
-Join the Discord here if you have any recommendations for the 6.0 update or bugs you've found! [discord.gg/absentmotion](https://discord.gg/absentmotion)
+Join the Discord here if you have any recommendations for the 6.0 update or bugs you've found! [discord.gg/unknownmotion](https://discord.gg/unknownmotion)
 
 ### Added
-- Text Physics effect: letters fall onto the screen edges (default), a floor or a chosen layer and break apart, with gravity, direction, bounce, rotation, scatter force, friction and fade out. Built on physics code by [skybord32222](https://github.com/skybord32222/AbsentMotion) (dyn4j 5.0.2).
+- Text Physics effect: letters fall onto the screen edges (default), a floor or a chosen layer and break apart, with gravity, direction, bounce, rotation, scatter force, friction and fade out. Built on physics code by [skybord32222](https://github.com/skybord32222/UnknownMotion) (dyn4j 5.0.2).
 - 2D Collider now also works as a wall for Text Physics.
 - Recording: pause and resume, redo, and after finishing a Play button with a seek bar to hear the take.
 - Paste Style options like Alight: tap Paste Style to paste with the current choices, or open the seven toggles (Color & Fill, Border & Shadow, Blending & Opacity, Move & Transform, Edit Text, Effects, Speed); turned-off toggles stay off until a new copy. Based on the selective Paste Style work by [dexkaua](https://github.com/dexkaua).
@@ -58,7 +58,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 ### Changed
 - Colour wheels move relative to the drag, slower, instead of jumping to the finger.
 - Oscillate sliders drag like Alight's.
-- Effect packs (.abmfx) can hold up to 200 effects instead of 20.
+- Effect packs (.umfx) can hold up to 200 effects instead of 20.
 - Effect rows keep the effect name still while opening and closing.
 - The New effects category label is animated.
 - Shortcuts accept the mouse wheel with any modifier, and Ctrl on Mac.
@@ -114,7 +114,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 ## [5.6.5]
 
 ### Added
-- Home: Presets tab next to Assets, listing every preset, with a picture or video picker at the top that previews all presets on it, Back up presets (one .absbackup file with only presets) and Load presets (a presets backup, a full backup or one preset file).
+- Home: Presets tab next to Assets, listing every preset, with a picture or video picker at the top that previews all presets on it, Back up presets (one .umbackup file with only presets) and Load presets (a presets backup, a full backup or one preset file).
 - Try a Preset: theme-coloured Apply button and Load presets beside Save preset.
 - Editor settings: Advanced section with Preview Quality, including Auto, which lowers the preview while frames take too long and returns to full when it keeps up or the view is still.
 - Inside a group, Export becomes Export Group and exports only that group (group name as file name, unused media left out).
@@ -137,7 +137,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 - Linux: hardware video encoders are probed in a child process, so a crashing driver no longer freezes the app. Contributed by [sanzydev](https://github.com/sanzydev) (#146, #143).
 
 ### Removed
-- Settings > Advanced (computers: Settings > Updates): the Allow unsigned tools switch. To try a tool you made, use AbsentMotion Tester, a separate app with unsigned tools allowed, from [AbsentMotion-Testing](https://github.com/Comett1225/AbsentMotion-Testing/releases).
+- Settings > Advanced (computers: Settings > Updates): the Allow unsigned tools switch. To try a tool you made, use UnknownMotion Tester, a separate app with unsigned tools allowed, from [UnknownMotion-Testing](https://github.com/your-org/UnknownMotion-Testing/releases).
 
 ## [5.6.4]
 
@@ -183,7 +183,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 - Windows: FFamp retries the finished-file rename for up to 10 s when antivirus, OneDrive or Explorer holds the file, and the app's own final move does the same; output write errors name the failed step and the system error.
 - Desktop export: a failed direct read is redrawn (then drawn on the processor) instead of failing with "Frame 0 could not be drawn"; a result that does not look like the drawn frames is exported again with direct reads before other encoders are tried.
 - iOS export: the stall check sees native work, the screen stays awake during export, a late continued-processing task completes at once, and the task registers only when Info.plist permits the bundle's identifier (re-signed copies).
-- iOS: .absbackup is a declared type and */* pickers allow public.data, so Recover from backup can select the file.
+- iOS: .umbackup is a declared type and */* pickers allow public.data, so Recover from backup can select the file.
 - Copy Background layers with Mask To Layer, Effects Reach Outside and a blend mode clear the whole blended layer before drawing, so Add or Screen no longer adds the whole picture again (stacked Alight CC presets went white).
 - Imported Alight effects (locallyApplied="true") are no longer dimmed in the effects list; Hexagon Array uses the effect scale for its cell size; Electric Edges and Hexagon Array imports get Alight's defaults for omitted properties.
 - Community XML presets and stored presets are migrated, so foreign text-transform effects apply; multi-layer presets pick the matching layer with effects; "Preset applied" is not shown when the edit was refused.
@@ -399,7 +399,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 - The Loop sheet also loops keyframed effect settings (mesh, physics, 3D and others). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#75).
 - Cyclic easing has Repeat and Ping-Pong buttons on the graph. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#74).
 - Backup to WebDAV: Settings > Backup can upload the full backup to a WebDAV folder (Nextcloud, ownCloud, Box and others); the password is never stored. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#76).
-- Bump Map 2: six built-in surfaces (canvas, crumpled leather, cracked earth, rough plaster, wood planks, stucco wall), colouring (black, the layer's colour or a chosen colour), texture scale, stretch, angle, crop and mirror, and full lighting (direction, depth, intensity, shine, specular, ambient, light and shine colours). It can also take its bumps from the layer's own brightness. Alight Motion's Bump Map imports with every setting. The textures are AbsentMotion's own.
+- Bump Map 2: six built-in surfaces (canvas, crumpled leather, cracked earth, rough plaster, wood planks, stucco wall), colouring (black, the layer's colour or a chosen colour), texture scale, stretch, angle, crop and mirror, and full lighting (direction, depth, intensity, shine, specular, ambient, light and shine colours). It can also take its bumps from the layer's own brightness. Alight Motion's Bump Map imports with every setting. The textures are UnknownMotion's own.
 
 ### Fixed
 - Computers: the timeline's bottom scrollbar can be dragged with the mouse. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (from #73).
@@ -412,7 +412,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 - Big projects with many effects inside groups (for example Edge Glow on shapes in large Alight groups) no longer run out of memory while playing or exporting: the engine sends its GPU work in smaller parts and waits for the GPU now and then, also inside groups, and effects in a group work only on the part of the group you can see. Edge Glow is also faster.
 - Export page: on very heavy projects it no longer encodes a long sample in the background to guess the file size (which made scrolling lag and could run out of memory); it estimates the size from the settings instead when sampling would take too long.
 - Alight import: a font the creator imported in Alight (such as cinzel_bold.ttf) is taken from Google Fonts when it has the same name, instead of being reported as not installed.
-- Alight import looks closer to Alight Motion for many effect settings (measured against Alight's own exports, average match up from 34.2 to 36.7 dB over 109 settings): Edge Glow with Blend above 1 draws clean thick outlines, Glow Scan keeps its white outline, Soft Glow's boosted highlights wash out instead of turning saturated, Pixelate in screen space lines its cells up with the frame, Gradient Overlay without a saved opacity uses Alight's 75%, two-way Radial Wipe feathers both edges, Four Color Gradient blends like Alight at high Blend, Chroma Key on black keeps the right parts, Tiles with Mirror, Flip moving in depth, Gradient Map with see-through colour stops and Smooth Bevel's light direction. Simple Starfield from Alight draws Alight's sparse, blocky stars of mixed size and brightness (new Blocky style) instead of a dense field of round dots. The settings these need sit under Advanced and keep AbsentMotion's own look by default.
+- Alight import looks closer to Alight Motion for many effect settings (measured against Alight's own exports, average match up from 34.2 to 36.7 dB over 109 settings): Edge Glow with Blend above 1 draws clean thick outlines, Glow Scan keeps its white outline, Soft Glow's boosted highlights wash out instead of turning saturated, Pixelate in screen space lines its cells up with the frame, Gradient Overlay without a saved opacity uses Alight's 75%, two-way Radial Wipe feathers both edges, Four Color Gradient blends like Alight at high Blend, Chroma Key on black keeps the right parts, Tiles with Mirror, Flip moving in depth, Gradient Map with see-through colour stops and Smooth Bevel's light direction. Simple Starfield from Alight draws Alight's sparse, blocky stars of mixed size and brightness (new Blocky style) instead of a dense field of round dots. The settings these need sit under Advanced and keep UnknownMotion's own look by default.
 - Edge Glow imported with Blend above 1 skips a glow pass it does not use, so such projects play and export faster.
 - Export page: the export time is measured on frames that are already set up, so the first visit no longer shows minutes for a project that exports in well under a minute, and the file size of short projects is measured again in that case.
 
@@ -425,7 +425,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 
 ### Added
 - Speed panel: Shrink end to playhead and Stretch end to playhead buttons under the speed ruler change the layer's length to the playhead and speed its content up or down to fit, keeping keyframes, speed ramps, time remap and group timing in step (one Undo step). Contributed by [krutkrutaya](https://github.com/krutkrutaya).
-- Building from source: `-PamTest=true` builds a test copy (`app.absentmotion.test`, AbsentMotion Test) that installs next to the normal app with its own data.
+- Building from source: `-PamTest=true` builds a test copy (`app.unknownmotion.test`, UnknownMotion Test) that installs next to the normal app with its own data.
 
 ### Changed
 - Opacity & Blend: blend categories open and close smoothly, and the arrow turns instead of jumping.
@@ -457,7 +457,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 
 ### Changed
 - iPad: the editor is laid out like Alight Motion on iPad, with the left rail in the theme's bar colour, the project name next to Settings and Export, a 320 dp side panel, and two projects per row on the Home screen in landscape.
-- iPhone and iPad: the app's own bars and buttons as on Android; only on/off switches use the iOS look. Check for updates says when a new version is out and opens absentmotion.com.
+- iPhone and iPad: the app's own bars and buttons as on Android; only on/off switches use the iOS look. Check for updates says when a new version is out and opens unknownmotion.invalid.
 - Themes: a theme file can have phone, tablet and computer sections that change only the colours they list; Light Green has a darker side panel on tablets.
 - Tools, Community and custom tool pages open without the window animation.
 - Add > Templates fills left to right, top to bottom.
@@ -476,8 +476,8 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 ## [5.5.0] - 2026-12-05
 
 ### Added
-- iPhone and iPad: AbsentMotion for iOS 17 and later, the same app as on Android and computers, with iOS's own glass bars, Photos and Files, the camera, the Music library and export notifications; shipped as an .ipa file to sideload.
-- Custom tools: tools from Home > Community > Tools, each checked and signed by AbsentMotion (unsigned or changed tools are refused); tools can add buttons next to Crop and AI, forms, an editor label, a Home background gradient, vibrations, keyframes and AI upscaling; Home > Tools lists added tools to turn on or off, set up or remove; first tools Text Physics, Background Gradient, Build Timer and Frame Grab.
+- iPhone and iPad: UnknownMotion for iOS 17 and later, the same app as on Android and computers, with iOS's own glass bars, Photos and Files, the camera, the Music library and export notifications; shipped as an .ipa file to sideload.
+- Custom tools: tools from Home > Community > Tools, each checked and signed by UnknownMotion (unsigned or changed tools are refused); tools can add buttons next to Crop and AI, forms, an editor label, a Home background gradient, vibrations, keyframes and AI upscaling; Home > Tools lists added tools to turn on or off, set up or remove; first tools Text Physics, Background Gradient, Build Timer and Frame Grab.
 - Drawing: a top row above the brush size with Undo, Redo, Eyedropper, Layers (move layers up and down, tap one to draw on it), Mask Brush and Cut Selection to New Layer.
 - Brush library: Brush type > More brushes… with built-in, installed and Community brushes and a sample stroke each; imports Photoshop .abr, Procreate .brush and .brushset, Krita .kpp and .bundle, GIMP .gbr, .gih and .vbr, MyPaint .myb and PNG, JPEG or WebP pictures as tips.
 - Editor: the open panel stays open when you switch to another layer that can use it (#51).
@@ -487,7 +487,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 - Timeline: while a clip is trimmed or moved, the top of the timeline shows its Start, End and Duration, its In and Out points in the source, and the Change in length.
 
 ### Changed
-- Licence: 5.5 and later are released under the Apache License 2.0, with a NOTICE whose credit ("Based on AbsentMotion by the AbsentMotion authors") must be kept and shown by anyone who builds on AbsentMotion. 5.0 to 5.4.6 stay under GPL-3.0. FFamp's own code is Apache-2.0 too; its FFmpeg-based decoders, LAME, mpg123 and libde265 stay under the LGPL.
+- Licence: 5.5 and later are released under the Apache License 2.0, with a NOTICE whose credit ("Based on UnknownMotion by the UnknownMotion authors") must be kept and shown by anyone who builds on UnknownMotion. 5.0 to 5.4.6 stay under GPL-3.0. FFamp's own code is Apache-2.0 too; its FFmpeg-based decoders, LAME, mpg123 and libde265 stay under the LGPL.
 
 - Export: FFamp's own H.264 encoder replaces x264 where a device has no encoder of its own; the graphics card's encoder is used first everywhere; Linux exports H.264 on the graphics card (VA-API); H.265 / HEVC uses only the device's own encoder and the app says when there is none; FFamp's own MPEG-4 Part 2 (DivX, Xvid) and MPEG-1/2 decoders replace Xvid and libmpeg2.
 - The Edit Drawing panel opens taller and slides up and down.
@@ -508,7 +508,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 Optimisations and features contributed by platinumcm. Join their Discord: [discord.gg/devizon](https://discord.gg/devizon)
 
 ### Added
-- Windows setup: a language step first, set to Windows' display language, with 27 languages in their own names (right to left for Arabic, Persian, Urdu and Hebrew) and the choice carried over to the app; the folder step shows how much AbsentMotion needs and how much is free, with the reason when a folder cannot be used; running the setup over an MSI install takes it over and removes the MSI; the MSI is no longer built.
+- Windows setup: a language step first, set to Windows' display language, with 27 languages in their own names (right to left for Arabic, Persian, Urdu and Hebrew) and the choice carried over to the app; the folder step shows how much UnknownMotion needs and how much is free, with the reason when a folder cannot be used; running the setup over an MSI install takes it over and removes the MSI; the MSI is no longer built.
 - Draw on Layer: the freehand tools paint straight onto an image, video, shape or text layer (a Draw on Layer tile after the layer's other tools); the strokes move, scale and fade with the layer, stay inside its box, and the eraser removes the layer's own pixels.
 - Brush types for the freehand Brush: Classic, Digital Pen, Hard, Soft, Airbrush, Dip Pen, Felt Tip, Pencil and Chalk, with Spacing, Flow and Grain under Advanced; soft, airbrush, pencil and chalk strokes build up, pencil and chalk have a paper grain, pens follow pressure or speed; drawings made before draw exactly as they did.
 - Mask Brush: paint to hide part of any layer and Restore to bring it back, with soft edges, the brush types and an On/Off switch (at the end of Opacity & Blend, and inside the Draw tool); Cut Selection to New Layer puts the painted part in its own copy of the layer at the same place; hidden parts are not picked when tapping.
@@ -562,11 +562,11 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 ### Added
 - Remove Object (AI): tap or paint over a person or thing and fill it with background; Light (MI-GAN) and Strong (LaMa) models, video uses background from other frames, macOS subject finder for tapping.
-- Discord status on computers (Rich Presence with the AbsentMotion logo), switch in Settings > Editor.
+- Discord status on computers (Rich Presence with the UnknownMotion logo), switch in Settings > Editor.
 - Computers: double-click a value box to type the number in place; the number pad only for touch input.
-- Windows: one setup .exe download, AbsentMotion's own launcher (starts from any folder name, also with Arabic letters and on Windows 10 before 1903 through the folder's short name), JetBrains-signed runtime files.
+- Windows: one setup .exe download, UnknownMotion's own launcher (starts from any folder name, also with Arabic letters and on Windows 10 before 1903 through the folder's short name), JetBrains-signed runtime files.
 - Settings > Editor > Playhead sticks to bookmarks (phones scrub freely again by default).
-- Customize quick settings shows a pretend drawer; the AbsentMotion card stays first and a cog at the bottom opens Settings.
+- Customize quick settings shows a pretend drawer; the UnknownMotion card stays first and a cog at the bottom opens Settings.
 - Presets screen: a Save Preset pill at the top saves the selected layer as a new preset (same as ••• > Save Preset).
 - Paste (Ctrl/Cmd+V) a copied picture, GIF, video or https link, and drop pictures and videos from a browser or folder onto the Media panel (list only), the timeline (at the drop time) or the preview; Android: keyboard paste and drops from other apps.
 - Timeline: Shift+drag draws a selection box also when it starts on a clip, Cmd/Ctrl+drag adds to the selection.
@@ -589,7 +589,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - Copy Background cleared the canvas outside the layer; Ungroup breaking the look of groups with 3D content (now greyed out for them); transition removal re-trimming clips; masks left outside groups.
 - Computers: the Done screen's looping preview and the media viewer made a new picture every frame (memory grew ~45 MB/s until the computer slowed down); cancelling an export waited for a stuck encoder; Media Foundation encoders and decoders are shut down when closed and a stalled hardware encoder times out; graphics memory freed around exports; Java heap capped at 35% and returned after 30 s; exports run below normal priority and software encoders leave one core free.
 - "Frame N could not be drawn" on computers; background exports not saved after the app was closed; 540p H.264 hardware encoder; exports needing twice the space.
-- Windows: the JVM could crash at start on a damaged start-up archive (app-*.jsa); the archive's checksums are now checked, only the first AbsentMotion process for a folder writes it, an empty one is removed, and after a start that died before the app ran the launcher removes it and starts without archives (off for that version after a second time).
+- Windows: the JVM could crash at start on a damaged start-up archive (app-*.jsa); the archive's checksums are now checked, only the first UnknownMotion process for a folder writes it, an empty one is removed, and after a start that died before the app ran the launcher removes it and starts without archives (off for that version after a second time).
 - Crash reading unreadable gallery videos on Windows; 5.1 sound too loud on computers; Linux camera drift; memory kept after exports and closed projects.
 - Phones: MOV exports were relabelled MP4 files whose AAC sound Apple's players refused (silent in QuickTime, Safari, iPhone); FFamp now writes real MOV files (64-bit builds). AAC packet times wandered up to 23 ms (drift and clicks in some players); they now follow the sample count.
 - An export (video, GIF, picture) that finished while the app was out of sight was lost when the app was swiped away afterwards although the notification said Export finished; it is saved at once now.
@@ -620,8 +620,8 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - **Pivot** - **double-click** the Move pad, or use **••• › Pivot**, to move the pivot, like on phones.
 - **Keyboard shortcuts** - **Help › Keyboard shortcuts** opens a page with every shortcut for **macOS**, **Windows** and **Linux**.
 - **Skip buttons** - **↑** and **↓** skip to the selected clip's **start**, **end**, **keyframes** and **beats**.
-- **FFamp everywhere** - AbsentMotion's own media engine now reads, exports, merges, shows music covers and records from the **camera** on every computer, and **FFmpeg is gone**: the Windows download is about **30% smaller**.
-- **Linux** - AbsentMotion for **Linux** (x86_64) is back.
+- **FFamp everywhere** - UnknownMotion's own media engine now reads, exports, merges, shows music covers and records from the **camera** on every computer, and **FFmpeg is gone**: the Windows download is about **30% smaller**.
+- **Linux** - UnknownMotion for **Linux** (x86_64) is back.
 - **Background picture** - choose a picture behind the main pages in **Customization**.
 
 ### Changed
@@ -821,7 +821,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - **Import many at once** - pick **several files** in **Import**, or share a **zip of XML projects** from Alight Motion: every project in it is imported, up to **1000** at a time.
 
 ### Fixed
-- **Graphics driver crashes on computers** - on Windows and Linux the first start of each version **tests the graphics card in a separate process**, so a driver crash no longer closes the app: AbsentMotion then draws **without the graphics card** and says so.
+- **Graphics driver crashes on computers** - on Windows and Linux the first start of each version **tests the graphics card in a separate process**, so a driver crash no longer closes the app: UnknownMotion then draws **without the graphics card** and says so.
 - **Keyframe curves** - a handle now follows your finger from the **first touch**, instead of sometimes not moving at all.
 
 ## [5.3.2] - 2026-11-26
@@ -930,7 +930,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 ### Added
 
 #### Dutch
-- **Nederlands** - AbsentMotion now speaks **Dutch**: the whole app, every effect's name, settings and description, and the help pages. Pick it in **Settings > Language**, or it starts in Dutch when your device is set to Dutch.
+- **Nederlands** - UnknownMotion now speaks **Dutch**: the whole app, every effect's name, settings and description, and the help pages. Pick it in **Settings > Language**, or it starts in Dutch when your device is set to Dutch.
 
 #### Send between devices
 - **Send between devices** - send a project from your **phone to your computer**, or back, on the **same Wi-Fi**. Open **Tools > Send between devices** or a project's **•••** menu > **Send to another device**.
@@ -970,7 +970,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 #### Import and projects
 - **Fill / Fit / Stretch** - choose how a **picture or video fill** sits in its layer.
-- **QR codes from pictures** - **Import project from link** reads **Alight Motion** and **AbsentMotion** QR codes from your **gallery** or **files**, **several at once**.
+- **QR codes from pictures** - **Import project from link** reads **Alight Motion** and **UnknownMotion** QR codes from your **gallery** or **files**, **several at once**.
 - **Alight Motion importer** tool - keeps **links** and **QR codes** in one place.
 
 #### Export
@@ -1088,8 +1088,8 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 #### Computers
 - **Windows** - installs from the old **.msi** move to the **faster updater** with the next update, and the **desktop shortcut stays** where you put it.
-- **Windows** - when **Smart App Control** or an **antivirus** blocks part of AbsentMotion, the app names the **blocked file** and says **how to allow it**.
-- **Mac** - the install help has the **Terminal command** that lets AbsentMotion open.
+- **Windows** - when **Smart App Control** or an **antivirus** blocks part of UnknownMotion, the app names the **blocked file** and says **how to allow it**.
+- **Mac** - the install help has the **Terminal command** that lets UnknownMotion open.
 
 ### Fixed
 
@@ -1158,9 +1158,9 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 ### Added
 
-- **Import projects from links**. Preview public Alight Motion shares before importing. On Android, open supported links with AbsentMotion or Alight Motion.
+- **Import projects from links**. Preview public Alight Motion shares before importing. On Android, open supported links with UnknownMotion or Alight Motion.
 - **Recommended effects**. The Effects browser opens with three effects picked for the selected layer from its type, its animation, its current effects, Recents and Favorites. A green or blue screen in the clip or picture brings Chroma Key first, beat marks bring a Beat effect, a quick clip in a longer edit brings Shake, a cut-out picture brings Drop Shadow and dark footage brings Exposure.
-- **Added effects**. Add effects other people made from an `.abmfx` pack or `.json` file in Effects > Added, on phones by opening or sharing the file and on computers by dropping it on the window. The app shows each effect on a sample picture and checks it works on the device first. Hold an added effect to remove it, and a project that uses an added effect you don't have says which one is missing. Added effects stay in Effects > Added, one folder per creator, with an added badge on every tile and in the layer's effect list. Hold an effect to show it in the category its creator chose (built-in categories only), or hold a creator folder to show it as its own category at the bottom of the Effects Library. Effects update by version, and Fun Pack by AbsentMotion is the first Community effect pack.
+- **Added effects**. Add effects other people made from an `.umfx` pack or `.json` file in Effects > Added, on phones by opening or sharing the file and on computers by dropping it on the window. The app shows each effect on a sample picture and checks it works on the device first. Hold an added effect to remove it, and a project that uses an added effect you don't have says which one is missing. Added effects stay in Effects > Added, one folder per creator, with an added badge on every tile and in the layer's effect list. Hold an effect to show it in the category its creator chose (built-in categories only), or hold a creator folder to show it as its own category at the bottom of the Effects Library. Effects update by version, and Fun Pack by UnknownMotion is the first Community effect pack.
 - **Community effects**. The Community tab has an Effects page next to Projects and Presets, and the Community guide explains how to make and share an effect.
 - **Drag to reorder Tools**. In Change layout, hold a tool and drag it anywhere in the list, alongside the up and down arrows. The list scrolls when you drag near its top or bottom.
 
@@ -1179,7 +1179,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 - **Background updates on Android**. Leave the app or hide the card while it downloads. Notifications show progress with Cancel and tell you when the update is ready or stopped. When notifications are off, the card asks you to keep the app open.
 - **Change layout in Tools**. Open More options to move tools up or down, reset the order, or save it for next time.
-- **Share to AbsentMotion on Android**. Copy videos, pictures and sounds into the open project as top layers. From Home, choose an existing project, create one from the clip, or cancel.
+- **Share to UnknownMotion on Android**. Copy videos, pictures and sounds into the open project as top layers. From Home, choose an existing project, create one from the clip, or cancel.
 - **Drive or folder on Android**. Link a USB drive, SD card or folder from Media or Audio to browse its clips alongside the phone's library.
 
 ### Changed
@@ -1217,7 +1217,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 ### Added
 
-- Community library: the Community tab lists projects and presets shared by other people, with search (title, creator, tags), Newest first or A to Z sorting, tags to include or exclude, details and Add. Downloads are checked by size and SHA-256. Open form at the top of the tab links the Community submission form: upload the file to any file host (anonymous, Google Drive or MEGA) and send the link. Presets are shared from Templates > My Presets > Share to Community as a .absproj preset bundle (at most 20 MB) with a placeholder picture or video; My Presets cards show each preset on its placeholder, and opening a preset bundle adds it to My Presets.
+- Community library: the Community tab lists projects and presets shared by other people, with search (title, creator, tags), Newest first or A to Z sorting, tags to include or exclude, details and Add. Downloads are checked by size and SHA-256. Open form at the top of the tab links the Community submission form: upload the file to any file host (anonymous, Google Drive or MEGA) and send the link. Presets are shared from Templates > My Presets > Share to Community as a .umproj preset bundle (at most 20 MB) with a placeholder picture or video; My Presets cards show each preset on its placeholder, and opening a preset bundle adds it to My Presets.
 - Community guidelines (COMMUNITY_GUIDELINES.md): the Community bundle checklist asks to confirm they are followed and opens them inside the app.
 - AI Enhance for images (Realistic or Anime and cartoon, Max quality on computers with Real-ESRGAN x4plus models), Tools > Enhance Image, and a before/after slider after every image enhance.
 - Record keyframes while playing, with a count-in and playback speed (hold Play), Overwrite while recording (hold the keyframe button), keyframe thinning and one undo step per recording.
@@ -1396,7 +1396,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - Alight multiply and subtract opacity now also applies to layers inside groups.
 - Old projects no longer get effect settings doubled or dropped when opened.
 - Alight projects imported earlier with old Tiles scaling now show the re-import tip.
-- Projects made in AbsentMotion no longer get Alight colour handling or the re-import tip.
+- Projects made in UnknownMotion no longer get Alight colour handling or the re-import tip.
 - A damaged SVG file no longer hangs or crashes the app.
 - Importing a large non-project file now says what the file really is.
 - Media names differing only in capitals no longer overwrite each other.
@@ -1551,7 +1551,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 - yt-dlp updates now install on Windows instead of downloading again every time.
 - The daily yt-dlp update now installs on Windows.
-- Updating no longer force-closes a minimized AbsentMotion window.
+- Updating no longer force-closes a minimized UnknownMotion window.
 - Some videos no longer show wrong colours at the bottom on Windows.
 - The bottom of the colour wheel's degrees is no longer cut off.
 
@@ -1705,9 +1705,9 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 ### Changed
 
 - Crop: a small crop box is zoomed in so it is easy to adjust, and the view fits it again after each drag.
-- Alight Motion import: Mirror, Matte Choker, Luma Stamper and Glow look the same as in Alight Motion, and Chromatic Zoom Blur looks very close. Projects made in AbsentMotion look as before.
+- Alight Motion import: Mirror, Matte Choker, Luma Stamper and Glow look the same as in Alight Motion, and Chromatic Zoom Blur looks very close. Projects made in UnknownMotion look as before.
 - Phones with an Adreno 735 graphics chip, such as the Poco F6, start with OpenGL, since effects, text and the selection outline drew wrongly with Vulkan.
-- The app's links point to absentmotion.com.
+- The app's links point to unknownmotion.invalid.
 - Compatible version: the About page says which features ask first, instead of calling them left out.
 
 ### Fixed
@@ -1721,7 +1721,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 ### Added
 
 - Light and Dark mode: Select your theme on the first start or later in Settings > Editor. System default follows the device live and waits for a running export or job to finish. Dark covers the whole app, Home included, and switching fades smoothly.
-- Vibration: the app's haptics also work when the system touch vibration is off, while Vibration is on in AbsentMotion.
+- Vibration: the app's haptics also work when the system touch vibration is off, while Vibration is on in UnknownMotion.
 - Time Remap: a Remap tab in Speed keyframes which moment of a video shows, to speed it up, freeze it or play it backwards inside one layer.
 - Tools inside the editor: a Tools tab in the + menu, and Tools in the left rail on a computer. Compress, Trim, Extract Audio, Make a GIF and the Video Downloader add their result to the project.
 - Video Downloader on Windows, Mac and Linux, with a one-time add-on.
@@ -1748,8 +1748,8 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - Font filters: a cleaner filter menu in the font picker, with a Popular / Alphabetical switch and a proper language menu.
 - 3D models: the 3D effects category is greyed out for them, since a model is already 3D.
 - Updates on a computer: they install themselves after the download and close every open window first, and the next start says what went wrong when one fails.
-- Windows updates: AbsentMotion's own installer, about 12 times faster than the Windows installer (about 11 seconds instead of about 2 minutes 15 seconds).
-- Windows installer: keeps files you added to AbsentMotion's folder, names the program that keeps a file in use, and asks before an older version replaces a newer one.
+- Windows updates: UnknownMotion's own installer, about 12 times faster than the Windows installer (about 11 seconds instead of about 2 minutes 15 seconds).
+- Windows installer: keeps files you added to UnknownMotion's folder, names the program that keeps a file in use, and asks before an older version replaces a newer one.
 - Mac updates: the app replaces itself.
 - Optical flow frame interpolation: sharper at every level.
 
@@ -1975,7 +1975,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - Compress: clearing the "Aim for a file size" field and typing no longer gives ten times the value.
 - Discord preset: small low-resolution videos are no longer refused as too long.
 - Tools Save: repeated taps no longer save duplicates, and closing the sheet no longer shows a false failure.
-- Saved location: tools no longer say "Saved to Movies/AbsentMotion" on Windows and Linux.
+- Saved location: tools no longer say "Saved to Movies/UnknownMotion" on Windows and Linux.
 - Trim and GIF range: the frame strip is no longer mirrored in right-to-left languages.
 - Trim: picking the same video again resets Fast mode.
 - Backup and restore: Stop pressed at the last moment is reported correctly.
@@ -2065,7 +2065,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 ### Added
 
-- AbsentMotion on the computer: a desktop version for Macs (Apple silicon and Intel), Windows and Linux. It runs the phone's own editor, effects and export, laid out for a mouse and a keyboard, with a media library, an inspector, a mouse timeline, right-click menus, keyboard shortcuts, files dropped into the window, linked folders, the webcam, export in the background and in-app updates.
+- UnknownMotion on the computer: a desktop version for Macs (Apple silicon and Intel), Windows and Linux. It runs the phone's own editor, effects and export, laid out for a mouse and a keyboard, with a media library, an inspector, a mouse timeline, right-click menus, keyboard shortcuts, files dropped into the window, linked folders, the webcam, export in the background and in-app updates.
 - Windows: a per-user installer (.msi) with Start menu and desktop shortcuts, for 64-bit Windows 10 and 11.
 - Linux: a .deb package and an AppImage, each for arm64 and x86_64. They run on glibc 2.35 or newer (Ubuntu 22.04, Debian 12 and later).
 - Text effects: Text Shake (letters shake on their own as Shake, Jitter, Wave, Circle or Wobble, or only some letters at a time), Text Blips (types the text out with a blip for each letter, eight voices, heard in the preview and the export) and Font Weight (animate the weight of variable fonts, imported ones too).
@@ -2087,7 +2087,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - Puppet Pin: pins curl the picture smoothly, pin types Position, Bend (with rotation and scale) and Stiff, Triangle Density, Mesh Expansion and Sway.
 - Effect presets: a Presets button on an open effect, a picture for every preset, and favourite presets that show first in the Favorite strip.
 - Several selected clips stretch and split together.
-- Colour palettes in every colour picker on the phone and the desktop (Fill & Color, the full picker, frame and shadow, gradients, text, lights, captions and effect colours): make palettes from a picture (its 8 main colours, or every colour of a palette picture AbsentMotion exported) or from palette files (.gpl, .ase, .pal, .act, .hex), add, duplicate and delete colours, sort them by hue, lightness or saturation, lock a palette, and export it as a PNG strip, .gpl or .ase. Eight built-in palettes are locked; make a copy to change one. Palettes are kept in backups. On the desktop, a palette file dropped on the window joins the library.
+- Colour palettes in every colour picker on the phone and the desktop (Fill & Color, the full picker, frame and shadow, gradients, text, lights, captions and effect colours): make palettes from a picture (its 8 main colours, or every colour of a palette picture UnknownMotion exported) or from palette files (.gpl, .ase, .pal, .act, .hex), add, duplicate and delete colours, sort them by hue, lightness or saturation, lock a palette, and export it as a PNG strip, .gpl or .ase. Eight built-in palettes are locked; make a copy to change one. Palettes are kept in backups. On the desktop, a palette file dropped on the window joins the library.
 - Real 3D part two: Camera Options > Camera View has Sort, By layer or By piece. By piece sorts the pieces of 3D Scatter and 3D Fracture, the faces of 3D models and particles with Depth one by one among the other 3D layers, so objects that pass through each other overlap where they should. Mix pieces with other layers, on the 3D Scatter, 3D Fracture and Particles cards and in Model Options, keeps one layer whole. Pieces that cut through each other are not split, and groups do not mix with the layers around them.
 - Adobe Animate import: .fla files from Flash CS5 on (and XFL folders on the desktop) open through the normal import, Choose file, Share or Open with. Shapes, symbols as groups, pictures, classic tweens with eases, alpha, tint and brightness, masks and MP3 sounds on the main timeline come over; the import report lists them and what was left out, such as text, ActionScript, shape and motion tweens, filters and camera layers. Older binary .fla files get a message that says so.
 - Chromebooks with Intel or AMD chips have their own x86_64 files, -foss-x86_64.apk and -compatible-x86_64.apk. The in-app update picks the right file, and the download page lists them. The Video Downloader is not in these files.
@@ -2210,7 +2210,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 ### Added
 
-- OpenGL ES 3.0 support: phones without Vulkan 1.1, or with a broken Vulkan driver, run AbsentMotion through OpenGL. It is used automatically when Vulkan cannot start, and Settings > Graphics can switch to it. Preview, export, motion blur, Smooth and Datamosh work on it; the heavy AI tools are locked on OpenGL.
+- OpenGL ES 3.0 support: phones without Vulkan 1.1, or with a broken Vulkan driver, run UnknownMotion through OpenGL. It is used automatically when Vulkan cannot start, and Settings > Graphics can switch to it. Preview, export, motion blur, Smooth and Datamosh work on it; the heavy AI tools are locked on OpenGL.
 - The Compatible version runs from Android 8, and a new Compatible 32-bit file (`-compatible-32bit.apk`) covers phones with a 32-bit system.
 - Retro Dither and Pixel Tiles effects. Palette Map gets 17 preset palettes, palettes imported from pictures and from ASE, ACT, GPL, PAL, HEX and Paint.NET files, and 23 dither patterns including Floyd-Steinberg and Atkinson.
 - New effects that also open Alight Motion projects using them: Energy Beam, Grunge, Hexagon Array, Luma Stamper, Matte Fringe and Key Spill Cleaner.
@@ -2235,7 +2235,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 
 ### Credits
 
-- Thanks to [TrueMotion](https://github.com/Mushroom65/TrueMotion) by Mushroom65, a project based on AbsentMotion, for feature ideas, including the Particles effect planned for 4.4.
+- Thanks to [TrueMotion](https://github.com/Mushroom65/TrueMotion) by Mushroom65, a project based on UnknownMotion, for feature ideas, including the Particles effect planned for 4.4.
 
 ## [4.2.1] - 2026-10-29
 
@@ -2258,9 +2258,9 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - Transform has a Pivot tab: X and Y boxes, a grid for the corners, edges and centre of the layer, a trackpad, and a marker on the canvas that can be dragged. Moving the pivot keeps the layer where it is, its child layers stay put, and the pivot can be animated. Reset Pivot is in More, and Reset Transform also resets the pivot.
 - Updates download inside the app. When a newer version is found, the update dialog shows its version and download size, and Download update fetches the matching Latest, Play services or Compatible app file from the GitHub release with a progress bar, Cancel and Try again, instead of opening a browser.
 - Before installing, the app checks the download against the SHA-256 published with the release and checks that it is the same app, the same version type, newer than the installed one and signed with the same key. Anything else is deleted and not installed.
-- Android always asks you to confirm the update. If installing updates from AbsentMotion is not allowed yet, the app explains why and opens the Allow from this source setting as soon as you choose Download update, before anything is downloaded; the download starts when you come back with it turned on, and the setting is checked again before the install. Devices that already allow it are not asked. Your projects and settings stay as they are.
+- Android always asks you to confirm the update. If installing updates from UnknownMotion is not allowed yet, the app explains why and opens the Allow from this source setting as soon as you choose Download update, before anything is downloaded; the download starts when you come back with it turned on, and the setting is checked again before the install. Devices that already allow it are not asked. Your projects and settings stay as they are.
 - An update download that loses its connection tries again by itself and continues where it stopped.
-- If AbsentMotion is closed during an update download, the next start offers to continue it.
+- If UnknownMotion is closed during an update download, the next start offers to continue it.
 - The update dialog says when the connection is metered, for example mobile data.
 - `tools/device_matrix.py` runs the emulator checks on a chosen emulator, or boots a matrix of Android versions, including one with 16 KB memory pages.
 
@@ -2523,7 +2523,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - Restoring a backup could bring back projects that cannot open, and the Android cloud backup went over its 25 MB limit
   and saved nothing.
 - A damaged caption model made captions fail until it was removed in Settings; it is now downloaded again.
-- AbsentMotion .absproj packages were imported as templates instead of projects, and a crafted 3D model file could use
+- UnknownMotion .umproj packages were imported as templates instead of projects, and a crafted 3D model file could use
   hundreds of MB of memory.
 - Many smaller fixes from a full code review.
 
@@ -2783,7 +2783,7 @@ Optimisations and features contributed by platinumcm. Join their Discord: [disco
 - **More effects and controls.** There are now 51 effects, including 11 new effects (among them an Adjustment Layer) and
   choice controls. Effect thumbnails use freely licensed photographs.
 - **Projects from other editors.** Projects made in another editor now open with their effects turned into
-  AbsentMotion's own effects, each editable, and effects keep working when the project is opened again.
+  UnknownMotion's own effects, each editable, and effects keep working when the project is opened again.
 - **Smoother exports.** On the Export screen, *Frame Interpolation* can be set to *Frame blending* or *Optical flow*. Video
   clips whose frame rate is lower than the export frame rate (for example 30 or 40 fps clips in a 60 fps export) get
   new in-between frames, and every clip is sampled at the export frame rate, so the whole video moves smoothly. Off

@@ -1,7 +1,7 @@
 # windows
 
 What only Windows uses: the native build (`build.ps1`, using `native/windows.cmake`), a compatibility header for MSVC
-(`native/compat`) and the app icon (`AbsentMotion.ico`, made by `tools/icon/make_icon.py`). The engine draws with Vulkan
+(`native/compat`) and the app icon (`UnknownMotion.ico`, made by `tools/icon/make_icon.py`). The engine draws with Vulkan
 (`../pc/native/gpu_vulkan.cpp`, shared with Linux), else with OpenGL 3.0 or newer (`../pc/native/gpu_gl.cpp`, for graphics cards
 without a Vulkan driver), else on the CPU; `AM_SKIP_VULKAN=1` skips Vulkan (OpenGL, else the CPU).
 
@@ -26,9 +26,9 @@ an MSI cannot install the setup by themselves; they download it and open it, and
 
 ## launcher
 
-`setup/launcher.cpp` is the app's own `AbsentMotion.exe`. `gradlew createDistributable` builds it with the setup program
+`setup/launcher.cpp` is the app's own `UnknownMotion.exe`. `gradlew createDistributable` builds it with the setup program
 (same CMake project) and copies it over jpackage's launcher in the app folder, so the one-file setup and the `.ampack` both carry it. It starts the app the way jpackage's launcher did: it reads
-`app\AbsentMotion.cfg` (class path, main class and `java-options`, with `$APPDIR`, `$BINDIR` and `$ROOTDIR` filled in),
+`app\UnknownMotion.cfg` (class path, main class and `java-options`, with `$APPDIR`, `$BINDIR` and `$ROOTDIR` filled in),
 adds `-Djpackage.app-path`, appends the `app` folder to `PATH`, makes `runtime\bin` the DLL directory, loads `jli.dll` and
 calls `JLI_Launch` with the same arguments followed by its own command line (files opened through the file types or dropped
 on it). Java runs in the launcher's own process; jpackage's launcher started a second copy of itself for it. Paths stay
@@ -51,19 +51,19 @@ DLLs), Android's `android.jar` (only to compile against), Meson, Skia at the com
 FFamp's libraries through FFamp's `build_windows.sh`. Downloads, tools, Skia and the libraries go to `-Work` (default
 `build/windows`) and are reused by later runs while their pins stay the same.
 
-`.\windows\ci_build.ps1` makes the app folder (`pc/build/compose/binaries/main/app/AbsentMotion`, with the launcher and the
-setup program from `setup/`) and, in `pc/build/compose/binaries/main/windows`, `AbsentMotion-<version>-windows-x64-setup.exe`
+`.\windows\ci_build.ps1` makes the app folder (`pc/build/compose/binaries/main/app/UnknownMotion`, with the launcher and the
+setup program from `setup/`) and, in `pc/build/compose/binaries/main/windows`, `UnknownMotion-<version>-windows-x64-setup.exe`
 and `-windows-x64.ampack`. The app step stops when the folder has an unsigned program other
-than `AbsentMotion.exe`, `AbsentMotionSetup.exe`, `app/resources/amdesktop.dll` and Skiko's `app/skiko-windows-x64.dll`.
+than `UnknownMotion.exe`, `UnknownMotionSetup.exe`, `app/resources/amdesktop.dll` and Skiko's `app/skiko-windows-x64.dll`.
 `-Step skia` builds only Skia, `-Step libraries` only FFamp's libraries (their quiet commands' output goes to `ffamp-libraries.log` in
 `-Work`, and its end is printed if one fails), `-Step app` stops after the app folder, and `-Step installers` packs the
 setup and the `.ampack` from an existing app folder (`-App`), so signed programs can be put into the folder first. Both carry the
-folder's own `AbsentMotionSetup.exe` (`-SetupFromApp`), so the signed one is installed.
+folder's own `UnknownMotionSetup.exe` (`-SetupFromApp`), so the signed one is installed.
 
 ## Signing
 
 The workflow signs through SignPath (`signpath/`): first the programs built from this repository in the app folder
-(`AbsentMotion.exe`, `AbsentMotionSetup.exe` and `app/resources/amdesktop.dll`, artifact configuration `windows-app`), then it
+(`UnknownMotion.exe`, `UnknownMotionSetup.exe` and `app/resources/amdesktop.dll`, artifact configuration `windows-app`), then it
 packs the setup and the `.ampack` from the signed folder and signs the setup program (`windows-installers`). Programs made by
 other projects are not signed with the project's certificate: the Java runtime's come signed by JetBrains and Microsoft, Skiko's
 DLL stays unsigned. A push to the `win-sign` branch signs with the `test-signing` policy. A release is signed by starting the
@@ -72,34 +72,34 @@ repository secret `SIGNPATH_API_TOKEN`. The signed files are the workflow's arti
 
 ## setup
 
-`setup/` is AbsentMotion's own installer and updater, with its own window instead of the Windows Installer wizard.
-`setup/build.ps1` builds `AbsentMotionSetup.exe` (a small native program drawn with Direct2D) and `ampack.exe`, and packs the
+`setup/` is UnknownMotion's own installer and updater, with its own window instead of the Windows Installer wizard.
+`setup/build.ps1` builds `UnknownMotionSetup.exe` (a small native program drawn with Direct2D) and `ampack.exe`, and packs the
 app image from `gradlew createDistributable` into `pc/build/compose/binaries/main/setup/`:
 
-- `AbsentMotion-<version>-windows-x64-setup.exe`: the Windows download, one file to run. It installs for the current Windows
+- `UnknownMotion-<version>-windows-x64-setup.exe`: the Windows download, one file to run. It installs for the current Windows
   account without admin rights, adds Start menu and desktop shortcuts and an Apps entry with an uninstaller, then opens the
   app. Its first screen asks for the language, set to Windows' display language (the first of the user's preferred UI
   languages the setup has, else the user locale, else English); the dropdown is a Windows menu with every language in its
   own name. The whole window follows the choice. Arabic, Persian, Urdu and Hebrew mirror it: the close button, logo and
   buttons swap sides and the bar fills from the right, while paths stay left to right. When the user picks a language other
-  than Windows' own and the app has it, the setup writes it to `%APPDATA%\AbsentMotion\prefs\language.properties`
+  than Windows' own and the app has it, the setup writes it to `%APPDATA%\UnknownMotion\prefs\language.properties`
   (`tag=<language>`), the file the app's own language setting uses; Hebrew is offered in the setup only and its hint says
   the app opens in English. Updates and uninstalls speak the app's language. The texts are in `setup/strings.h`, one block
   per language, with `{name}`-style placeholders; names, numbers and paths go in Unicode isolates so they keep their own
   direction.
-  The second screen shows the folder: `%LOCALAPPDATA%\Programs\AbsentMotion`, the folder of an existing install, or the
+  The second screen shows the folder: `%LOCALAPPDATA%\Programs\UnknownMotion`, the folder of an existing install, or the
   folder of an MSI install. Under it the setup shows how much it needs (the app, 4 KB a file and 64 MB to spare) and how much
   is free on that drive, with a bar for how full the drive is. Browse… (or a click on the folder) opens the Windows folder
-  picker; like other installers, the setup then installs into an `AbsentMotion` folder inside the chosen one, or into the
-  chosen folder itself when it is named AbsentMotion or already holds the app. A folder Windows protects (Windows, Program
+  picker; like other installers, the setup then installs into an `UnknownMotion` folder inside the chosen one, or into the
+  chosen folder itself when it is named UnknownMotion or already holds the app. A folder Windows protects (Windows, Program
   Files, ProgramData, where the app could not update itself), one it may not write to, one on a disk without room (the
   message says how much to free up) or with too long a path shows the reason in red and Install stays off until another
   folder is chosen. Back returns to the language. Choosing another folder for an existing install moves it: the old
   folder's app files are deleted, files you added there stay. The Apps entry records the folder, so repairs, in-app
   updates and uninstalling use it. `--quiet` skips both screens; `--dir` sets the folder it shows. If the disk fills up
   while unpacking, the message also says how much is needed and how much to free up.
-- `AbsentMotion-<version>-windows-x64.ampack`: the same package without the program, for in-app updates. An app that finds
-  `AbsentMotionSetup.exe` next to its launcher downloads the signed `.ampack` and runs a copy of its own setup program with no
+- `UnknownMotion-<version>-windows-x64.ampack`: the same package without the program, for in-app updates. An app that finds
+  `UnknownMotionSetup.exe` next to its launcher downloads the signed `.ampack` and runs a copy of its own setup program with no
   further clicks. The setup unpacks next to the app, waits for the app to quit, closes every program still running from the app folder (a polite
   close, then ended after 5 s), swaps the two folders and opens the new version. When Windows refuses to rename the app
   folder because another program has a file in it open (a virus scanner, an overlay or screen recorder, or a program started
@@ -109,10 +109,10 @@ app image from `gradlew createDistributable` into `pc/build/compose/binaries/mai
   the update began (an export or an unsaved project kept it open) is asked to close once more and never ended: the update stops
   with `the app did not close`. If anything fails, the old version stays and opens again.
 
-MSI installs made by 5.4.3 and older carry the setup next to `AbsentMotion.exe`, so they update through it. That first setup
+MSI installs made by 5.4.3 and older carry the setup next to `UnknownMotion.exe`, so they update through it. That first setup
 update moves the install off Windows Installer: it moves the old folder aside, removes the MSI product with `msiexec /x` (passing `INSTALLDIR` for that folder and
 `MSIRESTARTMANAGERCONTROL=Disable`, so nothing outside it is touched or closed), puts the new version in place and adds its
-own Apps entry, Start menu shortcut and `.absproj`/`.amproj` file types. If Windows Installer cannot remove the MSI (for
+own Apps entry, Start menu shortcut and `.umproj`/`.amproj` file types. If Windows Installer cannot remove the MSI (for
 example errors 1303 or 1307 when it may not write `Config.Msi` on another drive), the setup tries once more with
 `DISABLEROLLBACK=1`; if that fails too, the update still goes ahead: the MSI product stays registered with its Apps entry
 hidden (`SystemComponent`), so it cannot be uninstalled over the new files by mistake, its shortcuts keep working, and the
@@ -139,12 +139,12 @@ Running the setup again repairs an install: it unpacks every file fresh, also wh
 was deleted. A folder left by an install or update that stopped half-way is handled first: if the app folder is missing and
 `<folder>.old` holds the app (stopped between the two renames), it is put back; otherwise files you added are moved out of
 `<folder>.old` and it is deleted. Uninstalling moves the running setup out of the app folder (to `%TEMP%` as
-`AbsentMotionSetup-<pid>.tmp`, which the next setup run deletes) instead of starting a copy of itself or a command shell; it
+`UnknownMotionSetup-<pid>.tmp`, which the next setup run deletes) instead of starting a copy of itself or a command shell; it
 then deletes the folder, its shortcuts, its Apps entry and file types (and the file type keys it leaves empty) and, when it
 used the default log, its log.
 
 The setup also does what Windows Installer did for an install, except keeping a backup of every file. It writes the list of
-installed files to `AbsentMotionSetup.files`, so an update or an uninstall keeps files a user added to the app folder
+installed files to `UnknownMotionSetup.files`, so an update or an uninstall keeps files a user added to the app folder
 (everything outside `app\` and `runtime\` that is not on the list). It refuses to put an older version over a newer one unless
 asked (`--quiet` always refuses). When files are in use it asks Windows Restart Manager which programs hold them and names
 them, without closing anything outside the app folder. The Apps entry carries `VersionMajor` and `VersionMinor`.

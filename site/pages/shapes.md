@@ -15,7 +15,7 @@ Add a ready-made shape from the **Shape** tab of the [Add menu](@add-menu). Sele
 
 **Edit Points** in the tool grid turns the shape into points you can move, with the look it has at that moment. Round Corners keeps working, and Undo brings the options back. If some options are animated, the app asks first. **Convert to Outline** in the layer menu does the same. Shapes made with the pen tool or imported from SVG keep **Edit Points** as their main tool; their **Shape Options** offer Round Corners.
 
-Older versions of AbsentMotion show these shapes as they look at the start of the layer, without the options.
+Older versions of UnknownMotion show these shapes as they look at the start of the layer, without the options.
 
 Color and outline are set with **Fill & Color** and **Frame & Shadow**. See [Layer tools](@layer-tools).
 

@@ -2,7 +2,7 @@ package androidx.activity.result.contract
 
 import android.net.Uri
 import androidx.activity.result.PickVisualMediaRequest
-import app.absentmotion.desk.DeskFiles
+import app.unknownmotion.desk.DeskFiles
 
 abstract class ActivityResultContract<I, O> {
     abstract fun desktop(input: I): O

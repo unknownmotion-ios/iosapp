@@ -22,7 +22,7 @@ class Uri private constructor(private val text: String) : Comparable<Uri> {
     fun toFile(): File? = when {
         text.startsWith("/") -> File(text)
         scheme == "file" -> runCatching { File(parsed!!) }.getOrNull() ?: path?.let(::File)
-        app.absentmotion.ios.IosGallery.owns(this) -> app.absentmotion.ios.IosGallery.fileOf(this)
+        app.unknownmotion.ios.IosGallery.owns(this) -> app.unknownmotion.ios.IosGallery.fileOf(this)
         else -> null
     }
     fun buildUpon() = Builder(text)

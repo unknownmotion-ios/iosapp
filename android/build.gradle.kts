@@ -23,7 +23,7 @@ if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Re
 }
 
 android {
-    namespace = "app.absentmotion"
+    namespace = "app.unknownmotion"
 
     packaging {
         jniLibs { useLegacyPackaging = true }
@@ -37,9 +37,9 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else "app.absentmotion"
+        applicationId = if (testCopy) "app.unknownmotion.test" else if (testerBuild) "app.unknownmotion.tester" else "app.unknownmotion"
         if (testCopy) versionNameSuffix = "-test"
-        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else "AbsentMotion"
+        manifestPlaceholders["appLabel"] = if (testCopy) "UnknownMotion Test" else if (testerBuild) "UnknownMotion Tester" else "UnknownMotion"
         minSdk = 33
         targetSdk = 37
         versionCode = appVersion.getProperty("versionCode").toInt()

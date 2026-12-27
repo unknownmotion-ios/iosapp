@@ -40,7 +40,7 @@ static std::wstring wide(JNIEnv* e, jstring s) {
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_app_absentmotion_pc_engine_DesktopNative_exportFolder(JNIEnv* e, jobject, jstring name) {
+Java_app_unknownmotion_pc_engine_DesktopNative_exportFolder(JNIEnv* e, jobject, jstring name) {
     const auto root = wide(e, name);
     const auto& id = root == L"Videos" ? FOLDERID_Videos : root == L"Pictures" ? FOLDERID_Pictures :
                      root == L"Music" ? FOLDERID_Music : FOLDERID_Documents;
@@ -113,7 +113,7 @@ static bool show(HWND owner, int mode, bool multiple, const std::wstring& title,
 }
 
 extern "C" JNIEXPORT jobjectArray JNICALL
-Java_app_absentmotion_pc_engine_DesktopNative_pickFiles(JNIEnv* e, jobject, jlong owner, jint mode, jboolean multiple, jstring title, jstring name, jobjectArray filters) {
+Java_app_unknownmotion_pc_engine_DesktopNative_pickFiles(JNIEnv* e, jobject, jlong owner, jint mode, jboolean multiple, jstring title, jstring name, jobjectArray filters) {
     std::vector<std::wstring> specs;
     jsize count = filters ? e->GetArrayLength(filters) : 0;
     for (jsize i = 0; i < count; i++) {

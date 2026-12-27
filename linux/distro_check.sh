@@ -11,12 +11,12 @@ case "${1:-}" in
     *.tar.gz) TARBALL="$1"; shift ;;
 esac
 if [ -z "$TARBALL" ]; then
-    for candidate in "$ROOT"/pc/build/linux-release/AbsentMotion-*-linux-"$ARCH".tar.gz; do
+    for candidate in "$ROOT"/pc/build/linux-release/UnknownMotion-*-linux-"$ARCH".tar.gz; do
         if [ -f "$candidate" ]; then TARBALL="$candidate"; fi
     done
 fi
 if [ ! -f "$TARBALL" ]; then
-    echo "usage: linux/distro_check.sh [AbsentMotion-<version>-linux-<arch>.tar.gz] [distro ...]" >&2
+    echo "usage: linux/distro_check.sh [UnknownMotion-<version>-linux-<arch>.tar.gz] [distro ...]" >&2
     echo "distros: ubuntu-22.04 ubuntu-24.04 debian-12 mint-22 fedora arch opensuse" >&2
     exit 2
 fi
@@ -49,10 +49,10 @@ esac
 step "unpack and install.sh"
 mkdir -p /tmp/unpack
 tar -xzf /am.tar.gz -C /tmp/unpack
-/tmp/unpack/AbsentMotion/install.sh
-APP="$HOME/.local/bin/absentmotion"
+/tmp/unpack/UnknownMotion/install.sh
+APP="$HOME/.local/bin/unknownmotion"
 test -x "$APP"
-test -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/absentmotion.desktop"
+test -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/unknownmotion.desktop"
 step "render without a display"
 mkdir -p /tmp/render
 for scene in media text shapes; do
@@ -64,7 +64,7 @@ for scene in media text shapes; do
     test -s "/tmp/render/$scene.png"
 done
 step "no FFmpeg in the app"
-test -z "$(find "$HOME/.local/opt/absentmotion" \( -iname 'ffmpeg*' -o -iname 'ffprobe*' -o -name 'libav*' -o -name 'libswscale*' -o -name 'libswresample*' \) -print)"
+test -z "$(find "$HOME/.local/opt/unknownmotion" \( -iname 'ffmpeg*' -o -iname 'ffprobe*' -o -name 'libav*' -o -name 'libswscale*' -o -name 'libswresample*' \) -print)"
 step "start the app on a virtual display"
 Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 &
 XVFB=$!
@@ -75,8 +75,8 @@ done
 DISPLAY=:99 timeout 300 "$APP" --warmup
 kill "$XVFB" 2>/dev/null || true
 step "uninstall"
-/tmp/unpack/AbsentMotion/install.sh --uninstall
-test ! -e "$HOME/.local/opt/absentmotion"
+/tmp/unpack/UnknownMotion/install.sh --uninstall
+test ! -e "$HOME/.local/opt/unknownmotion"
 test ! -e "$APP"
 printf '%s\n' "ALL STEPS PASSED"
 EOF

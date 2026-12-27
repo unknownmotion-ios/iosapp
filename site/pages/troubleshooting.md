@@ -8,7 +8,7 @@ summary: Answers to common problems: crashes, missing media, export errors, stor
 
 Android closes apps that use too much memory. This is most likely with 4K video, many heavy effects, or other apps open at the same time.
 
-1. Open AbsentMotion again. If it shows **AbsentMotion closed unexpectedly**, tap **Restore** to get your last edits back.
+1. Open UnknownMotion again. If it shows **UnknownMotion closed unexpectedly**, tap **Restore** to get your last edits back.
 2. Close other apps, and try the project again.
 3. Lower **Preview Quality** to Half or Quarter in the preview strip or in Settings.
 4. Switch on **Make proxies of large videos** in Settings (it is on by default), or use **Create proxy** in a video clip's menu.
@@ -18,9 +18,9 @@ Settings, **Crash logs** shows what happened in one sentence for each crash. **C
 
 ## This phone cannot run the editor
 
-AbsentMotion draws the preview and the export with the graphics chip through Vulkan 1.1 or, when the phone does not have it, through OpenGL ES 3.0. If neither starts, the app shows **This phone cannot run the editor** with the Android version and the graphics chip instead of closing. Your projects, settings, backups and crash logs still open. **Copy details** copies the facts so you can add them to a bug report on [GitHub](@issues). See [Requirements and versions](@requirements). If the editor opens but the preview or exports look wrong, choose **OpenGL** in **Settings**, **Graphics**.
+UnknownMotion draws the preview and the export with the graphics chip through Vulkan 1.1 or, when the phone does not have it, through OpenGL ES 3.0. If neither starts, the app shows **This phone cannot run the editor** with the Android version and the graphics chip instead of closing. Your projects, settings, backups and crash logs still open. **Copy details** copies the facts so you can add them to a bug report on [GitHub](@issues). See [Requirements and versions](@requirements). If the editor opens but the preview or exports look wrong, choose **OpenGL** in **Settings**, **Graphics**.
 
-If AbsentMotion closes by itself while the graphics are starting, it remembers this. With **Graphics** on **Automatic**, the next start uses the other one, for example OpenGL instead of Vulkan, so the app opens again. This is kept for this version of the app on this phone.
+If UnknownMotion closes by itself while the graphics are starting, it remembers this. With **Graphics** on **Automatic**, the next start uses the other one, for example OpenGL instead of Vulkan, so the app opens again. This is kept for this version of the app on this phone.
 
 ## Missing media
 
@@ -47,13 +47,13 @@ If you export anyway, the layers that use missing files are left out.
 | The finished video shows a still picture with a play button | The phone could not play it right away. Tap the play button to try again; the file itself is saved. |
 | The exported video has no sound | A hidden layer, or a clip at 0 % volume, is silent. The line "Checked: ..." on the **Saved to storage** screen reports a missing sound track. |
 
-The export keeps running when you switch to another app, and a notification shows its progress. Closing AbsentMotion from the recent apps list stops it.
+The export keeps running when you switch to another app, and a notification shows its progress. Closing UnknownMotion from the recent apps list stops it.
 
 ## Storage is full
 
-- Delete unused projects from the home screen and old exports from Movies/AbsentMotion.
+- Delete unused projects from the home screen and old exports from Movies/UnknownMotion.
 - **Delete proxies** in Settings frees up to 2 GB.
-- Backups in Documents/AbsentMotion can be large: copy them to a computer and delete them from the phone.
+- Backups in Documents/UnknownMotion can be large: copy them to a computer and delete them from the phone.
 - If saving fails, the app says so. Free space and carry on.
 
 ## It is slow
@@ -65,10 +65,10 @@ The export keeps running when you switch to another app, and a notification show
 
 ## An update does not install on a Samsung phone
 
-On Samsung phones, **Auto Blocker** can block the update that AbsentMotion downloaded. When it may be the cause, **The update stopped** says: "Samsung's Auto Blocker may be blocking this update." This shows at once when Android reports the install as blocked, or after two failed tries to install the same update.
+On Samsung phones, **Auto Blocker** can block the update that UnknownMotion downloaded. When it may be the cause, **The update stopped** says: "Samsung's Auto Blocker may be blocking this update." This shows at once when Android reports the install as blocked, or after two failed tries to install the same update.
 
 1. Open the phone's Settings, **Security and privacy**, **Auto Blocker**, and turn it off.
-2. Go back to AbsentMotion and tap **Try Again** to install the update. Your projects stay.
+2. Go back to UnknownMotion and tap **Try Again** to install the update. Your projects stay.
 3. Turn Auto Blocker back on if you want.
 
 ## The text uses the wrong font
@@ -81,13 +81,13 @@ The project uses a font that is not on this phone. Open the project and tap **Do
 
 **Does it need the internet?** No. Only optional things use it: downloading a Google Font, downloading the caption model once, and the optional update check. See [Privacy](@privacy).
 
-**Where are my projects?** In the app's private storage, with every media file you added. Back them up from Settings. Exports are in Movies, Pictures, Music and Documents under AbsentMotion.
+**Where are my projects?** In the app's private storage, with every media file you added. Back them up from Settings. Exports are in Movies, Pictures, Music and Documents under UnknownMotion.
 
-**Can I move a project to another phone?** Yes: export a **Project Bundle**, copy the `.absproj` file to the other phone and open it there.
+**Can I move a project to another phone?** Yes: export a **Project Bundle**, copy the `.umproj` file to the other phone and open it there.
 
 **Can I open projects from other editors?** Some. See [Projects, backup and import](@projects).
 
-**Is there a computer version?** Yes, from version 5.0, for Mac, Windows and Linux computers. The phone app still comes first. See [AbsentMotion on your computer](@requirements#absentmotion-on-your-computer).
+**Is there a computer version?** Yes, from version 5.0, for Mac, Windows and Linux computers. The phone app still comes first. See [UnknownMotion on your computer](@requirements#unknownmotion-on-your-computer).
 
 **Which languages are there?** English, Indonesian, Hindi, Portuguese (Brazil), Spanish (Latin America), Spanish (Spain), Filipino, Vietnamese, Thai, Malay, Arabic, Persian, Urdu, Turkish, Russian, Bengali and Japanese. Change it in Settings.
 

@@ -8,7 +8,7 @@ pieces it uses are supplied as iOS stand-ins. Compiling for `iosSimulatorArm64` 
 
 - **Before any stand-ins:** 19,769 compiler errors in 305 of the 366 files.
 - **Now:** 1,507 errors in 136 files, after 96 stand-in files (about 8,800 lines) in `ios/src/standins/kotlin`.
-- **What is left** is almost all one thing: the app's own platform layer, the iOS twin of what `pc/src/standins/kotlin/app/absentmotion/**`
+- **What is left** is almost all one thing: the app's own platform layer, the iOS twin of what `pc/src/standins/kotlin/app/unknownmotion/**`
   and `pc/src/main` give the desktop app (engine thread, native engine calls, audio decoding, the export pipeline, camera, help page,
   effect pictures). That is the "core app" work of phase 2, not an unknown any more. The only other gap is the QR code library (zxing,
   2 files).
@@ -39,8 +39,8 @@ desktop one, and most of it is now written.
   on paths iOS will not take (`MediaCodec`, `MediaMuxer`, `MediaExtractor`, OpenGL ES, EGL, `ImageReader`, `WebView`...). Those
   throw "not available on iOS" if called.
 - `org/json`, `org/xmlpull`: a small JSON library with Android's behaviour and a small XML pull parser for project files.
-- `app/absentmotion/**`: the start of the iOS platform layer (`IosPlatform.kt`, made from `DesktopPlatform.kt`), the string tables
-  and i18n, and a few host objects (`app.absentmotion.ios`).
+- `app/unknownmotion/**`: the start of the iOS platform layer (`IosPlatform.kt`, made from `DesktopPlatform.kt`), the string tables
+  and i18n, and a few host objects (`app.unknownmotion.ios`).
 
 ### Known gaps in the stand-ins (to fix in phase 2)
 
@@ -73,7 +73,7 @@ Constructs counted in `shared/kotlin` (from the source, not the compiler):
 java.io.BufferedInputStream, java.io.BufferedOutputStream, java.io.ByteArrayOutputStream, java.io.Closeable, java.io.DataInputStream, java.io.DataOutputStream, java.io.EOFException, java.io.File, java.io.FileDescriptor, java.io.FileNotFoundException, java.io.FileOutputStream, java.io.FilterInputStream, java.io.IOException, java.io.InputStream, java.io.InterruptedIOException, java.io.OutputStream, java.io.RandomAccessFile, java.io.Serializable, java.math.BigDecimal, java.math.MathContext, java.net.ConnectException, java.net.HttpURLConnection, java.net.Inet4Address, java.net.Inet6Address, java.net.InetAddress, java.net.InetSocketAddress, java.net.NetworkInterface, java.net.NoRouteToHostException, java.net.ServerSocket, java.net.Socket, java.net.URI, java.net.URL, java.net.URLDecoder, java.net.URLEncoder, java.net.UnknownHostException, java.nio.ByteBuffer, java.nio.ByteOrder, java.nio.MappedByteBuffer, java.nio.channels.FileChannel, java.nio.file.FileAlreadyExistsException, java.nio.file.Files, java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.COPY_ATTRIBUTES, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.security.DigestInputStream, java.security.GeneralSecurityException, java.security.MessageDigest, java.security.SecureRandom, java.text.Collator, java.text.Normalizer, java.text.NumberFormat, java.text.SimpleDateFormat, java.time.Instant, java.time.LocalDate, java.time.LocalDateTime, java.time.OffsetDateTime, java.time.ZoneId, java.time.ZoneOffset, java.time.format.DateTimeFormatter, java.time.format.DecimalStyle, java.time.format.FormatStyle, java.util.Arrays, java.util.Base64, java.util.Collections, java.util.Date, java.util.Locale, java.util.PriorityQueue, java.util.UUID, java.util.concurrent.CancellationException, java.util.concurrent.CompletableFuture, java.util.concurrent.ConcurrentHashMap, java.util.concurrent.CountDownLatch, java.util.concurrent.ExecutionException, java.util.concurrent.Executors, java.util.concurrent.Future, java.util.concurrent.LinkedBlockingQueue, java.util.concurrent.ScheduledExecutorService, java.util.concurrent.ScheduledFuture, java.util.concurrent.Semaphore, java.util.concurrent.TimeUnit, java.util.concurrent.TimeoutException, java.util.concurrent.atomic.AtomicBoolean, java.util.concurrent.atomic.AtomicInteger, java.util.concurrent.atomic.AtomicLong, java.util.concurrent.atomic.AtomicReference, java.util.concurrent.locks.ReentrantLock, java.util.function.IntConsumer, java.util.zip.CRC32, java.util.zip.Deflater, java.util.zip.DeflaterOutputStream, java.util.zip.GZIPInputStream, java.util.zip.Inflater, java.util.zip.ZipEntry, java.util.zip.ZipFile, java.util.zip.ZipInputStream, java.util.zip.ZipOutputStream, javax.crypto.Cipher, javax.crypto.Mac, javax.crypto.spec.GCMParameterSpec, javax.crypto.spec.SecretKeySpec, javax.net.ssl.HttpsURLConnection, javax.net.ssl.SSLException, javax.net.ssl.SSLHandshakeException, javax.net.ssl.SSLKeyException, javax.net.ssl.SSLPeerUnverifiedException
 
 ## app platform layer (AndroidPlatform/DesktopPlatform equivalents): 91 distinct imports, 201 files
-app.absentmotion.ai.BackgroundRemoval, app.absentmotion.audio.PcmChunk, app.absentmotion.audio.PcmDecoder, app.absentmotion.audio.PcmSource, app.absentmotion.engine.EngineThread, app.absentmotion.engine.NativeEngine, app.absentmotion.export.AudioMix, app.absentmotion.export.ExportAudio, app.absentmotion.export.ExportDebug, app.absentmotion.export.ExportRun, app.absentmotion.export.FloatMix, app.absentmotion.export.MediaStoreExport, app.absentmotion.export.NotifyAsk, app.absentmotion.export.createAudioEncoder, app.absentmotion.export.drain, app.absentmotion.export.exportAudio, app.absentmotion.export.feedAudio, app.absentmotion.export.freeSpace, app.absentmotion.export.holdingVideo, app.absentmotion.export.openVideoEncoder, app.absentmotion.i18n.AppLanguage, app.absentmotion.i18n.AppText, app.absentmotion.i18n.Ltr, app.absentmotion.i18n.UiText, app.absentmotion.i18n.applyLanguage, app.absentmotion.i18n.currentLanguage, app.absentmotion.i18n.text, app.absentmotion.i18n.txt, app.absentmotion.platform.ActivityResultContracts, app.absentmotion.platform.BackHandler, app.absentmotion.platform.Bitmap, app.absentmotion.platform.BitmapFactory, app.absentmotion.platform.Color, app.absentmotion.platform.ContentResolver, app.absentmotion.platform.Context, app.absentmotion.platform.DialogStatusBarIcons, app.absentmotion.platform.EffectPicture, app.absentmotion.platform.Hint, app.absentmotion.platform.LocalContext, app.absentmotion.platform.Log, app.absentmotion.platform.Matrix, app.absentmotion.platform.PlatformFeatures, app.absentmotion.platform.Speech, app.absentmotion.platform.SystemClock, app.absentmotion.platform.Toast, app.absentmotion.platform.Uri, app.absentmotion.platform.ViewConfiguration, app.absentmotion.platform.alias, app.absentmotion.platform.appVersion, app.absentmotion.platform.asImageBitmap, app.absentmotion.platform.captionTextHeight, app.absentmotion.platform.compressVideoOnDesktop, app.absentmotion.platform.deviceSounds, app.absentmotion.platform.drain, app.absentmotion.platform.drawLiveStroke, app.absentmotion.platform.encodeRgba, app.absentmotion.platform.extractAudioOnDesktop, app.absentmotion.platform.hardware, app.absentmotion.platform.intOr, app.absentmotion.platform.linkMediaFolder, app.absentmotion.platform.loadCaptionLibrary, app.absentmotion.platform.makeProxyOnDesktop, app.absentmotion.platform.mergeOnDesktop, app.absentmotion.platform.numberOf, app.absentmotion.platform.rawFrameImage, app.absentmotion.platform.readAtMost, app.absentmotion.platform.readInto, app.absentmotion.platform.readPreviewPixel, app.absentmotion.platform.readSoundCover, app.absentmotion.platform.releaseFrameImage, app.absentmotion.platform.rememberDocumentPicker, app.absentmotion.platform.rememberLauncherForActivityResult, app.absentmotion.platform.rememberMediaPicker, app.absentmotion.platform.rememberStorageAccess, app.absentmotion.platform.rememberVideosPicker, app.absentmotion.platform.resizeCursor, app.absentmotion.platform.sampledBitmap, app.absentmotion.platform.scaledFrame, app.absentmotion.platform.shareExport, app.absentmotion.platform.sheetDialogProperties, app.absentmotion.platform.slotPicture, app.absentmotion.platform.startAudioTake, app.absentmotion.platform.tileFrame, app.absentmotion.platform.trimCopyOnDesktop, app.absentmotion.platform.versionCodeLong, app.absentmotion.platform.versionName, app.absentmotion.platform.videoDownloader, app.absentmotion.platform.webpFormat, app.absentmotion.platform.xmlParser, app.absentmotion.ui.camera.CameraScreen, app.absentmotion.ui.home.HelpScreen
+app.unknownmotion.ai.BackgroundRemoval, app.unknownmotion.audio.PcmChunk, app.unknownmotion.audio.PcmDecoder, app.unknownmotion.audio.PcmSource, app.unknownmotion.engine.EngineThread, app.unknownmotion.engine.NativeEngine, app.unknownmotion.export.AudioMix, app.unknownmotion.export.ExportAudio, app.unknownmotion.export.ExportDebug, app.unknownmotion.export.ExportRun, app.unknownmotion.export.FloatMix, app.unknownmotion.export.MediaStoreExport, app.unknownmotion.export.NotifyAsk, app.unknownmotion.export.createAudioEncoder, app.unknownmotion.export.drain, app.unknownmotion.export.exportAudio, app.unknownmotion.export.feedAudio, app.unknownmotion.export.freeSpace, app.unknownmotion.export.holdingVideo, app.unknownmotion.export.openVideoEncoder, app.unknownmotion.i18n.AppLanguage, app.unknownmotion.i18n.AppText, app.unknownmotion.i18n.Ltr, app.unknownmotion.i18n.UiText, app.unknownmotion.i18n.applyLanguage, app.unknownmotion.i18n.currentLanguage, app.unknownmotion.i18n.text, app.unknownmotion.i18n.txt, app.unknownmotion.platform.ActivityResultContracts, app.unknownmotion.platform.BackHandler, app.unknownmotion.platform.Bitmap, app.unknownmotion.platform.BitmapFactory, app.unknownmotion.platform.Color, app.unknownmotion.platform.ContentResolver, app.unknownmotion.platform.Context, app.unknownmotion.platform.DialogStatusBarIcons, app.unknownmotion.platform.EffectPicture, app.unknownmotion.platform.Hint, app.unknownmotion.platform.LocalContext, app.unknownmotion.platform.Log, app.unknownmotion.platform.Matrix, app.unknownmotion.platform.PlatformFeatures, app.unknownmotion.platform.Speech, app.unknownmotion.platform.SystemClock, app.unknownmotion.platform.Toast, app.unknownmotion.platform.Uri, app.unknownmotion.platform.ViewConfiguration, app.unknownmotion.platform.alias, app.unknownmotion.platform.appVersion, app.unknownmotion.platform.asImageBitmap, app.unknownmotion.platform.captionTextHeight, app.unknownmotion.platform.compressVideoOnDesktop, app.unknownmotion.platform.deviceSounds, app.unknownmotion.platform.drain, app.unknownmotion.platform.drawLiveStroke, app.unknownmotion.platform.encodeRgba, app.unknownmotion.platform.extractAudioOnDesktop, app.unknownmotion.platform.hardware, app.unknownmotion.platform.intOr, app.unknownmotion.platform.linkMediaFolder, app.unknownmotion.platform.loadCaptionLibrary, app.unknownmotion.platform.makeProxyOnDesktop, app.unknownmotion.platform.mergeOnDesktop, app.unknownmotion.platform.numberOf, app.unknownmotion.platform.rawFrameImage, app.unknownmotion.platform.readAtMost, app.unknownmotion.platform.readInto, app.unknownmotion.platform.readPreviewPixel, app.unknownmotion.platform.readSoundCover, app.unknownmotion.platform.releaseFrameImage, app.unknownmotion.platform.rememberDocumentPicker, app.unknownmotion.platform.rememberLauncherForActivityResult, app.unknownmotion.platform.rememberMediaPicker, app.unknownmotion.platform.rememberStorageAccess, app.unknownmotion.platform.rememberVideosPicker, app.unknownmotion.platform.resizeCursor, app.unknownmotion.platform.sampledBitmap, app.unknownmotion.platform.scaledFrame, app.unknownmotion.platform.shareExport, app.unknownmotion.platform.sheetDialogProperties, app.unknownmotion.platform.slotPicture, app.unknownmotion.platform.startAudioTake, app.unknownmotion.platform.tileFrame, app.unknownmotion.platform.trimCopyOnDesktop, app.unknownmotion.platform.versionCodeLong, app.unknownmotion.platform.versionName, app.unknownmotion.platform.videoDownloader, app.unknownmotion.platform.webpFormat, app.unknownmotion.platform.xmlParser, app.unknownmotion.ui.camera.CameraScreen, app.unknownmotion.ui.home.HelpScreen
 
 ## android: 74 distinct imports, 100 files
 android.Manifest, android.annotation.SuppressLint, android.app.Activity, android.app.ActivityManager, android.app.ApplicationExitInfo, android.content.ClipData, android.content.ClipboardManager, android.content.ContentResolver, android.content.ContentUris, android.content.Context, android.content.Intent, android.content.IntentFilter, android.content.SharedPreferences, android.content.pm.PackageManager, android.database.ContentObserver, android.graphics.Bitmap, android.graphics.BitmapFactory, android.graphics.Canvas, android.graphics.ImageDecoder, android.graphics.ImageFormat, android.graphics.Matrix, android.graphics.PointF, android.graphics.Rect, android.graphics.SurfaceTexture, android.graphics.Typeface, android.graphics.drawable.AnimatedImageDrawable, android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable, android.graphics.fonts.Font, android.hardware.HardwareBuffer, android.media.FaceDetector, android.media.Image, android.media.ImageReader, android.media.ImageWriter, android.media.MediaCodec, android.media.MediaCodecInfo, android.media.MediaCodecList, android.media.MediaExtractor, android.media.MediaFormat, android.media.MediaMetadataRetriever, android.media.MediaMuxer, android.media.MediaPlayer, android.net.ConnectivityManager, android.net.NetworkCapabilities, android.net.Uri, android.opengl.EGL14, android.opengl.EGLExt, android.opengl.GLES11Ext, android.opengl.GLES20, android.os.BatteryManager, android.os.Build, android.os.Environment, android.os.Handler, android.os.HandlerThread, android.os.Looper, android.os.PowerManager, android.os.Process, android.os.SystemClock, android.provider.MediaStore, android.provider.OpenableColumns, android.provider.Settings, android.system.Os, android.util.Log, android.util.LruCache, android.util.Size, android.view.Choreographer, android.view.Surface, android.view.TextureView, android.webkit.RenderProcessGoneDetail, android.webkit.WebResourceRequest, android.webkit.WebView, android.webkit.WebViewClient, android.widget.ImageView, android.widget.Toast
@@ -90,7 +90,7 @@ kotlin.concurrent.thread, kotlin.concurrent.withLock, kotlinx.coroutines.asCorou
 ### What is still missing (unresolved imports, by kind)
 
 ## app platform layer (AndroidPlatform/DesktopPlatform equivalents): 29 distinct imports, 49 files
-app.absentmotion.ai.BackgroundRemoval, app.absentmotion.audio.PcmChunk, app.absentmotion.audio.PcmDecoder, app.absentmotion.audio.PcmSource, app.absentmotion.engine.EngineThread, app.absentmotion.engine.NativeEngine, app.absentmotion.export.AudioMix, app.absentmotion.export.ExportAudio, app.absentmotion.export.ExportDebug, app.absentmotion.export.ExportRun, app.absentmotion.export.FloatMix, app.absentmotion.export.MediaStoreExport, app.absentmotion.export.NotifyAsk, app.absentmotion.export.createAudioEncoder, app.absentmotion.export.drain, app.absentmotion.export.exportAudio, app.absentmotion.export.feedAudio, app.absentmotion.export.freeSpace, app.absentmotion.export.holdingVideo, app.absentmotion.export.openVideoEncoder, app.absentmotion.platform.EffectPicture, app.absentmotion.platform.compressVideoOnDesktop, app.absentmotion.platform.extractAudioOnDesktop, app.absentmotion.platform.makeProxyOnDesktop, app.absentmotion.platform.mergeOnDesktop, app.absentmotion.platform.startAudioTake, app.absentmotion.platform.trimCopyOnDesktop, app.absentmotion.ui.camera.CameraScreen, app.absentmotion.ui.home.HelpScreen
+app.unknownmotion.ai.BackgroundRemoval, app.unknownmotion.audio.PcmChunk, app.unknownmotion.audio.PcmDecoder, app.unknownmotion.audio.PcmSource, app.unknownmotion.engine.EngineThread, app.unknownmotion.engine.NativeEngine, app.unknownmotion.export.AudioMix, app.unknownmotion.export.ExportAudio, app.unknownmotion.export.ExportDebug, app.unknownmotion.export.ExportRun, app.unknownmotion.export.FloatMix, app.unknownmotion.export.MediaStoreExport, app.unknownmotion.export.NotifyAsk, app.unknownmotion.export.createAudioEncoder, app.unknownmotion.export.drain, app.unknownmotion.export.exportAudio, app.unknownmotion.export.feedAudio, app.unknownmotion.export.freeSpace, app.unknownmotion.export.holdingVideo, app.unknownmotion.export.openVideoEncoder, app.unknownmotion.platform.EffectPicture, app.unknownmotion.platform.compressVideoOnDesktop, app.unknownmotion.platform.extractAudioOnDesktop, app.unknownmotion.platform.makeProxyOnDesktop, app.unknownmotion.platform.mergeOnDesktop, app.unknownmotion.platform.startAudioTake, app.unknownmotion.platform.trimCopyOnDesktop, app.unknownmotion.ui.camera.CameraScreen, app.unknownmotion.ui.home.HelpScreen
 
 ## third-party JVM libraries: 14 distinct imports, 2 files
 com.google.zxing.BarcodeFormat, com.google.zxing.BinaryBitmap, com.google.zxing.DecodeHintType, com.google.zxing.EncodeHintType, com.google.zxing.LuminanceSource, com.google.zxing.RGBLuminanceSource, com.google.zxing.ReaderException, com.google.zxing.Result, com.google.zxing.common.HybridBinarizer, com.google.zxing.multi.GenericMultipleBarcodeReader, com.google.zxing.multi.qrcode.QRCodeMultiReader, com.google.zxing.qrcode.QRCodeReader, com.google.zxing.qrcode.QRCodeWriter, com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
@@ -131,13 +131,13 @@ devices (`iphoneos`), and a device run.
    `ninja -C <out> -j4 libskia.a libskshaper.a libskparagraph.a libskunicode_icu.a libskunicode_core.a pathops libskcms.a libharfbuzz.a
    libicu.a libpng.a libjpeg.a libwebp.a libwuffs.a libzlib.a libexpat.a libfreetype2.a`.
 2. `AM_SKIA_LIBS=<out> ios/build.sh iphonesimulator`: builds `AmEngine.framework`, links `AmProto.framework` with Gradle, then builds the
-   app with `xcodebuild` (signing off). It prints the path of `AbsentMotion.app`.
-3. `xcrun simctl install <device> <app>` and `xcrun simctl launch <device> app.absentmotion.ios`.
+   app with `xcodebuild` (signing off). It prints the path of `UnknownMotion.app`.
+3. `xcrun simctl install <device> <app>` and `xcrun simctl launch <device> app.unknownmotion.ios`.
 
-The app icon (`ios/App/AbsentMotion/Assets.xcassets/AppIcon.appiconset`: one 1024 image plus dark and tinted) is drawn from
+The app icon (`ios/App/UnknownMotion/Assets.xcassets/AppIcon.appiconset`: one 1024 image plus dark and tinted) is drawn from
 `tools/icon/make_icon.py` by `python3 ios/icon.py`.
 
-Compose for iOS needs `CADisableMinimumFrameDurationOnPhone` in the app's Info.plist (`ios/App/AbsentMotion/Info.plist`); without it
+Compose for iOS needs `CADisableMinimumFrameDurationOnPhone` in the app's Info.plist (`ios/App/UnknownMotion/Info.plist`); without it
 the app stops a few seconds after launch.
 
 ## Go / no-go for 6.0
@@ -155,7 +155,7 @@ pictures, shapes and text; export later) is safe, with the full app in 6.0.x.
 
 ## Stage 1: the real app (3 December 2026)
 
-The real AbsentMotion app now runs in the iOS Simulator: Home with the projects, the phone editor with timeline, tools and the
+The real UnknownMotion app now runs in the iOS Simulator: Home with the projects, the phone editor with timeline, tools and the
 preview drawn by the C++ engine (Metal), playback, picture layers, sound waveforms and video layers decoded by FFamp through
 VideoToolbox. Compile errors: **1,507 → 0**; the whole of `shared/kotlin` is in the app.
 
@@ -170,7 +170,7 @@ How it fits together:
   the desktop ones. `ios/native/build.sh` runs it, so new desktop calls show up as build errors.
 - **Desktop stand-ins reused:** `ios/build.gradle.kts` copies a list of `pc/src/standins` files (engine thread, export, PCM decoder,
   probing, thumbnails, frame reader, FFamp engine…) into the build unchanged, with a few line fixes for Kotlin/Native. iOS-only
-  versions live in `ios/src/standins/kotlin/app/absentmotion/**` (NativeEngine, DeskOs, DeskOutput on AudioQueue, help page in
+  versions live in `ios/src/standins/kotlin/app/unknownmotion/**` (NativeEngine, DeskOs, DeskOutput on AudioQueue, help page in
   WKWebView, the app shell `ios/IosApp.kt`).
 - **`@Synchronized`** is real: the build rewrites `shared/kotlin` into `build/generated/shared` with each `@Synchronized` body inside
   `synchronized(this)` (top-level functions get a per-file lock object). The same step turns the shared `external fun`s that iOS
@@ -187,22 +187,22 @@ Build and run (Simulator):
 
     AM_SKIA_LIBS=<Simulator Skia out folder> sh ios/native/build.sh iphonesimulator
     ./gradlew -p ios :linkDebugFrameworkIosSimulatorArm64 -PamNativeOut=$PWD/ios/build/native
-    xcodebuild -project ios/App/AbsentMotion.xcodeproj -scheme AbsentMotion -sdk iphonesimulator -configuration Debug \
+    xcodebuild -project ios/App/UnknownMotion.xcodeproj -scheme UnknownMotion -sdk iphonesimulator -configuration Debug \
         -derivedDataPath <DerivedData> AM_NATIVE_OUT=$PWD/ios/build/native CODE_SIGNING_ALLOWED=NO build
 
 ## Stage 2: iOS integration (3 December 2026)
 
 How it fits together:
 
-- **Storage.** `Context.filesDir` is `Library/Application Support/AbsentMotion/files` (recovery copies, fonts, models, presets,
-  settings); `cacheDir` is `Library/Caches/AbsentMotion`. `Documents` holds only what people see in the Files app under
-  "On My iPhone › AbsentMotion": `Projects`, `Media` (the files projects use) and `Exports`. `files/projects` and `files/media` are
+- **Storage.** `Context.filesDir` is `Library/Application Support/UnknownMotion/files` (recovery copies, fonts, models, presets,
+  settings); `cacheDir` is `Library/Caches/UnknownMotion`. `Documents` holds only what people see in the Files app under
+  "On My iPhone › UnknownMotion": `Projects`, `Media` (the files projects use) and `Exports`. `files/projects` and `files/media` are
   relative symlinks into `Documents`, so the shared `ProjectStore` and the media checks work unchanged. `UIFileSharingEnabled` and
   `LSSupportsOpeningDocumentsInPlace` are on.
 - **Moved containers.** iOS gives the app a new container folder on reinstall. `java.io.File` maps a path into an old container to
-  the current one only when that container was one of this app's own (`Application Support/AbsentMotion/homes` lists every home the
+  the current one only when that container was one of this app's own (`Application Support/UnknownMotion/homes` lists every home the
   app has had), so files picked from other apps' folders are never rewritten.
-- **Native bridge.** Kotlin declares `IosNative` (`ios/src/standins/kotlin/app/absentmotion/ios/Native.kt`); `App/AbsentMotion/Native.swift`
+- **Native bridge.** Kotlin declares `IosNative` (`ios/src/standins/kotlin/app/unknownmotion/ios/Native.kt`); `App/UnknownMotion/Native.swift`
   implements it and `App.swift` hands it to `IosHost.native` at start. It covers Apple's Photos picker (PHPicker, several items,
   videos, GIFs, Live Photos as their video, HEIC and other picture formats turned into JPEG), the Files picker (UIDocumentPicker,
   copies into `Caches/picked`), folder links (security-scoped bookmarks, kept in the `folders` settings), the in-app Photos grid
@@ -212,8 +212,8 @@ How it fits together:
 - **Pickers in shared code.** The `ActivityResultContracts` stand-ins are asynchronous now and go through `IosPick`, so every
   `rememberLauncherForActivityResult`, `rememberMediaPicker`, `rememberDocumentPicker` and `rememberVideosPicker` in the shared code
   opens the iOS picker. The editor's Media tab, "View all" and "From Files" go through `MediaPicks` like on Android.
-- **Open in AbsentMotion.** Document types for `.absproj`/`.amproj` (exported type `app.absentmotion.project`), `.abmfx`
-  (`app.absentmotion.effects`), XML, JSON, zip, and pictures, videos and sounds (as an alternate app). `onOpenURL` copies the file
+- **Open in UnknownMotion.** Document types for `.umproj`/`.amproj` (exported type `app.unknownmotion.project`), `.umfx`
+  (`app.unknownmotion.effects`), XML, JSON, zip, and pictures, videos and sounds (as an alternate app). `onOpenURL` copies the file
   into `Caches/opened` and `IosAppState.openFiles` imports projects and effect packs or starts a project from media, like the desktop app.
 - **Export.** The shared export screen runs on the desktop export pipeline (FFamp, VideoToolbox) and writes to `Documents/Exports`.
   A finished video, GIF or single picture is also saved to Photos; Share opens the iOS share sheet.
@@ -223,8 +223,8 @@ How it fits together:
 - **Keyboard.** `IosKeys` runs the computer's shortcut list (`DeskShortcuts`) in the editor from a hardware keyboard. Compose only
   gets key presses while its input view is the first responder and something in Compose has focus: `SlotController` makes the
   input view first responder when a tab appears, and the root `Box` takes focus back whenever focus is lost (a text field closing).
-- **Test hooks (debug builds only).** Lines written to `Library/Caches/AbsentMotion/hook.txt` run in the app: `open <title>`, `close`,
-  `play`, `stop`, `export`, `openfile <path>`, `add <path>`, `page <n>`. An empty file `Library/Caches/AbsentMotion/audio-tap` makes
+- **Test hooks (debug builds only).** Lines written to `Library/Caches/UnknownMotion/hook.txt` run in the app: `open <title>`, `close`,
+  `play`, `stop`, `export`, `openfile <path>`, `add <path>`, `page <n>`. An empty file `Library/Caches/UnknownMotion/audio-tap` makes
   the sound output also write `audio-tap.f32` (32-bit float stereo) so playback can be checked without hearing it; the log shows
   `AMAudio out peak` once a second while sound plays.
 
@@ -235,7 +235,7 @@ Checked on the iPhone Air simulator (4 December): the Liquid Glass tab bar with 
 the glass "+" (it opens the new-project sheet and the bars hide while sheets and the editor are open); Photos access with "Select
 Photos" (limited) and the Media tab grid showing only the picked items with "Choose More"; adding a Photos video, a HEIC photo (added
 as JPEG) and a GIF (turned into a looping clip) from the grid; Apple's Photos picker with several items; the Files picker (a sound
-added from On My iPhone › AbsentMotion); a linked folder kept as a bookmark; Open in AbsentMotion for an XML project and for a video
+added from On My iPhone › UnknownMotion); a linked folder kept as a bookmark; Open in UnknownMotion for an XML project and for a video
 (new project sized to the video); export of H.264 video, GIF, PNG sequence and M4A with progress and Cancel, files in
 Documents/Exports, video and GIF saved to Photos, the share sheet; the export check passes; sound output measured through
 `audio-tap` (peak about 0.3, RMS 0.03 while the Media sample plays); Text to Speech with the device voices added as a sound layer.
@@ -264,7 +264,7 @@ limited-library sheet (Photos changes are now watched), toasts were never shown 
   field, the panels, the sheets and the menus stay Compose: a native menu needs a native button to open it and the sheets carry
   editor state, so they were left as they are.
 - **Background export.** On iOS 26 an export also asks for a `BGContinuedProcessingTask` (identifier
-  `app.absentmotion.ios.export.<uuid>`, registered just before it is submitted; `BGTaskSchedulerPermittedIdentifiers` and the
+  `app.unknownmotion.ios.export.<uuid>`, registered just before it is submitted; `BGTaskSchedulerPermittedIdentifiers` and the
   `processing` background mode are in `Info.plist`). The system shows the title and percent and its stop button cancels the
   export. The GPU is asked for when `BGTaskScheduler.supportedResources` has it and the request is resent without it when that is
   refused (it needs the `com.apple.developer.background-tasks.continued-processing.gpu` entitlement, which needs a signed build);
@@ -331,48 +331,48 @@ Building for iPhone and iPad (`iphoneos`, arm64, iOS 17 or newer):
 2. `AM_SKIA_LIBS=<device Skia out> ios/build.sh iphoneos Release` builds FFamp, the engine and the AI parts (whisper.cpp on Metal on
    devices), the Kotlin framework (release), and the app. `ios/native/CMakeLists.txt` maps the repository and every `third_party`
    folder (followed through links) to relative names, so build paths stay out of the binaries.
-3. Without signing set up, `build.sh` builds unsigned and also writes `ios/build/ipa/Payload/AbsentMotion.app` (debug symbols
-   stripped) and `ios/build/AbsentMotion.ipa`. With `ios/App/Signing.xcconfig` present it signs with that team instead
+3. Without signing set up, `build.sh` builds unsigned and also writes `ios/build/ipa/Payload/UnknownMotion.app` (debug symbols
+   stripped) and `ios/build/UnknownMotion.ipa`. With `ios/App/Signing.xcconfig` present it signs with that team instead
    (`-allowProvisioningUpdates`); `AM_UNSIGNED=1` forces the unsigned build.
 
-First device build (4 December): `AbsentMotion.ipa` 82 MB, the app 199 MB (Kotlin framework 67 MB, engine with FFamp and the AI
+First device build (4 December): `UnknownMotion.ipa` 82 MB, the app 199 MB (Kotlin framework 67 MB, engine with FFamp and the AI
 parts 26 MB, whisper.cpp with Metal), arm64, iOS 17; unsigned; not run on a device yet. The privacy scan of the `.ipa` (strings of
 every binary, every text file) found no build-machine folders, user or machine names or team IDs; the only addresses are third-party
 credits (font designers, FreeType) and the project's public GitHub links in the help pages.
 
-Signing: `ios/App/AbsentMotion.xcconfig` (in git) turns on automatic signing and includes `ios/App/Signing.xcconfig` if it exists.
+Signing: `ios/App/UnknownMotion.xcconfig` (in git) turns on automatic signing and includes `ios/App/Signing.xcconfig` if it exists.
 `Signing.xcconfig` is git-ignored and holds one line, `DEVELOPMENT_TEAM = <team ID>`. Never choose a team in Xcode's Signing &
 Capabilities tab: that writes the team into the project file. Unsigned command-line builds pass `CODE_SIGNING_ALLOWED=NO`.
 
 ### Installing on the iPad
 
-Signed by Xcode with the separate AbsentMotion Apple ID (never a personal Apple ID):
+Signed by Xcode with the separate UnknownMotion Apple ID (never a personal Apple ID):
 
 1. Connect the iPad with a USB-C cable, unlock it and tap **Trust** on "Trust This Computer?", then enter the iPad passcode.
 2. In Xcode open **Window › Devices and Simulators** and wait until the iPad is ready (the first time Xcode copies debug support).
 3. On the iPad: **Settings › Privacy & Security › Developer Mode** › on, restart, and tap **Turn On** after the restart. (The switch
    shows up once the iPad has been connected to Xcode.)
-4. In Xcode: **Settings › Accounts › + › Apple Account**, sign in with the AbsentMotion Apple ID. Select it, **Manage Certificates
+4. In Xcode: **Settings › Accounts › + › Apple Account**, sign in with the UnknownMotion Apple ID. Select it, **Manage Certificates
    › + › Apple Development**.
 5. Find the team ID: in Terminal, `security find-certificate -a -c "Apple Development" -p | openssl x509 -noout -subject` prints
-   `OU=<team ID>` for the certificate just made (check that its `CN` names the AbsentMotion account); it is also under Membership
+   `OU=<team ID>` for the certificate just made (check that its `CN` names the UnknownMotion account); it is also under Membership
    details at developer.apple.com/account when signed in with that account.
 6. Create `ios/App/Signing.xcconfig` with the single line `DEVELOPMENT_TEAM = <team ID>`.
 7. Build: `AM_SKIA_LIBS=<device Skia out folder> ios/build.sh iphoneos Release`. The first signed build creates the
-   provisioning profile. If Xcode says the bundle ID is not available, the free team cannot use `app.absentmotion.ios`; ask before
+   provisioning profile. If Xcode says the bundle ID is not available, the free team cannot use `app.unknownmotion.ios`; ask before
    changing it.
 8. `xcrun devicectl list devices` shows the iPad's identifier. Install with
-   `xcrun devicectl device install app --device <identifier> ios/build/DerivedData/Build/Products/Release-iphoneos/AbsentMotion.app`.
-   Or open `ios/App/AbsentMotion.xcodeproj`, set **Product › Scheme › Edit Scheme › Run › Build Configuration** to Release (only the
+   `xcrun devicectl device install app --device <identifier> ios/build/DerivedData/Build/Products/Release-iphoneos/UnknownMotion.app`.
+   Or open `ios/App/UnknownMotion.xcodeproj`, set **Product › Scheme › Edit Scheme › Run › Build Configuration** to Release (only the
    release Kotlin framework is built for devices), pick the iPad and press **Run**.
-9. On the iPad the first time: **Settings › General › VPN & Device Management**, tap the AbsentMotion developer and **Trust**.
+9. On the iPad the first time: **Settings › General › VPN & Device Management**, tap the UnknownMotion developer and **Trust**.
    Apps signed by a free team stop opening after 7 days; build and install again.
 
-With SideStore or AltStore and the unsigned `.ipa` (they sign it with the Apple ID given to them, again the AbsentMotion one):
+With SideStore or AltStore and the unsigned `.ipa` (they sign it with the Apple ID given to them, again the UnknownMotion one):
 
 - Developer Mode must be on (steps 1 to 3).
 - **AltStore**: install AltServer on the Mac, install AltStore on the iPad from it with the cable, then in AltStore **My Apps › +**
-  and pick `AbsentMotion.ipa` (copied to the iPad with AirDrop or the Files app). AltStore refreshes the 7-day signature while
+  and pick `UnknownMotion.ipa` (copied to the iPad with AirDrop or the Files app). AltStore refreshes the 7-day signature while
   AltServer can reach the iPad.
 - **SideStore**: once SideStore is installed (pairing file and its VPN app, see sidestore.io), **My Apps › +** and pick the `.ipa`.
 - Free Apple IDs allow 3 sideloaded apps at a time.
@@ -384,7 +384,7 @@ no-GPL codecs). The shared code compiled on iOS after a handful of stand-ins; th
 
 - **Custom tools.** `tool_core.c`, `tool_wasm.c` and the QuickJS amalgamation are built into `AmEngine.framework` (interpreters
   only, no JIT) and `tool_run` is exported. `ToolJs`'s `external fun nativeRun` is pointed at `ToolJsNative`
-  (`ios/src/standins/kotlin/app/absentmotion/tools/custom`), a cinterop bridge to `tool_core.h` in place of `tool_jni.c`: the
+  (`ios/src/standins/kotlin/app/unknownmotion/tools/custom`), a cinterop bridge to `tool_core.h` in place of `tool_jni.c`: the
   `ToolHost` callbacks are `staticCFunction`s that call the Kotlin host, and the tool thread gets its 16 MB stack. The Ed25519
   check runs on a `java.math.BigInteger` stand-in with SHA-512 from CommonCrypto; Base64, org.json and the zip reader were already
   there. Tool haptics need nothing: Compose's iOS `HapticFeedback` already uses UIKit's feedback generators.
@@ -406,12 +406,12 @@ no-GPL codecs). The shared code compiled on iOS after a handful of stand-ins; th
 - **Hooks** (debug): `brushes`, `verify <amtool>`, `http <url>`, `software on|off`, `encoders`.
 
 Checked on the iPhone Air simulator: the signed Text Physics package added through Add from file in a developer build ("Signed by
-AbsentMotion"), its Physics button in the layer tools dropping a text layer with bounce and spin keyframes (QuickJS plus its
+UnknownMotion"), its Physics button in the layer tools dropping a text layer with bounce and spin keyframes (QuickJS plus its
 WebAssembly module); a changed copy of the package fails the signature; drawing with the new top row, the eyedropper picking a
 colour from the picture, the layers list; a GIMP brush imported through the Files picker and drawn with; H.264 export through
 VideoToolbox, and through `h264_ffamp` with hardware encoders refused.
 
-Device build with these features (4 December 2026): `AbsentMotion.ipa` 87 MB, the app 202 MB, 5.5.0 (68), arm64, iOS 17, unsigned,
+Device build with these features (4 December 2026): `UnknownMotion.ipa` 87 MB, the app 202 MB, 5.5.0 (68), arm64, iOS 17, unsigned,
 tool verification on (`TOOL_VERIFY_OFF = false`). The version was passed as `ORG_GRADLE_PROJECT_amVersionName=5.5.0
 ORG_GRADLE_PROJECT_amVersionCode=68` to `ios/build.sh iphoneos Release`. The privacy scan found no build-machine folders, user or
 machine names, team IDs or provisioning; the addresses are the third-party credits in the licences file, as before. Not run on a

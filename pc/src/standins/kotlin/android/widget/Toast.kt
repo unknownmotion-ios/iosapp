@@ -1,7 +1,7 @@
 package android.widget
 
 import android.content.Context
-import app.absentmotion.globalState
+import app.unknownmotion.globalState
 import androidx.compose.runtime.mutableStateOf
 
 class Toast private constructor(val text: CharSequence, val duration: Int) {
@@ -26,6 +26,6 @@ class Toast private constructor(val text: CharSequence, val duration: Int) {
         private var shown = 0
         fun done(toast: Toast) { synchronized(waiting) { if (current.value === toast) current.value = waiting.removeFirstOrNull() } }
         @JvmStatic fun makeText(context: Context?, text: CharSequence, duration: Int) = Toast(text, duration)
-        @JvmStatic fun makeText(context: Context?, id: Int, duration: Int) = Toast(app.absentmotion.desk.Strings.get(id), duration)
+        @JvmStatic fun makeText(context: Context?, id: Int, duration: Int) = Toast(app.unknownmotion.desk.Strings.get(id), duration)
     }
 }

@@ -104,5 +104,5 @@ target_sources(AmEngine PRIVATE ${TOOL_SOURCES})
 set_source_files_properties(${TOOL_SOURCES} PROPERTIES INCLUDE_DIRECTORIES "${QUICKJS_DIR}" COMPILE_DEFINITIONS "QUICKJS_NG_BUILD;_GNU_SOURCE" COMPILE_OPTIONS "-funsigned-char;-w")
 set_source_files_properties("${SRC}/tool_core.c" PROPERTIES COMPILE_OPTIONS "-funsigned-char;-w;-fvisibility=default")
 
-set_target_properties(AmEngine PROPERTIES FRAMEWORK TRUE MACOSX_FRAMEWORK_IDENTIFIER app.absentmotion.engine MACOSX_FRAMEWORK_BUNDLE_VERSION 1 MACOSX_FRAMEWORK_SHORT_VERSION_STRING 1.0
+set_target_properties(AmEngine PROPERTIES FRAMEWORK TRUE MACOSX_FRAMEWORK_IDENTIFIER app.unknownmotion.engine MACOSX_FRAMEWORK_BUNDLE_VERSION 1 MACOSX_FRAMEWORK_SHORT_VERSION_STRING 1.0
     PUBLIC_HEADER "am_desktopnative.h;am_ffampnative.h;am_nativefxjni.h" INSTALL_NAME_DIR "@rpath" BUILD_WITH_INSTALL_RPATH TRUE)

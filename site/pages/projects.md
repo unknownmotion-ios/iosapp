@@ -18,7 +18,7 @@ Open it from the project card's menu (**Version history**) or in the editor's pr
 
 ## Crash recovery
 
-If the app stops unexpectedly while a project is open, the next start shows **AbsentMotion closed unexpectedly** with the reason in one sentence, such as "It ran out of memory while exporting." If there were unsaved edits it asks "Restore your last edits to ...?" with **Restore** and **Discard**. A discarded draft stays in the project's version history.
+If the app stops unexpectedly while a project is open, the next start shows **UnknownMotion closed unexpectedly** with the reason in one sentence, such as "It ran out of memory while exporting." If there were unsaved edits it asks "Restore your last edits to ...?" with **Restore** and **Discard**. A discarded draft stays in the project's version history.
 
 Each crash is also written to **Crash logs** in [Settings](@settings): time, one-sentence reason, app and Android version, phone model, what you were doing, and the technical detail. The last 20 are kept. Nothing is ever sent anywhere; you can copy one to send it yourself.
 
@@ -37,24 +37,24 @@ Photos, videos and audio you add are, by default, **copied into the project**, s
 
 In [Settings](@settings), group **Backup**:
 
-- **Back up all projects** makes one file, `AbsentMotion-backup-` followed by the date and time, ending in `.absbackup`, in Documents/AbsentMotion. It contains all projects with their version history, templates with their media, presets, your color palettes, imported fonts, AI results and all kept media. It needs free space about the size of the content plus 50 MB. The file stays on the phone even if you uninstall AbsentMotion; copy it to a computer or a cloud service to keep it safe.
-- **Weekly automatic backup (projects only)** is off by default. When on, a few seconds after the app opens, if seven days passed since the last backup, it writes `AbsentMotion-weekly-...absbackup` with the projects only (no media) and deletes the previous weekly file. Manual backups are never deleted by the app.
+- **Back up all projects** makes one file, `UnknownMotion-backup-` followed by the date and time, ending in `.umbackup`, in Documents/UnknownMotion. It contains all projects with their version history, templates with their media, presets, your color palettes, imported fonts, AI results and all kept media. It needs free space about the size of the content plus 50 MB. The file stays on the phone even if you uninstall UnknownMotion; copy it to a computer or a cloud service to keep it safe.
+- **Weekly automatic backup (projects only)** is off by default. When on, a few seconds after the app opens, if seven days passed since the last backup, it writes `UnknownMotion-weekly-...umbackup` with the projects only (no media) and deletes the previous weekly file. Manual backups are never deleted by the app.
 - **Restore from backup** asks you to pick a backup file. A project that is already here and the same is left alone; a project with the same name but different content is restored as a separate copy. Nothing that exists is overwritten. The restore can be stopped and run again later.
 
 ![The Backup group: Back up all projects (1), Restore from backup (2) and Weekly automatic backup (projects only) (3).](img/projects-backup.webp)
 
 ## Importing project files
 
-The **Import project (XML, .absproj)** row at the top of your projects opens a file picker, and you can pick several files at once. On a computer, tablet or DeX you can also drag files onto the project list (or onto Assets to import assets). A short message at the bottom says what was imported, for example "3 of 4 imported", and names each file that failed and why. You can hide the row with **Show the import card in the project list** in Settings. You can also open a project file from another app (for example a file manager) with Share or Open with.
+The **Import project (XML, .umproj)** row at the top of your projects opens a file picker, and you can pick several files at once. On a computer, tablet or DeX you can also drag files onto the project list (or onto Assets to import assets). A short message at the bottom says what was imported, for example "3 of 4 imported", and names each file that failed and why. You can hide the row with **Show the import card in the project list** in Settings. You can also open a project file from another app (for example a file manager) with Share or Open with.
 
 | File | What you get |
 |---|---|
-| `.absproj` made by AbsentMotion | A normal project with its media |
+| `.umproj` made by UnknownMotion | A normal project with its media |
 | A project package from another editor (`.amproj`) | Each scene becomes a **template**, and any assets stay assets |
 | A plain scene XML file | A normal project. Gallery media is found when the file was made on the same phone. Other media links are not followed for safety, so that media shows as missing unless it can be found in the gallery. |
 | An Adobe Animate file (`.fla`) | A normal project: see [Adobe Animate files](#adobe-animate-files) |
 
-Effects that AbsentMotion has are converted. Effects it does not have stay in the file but are not drawn. A **Community bundle** shows its thumbnail, title, creator, description and tags when it is imported. After an import, a report lists only what did not come over: effects it cannot run, settings that could not be carried over, media not found and fonts not installed. When everything came over, no report is shown. Backup files (`.absbackup`) are restored from Settings, not imported here.
+Effects that UnknownMotion has are converted. Effects it does not have stay in the file but are not drawn. A **Community bundle** shows its thumbnail, title, creator, description and tags when it is imported. After an import, a report lists only what did not come over: effects it cannot run, settings that could not be carried over, media not found and fonts not installed. When everything came over, no report is shown. Backup files (`.umbackup`) are restored from Settings, not imported here.
 
 There are limits to protect the phone. For example, a package can have at most 2000 files and 1000 projects, be at most 2 GB unpacked, and a scene needs a size of at most 16384 pixels and a frame rate from 1 to 240. The app says which rule a file broke.
 
@@ -62,11 +62,11 @@ There are limits to protect the phone. For example, a package can have at most 2
 
 In scene XML files and `.amproj` packages from another editor, photos with wide colors (Display P3) look as they do in that editor.
 
-Each version of AbsentMotion converts these projects a little better, and a project keeps the conversion of the version that imported it. The first time you open a project that an older version imported, a message suggests importing it again for the latest look. Import the file from the other editor again to get the current conversion.
+Each version of UnknownMotion converts these projects a little better, and a project keeps the conversion of the version that imported it. The first time you open a project that an older version imported, a message suggests importing it again for the latest look. Import the file from the other editor again to get the current conversion.
 
 ### Adobe Animate files
 
-AbsentMotion imports `.fla` files saved by Adobe Animate or Flash CS5 and later. Open one like any other project file: with **Choose file**, Share or Open with. On a computer, use **File**, **Import Project…** or drop the file on the window; there an `.xfl` file works too, as long as the rest of its folder is next to it. On the phone, pack an XFL folder into a ZIP file and import that.
+UnknownMotion imports `.fla` files saved by Adobe Animate or Flash CS5 and later. Open one like any other project file: with **Choose file**, Share or Open with. On a computer, use **File**, **Import Project…** or drop the file on the window; there an `.xfl` file works too, as long as the rest of its folder is next to it. On the phone, pack an XFL folder into a ZIP file and import that.
 
 The file becomes one project with the stage size, frame rate and background color of the Animate file, and its scenes play one after another.
 
@@ -82,9 +82,9 @@ Older `.fla` files from Flash CS4 and before use another format. The app then sa
 ## File formats and where things are
 
 - A project is one XML text file. Media sit beside it in the project's private folder.
-- An `.absproj` is a ZIP: `project.xml`, a `manifest.json` and the media files under `media/`. 3D models keep their files in a folder. A Community bundle also has its details in `manifest.json` and its thumbnail in `community/`.
-- An `.absbackup` is a ZIP with every project, preset, template, font and media file.
+- An `.umproj` is a ZIP: `project.xml`, a `manifest.json` and the media files under `media/`. 3D models keep their files in a folder. A Community bundle also has its details in `manifest.json` and its thumbnail in `community/`.
+- An `.umbackup` is a ZIP with every project, preset, template, font and media file.
 - **Private app storage** (removed when you uninstall): projects and their thumbnails, version history, kept media, templates, presets, color palettes, crash drafts, crash logs, imported fonts, the caption model, video proxies and AI results.
-- **Shared storage** (stays when you uninstall): Movies/AbsentMotion (videos), Pictures/AbsentMotion (GIFs, still frames, image sequences and palette pictures), Music/AbsentMotion (audio exports), Documents/AbsentMotion (`.absproj`, XML, backups and palette files) and DCIM/AbsentMotion (photos and videos from the in-app camera).
+- **Shared storage** (stays when you uninstall): Movies/UnknownMotion (videos), Pictures/UnknownMotion (GIFs, still frames, image sequences and palette pictures), Music/UnknownMotion (audio exports), Documents/UnknownMotion (`.umproj`, XML, backups and palette files) and DCIM/UnknownMotion (photos and videos from the in-app camera).
 
-AbsentMotion does not use the broad "all files" permission: it saves through Android's media storage.
+UnknownMotion does not use the broad "all files" permission: it saves through Android's media storage.

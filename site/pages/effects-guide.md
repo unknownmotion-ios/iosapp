@@ -4,7 +4,7 @@ group: Create
 order: 2
 summary: Add, stack, reorder, hide, copy and animate effects, and find the right one in the effects library.
 ---
-An effect changes how a layer looks or moves: a blur, a glow, a color change, a shake. A layer can have as many effects as you like. AbsentMotion has {{effect_count}} effects in twelve categories. The [effects library](@effects) on this website lists every effect with all of its settings.
+An effect changes how a layer looks or moves: a blur, a glow, a color change, a shake. A layer can have as many effects as you like. UnknownMotion has {{effect_count}} effects in twelve categories. The [effects library](@effects) on this website lists every effect with all of its settings.
 
 ## Add an effect
 

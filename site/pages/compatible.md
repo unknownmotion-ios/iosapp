@@ -2,7 +2,7 @@
 title: The Compatible version
 group: Start
 order: 3
-summary: A version of AbsentMotion for phones with Android 8 to 12, and what it leaves out.
+summary: A version of UnknownMotion for phones with Android 8 to 12, and what it leaves out.
 ---
 ## Who it is for
 

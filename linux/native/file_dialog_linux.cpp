@@ -180,7 +180,7 @@ struct DBus {
         if (!unique) return false;
         std::string sender = unique[0] == ':' ? unique + 1 : unique;
         for (char& c : sender) if (c == '.') c = '_';
-        std::string token = "absentmotion";
+        std::string token = "unknownmotion";
         std::string handle = std::string(kObject) + "/request/" + sender + "/" + token;
         if (!watch(bus, handle)) return false;
         Message* message = new_call(kService, kObject, kChooser, mode == 2 ? "SaveFile" : "OpenFile");
@@ -296,7 +296,7 @@ std::string ascii(const std::string& text) {
 }
 
 extern "C" JNIEXPORT jobjectArray JNICALL
-Java_app_absentmotion_pc_engine_DesktopNative_pickFiles(JNIEnv* e, jobject, jlong owner, jint mode, jboolean multiple, jstring title, jstring name, jobjectArray filters) {
+Java_app_unknownmotion_pc_engine_DesktopNative_pickFiles(JNIEnv* e, jobject, jlong owner, jint mode, jboolean multiple, jstring title, jstring name, jobjectArray filters) {
     static DBus dbus;
     static bool loaded = dbus.load();
     if (!loaded) return nullptr;

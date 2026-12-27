@@ -59,7 +59,7 @@ struct GlGpu : DesktopGpu {
         type.style = CS_OWNDC;
         type.lpfnWndProc = DefWindowProcW;
         type.hInstance = instance;
-        type.lpszClassName = L"AbsentMotionGL";
+        type.lpszClassName = L"UnknownMotionGL";
         if (!RegisterClassW(&type) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) return false;
         window = CreateWindowExW(0, type.lpszClassName, L"", WS_POPUP, 0, 0, 1, 1, HWND_MESSAGE, nullptr, instance, nullptr);
         if (!window || !(dc = GetDC(window))) return false;

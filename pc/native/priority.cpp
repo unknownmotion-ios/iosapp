@@ -11,7 +11,7 @@
 #endif
 
 extern "C" {
-JNIEXPORT void JNICALL Java_app_absentmotion_pc_engine_DesktopNative_exportPriority(JNIEnv*, jobject, jboolean low) {
+JNIEXPORT void JNICALL Java_app_unknownmotion_pc_engine_DesktopNative_exportPriority(JNIEnv*, jobject, jboolean low) {
 #ifdef _WIN32
     const DWORD now = GetPriorityClass(GetCurrentProcess());
     if (low && now == NORMAL_PRIORITY_CLASS) SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
@@ -19,7 +19,7 @@ JNIEXPORT void JNICALL Java_app_absentmotion_pc_engine_DesktopNative_exportPrior
 #endif
 }
 
-JNIEXPORT void JNICALL Java_app_absentmotion_pc_engine_DesktopNative_lowerThread(JNIEnv*, jobject) {
+JNIEXPORT void JNICALL Java_app_unknownmotion_pc_engine_DesktopNative_lowerThread(JNIEnv*, jobject) {
 #ifdef _WIN32
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
 #elif defined(__APPLE__)

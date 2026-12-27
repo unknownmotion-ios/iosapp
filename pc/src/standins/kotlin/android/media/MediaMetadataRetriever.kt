@@ -3,13 +3,13 @@ package android.media
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
-import app.absentmotion.desk.DeskMedia
+import app.unknownmotion.desk.DeskMedia
 import android.content.mime
 import java.io.File
 
 open class MediaMetadataRetriever : AutoCloseable {
     private var file: File? = null
-    private var stills: app.absentmotion.media.Stills? = null
+    private var stills: app.unknownmotion.media.Stills? = null
     private var syncs: LongArray? = null
     private var probe: Map<String, String>? = null
 
@@ -53,15 +53,15 @@ open class MediaMetadataRetriever : AutoCloseable {
     fun getScaledFrameAtTime(timeUs: Long, option: Int, width: Int, height: Int): Bitmap? {
         val source = file ?: return null
         val targetUs = if (option == OPTION_CLOSEST) timeUs else {
-            val table = syncs ?: app.absentmotion.media.syncTimestampsUs(source).also { syncs = it }
-            app.absentmotion.media.syncTimeUs(table, timeUs, option)
+            val table = syncs ?: app.unknownmotion.media.syncTimestampsUs(source).also { syncs = it }
+            app.unknownmotion.media.syncTimeUs(table, timeUs, option)
         }
         return DeskMedia.frame(source, targetUs / 1000, maxOf(width, height))?.let { Bitmap(it) }
     }
     fun tileAt(timeUs: Long, nearUs: Long, width: Int, height: Int): Bitmap? {
         val source = file ?: return null
         val side = maxOf(width, height)
-        val reader = stills?.takeIf { it.maxSide == side } ?: runCatching { app.absentmotion.media.Stills(source, side) }.getOrNull()?.also { stills?.close(); stills = it } ?: return null
+        val reader = stills?.takeIf { it.maxSide == side } ?: runCatching { app.unknownmotion.media.Stills(source, side) }.getOrNull()?.also { stills?.close(); stills = it } ?: return null
         return runCatching { reader.at(timeUs / 1000, nearUs / 1000) }.getOrNull()?.let { Bitmap(it) }
     }
     val embeddedPicture: ByteArray? get() = null

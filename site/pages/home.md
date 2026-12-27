@@ -11,7 +11,7 @@ The home screen is the first thing you see after the first start. It lists your 
 ## The top bar
 
 - **Menu button** (top left, three lines). Opens the [Settings](@settings) drawer.
-- **AbsentMotion** in the middle.
+- **UnknownMotion** in the middle.
 - **Changelog** (the notes icon left of Search, or at the right on the Tools page). Opens **What's new** for the version you have. An orange dot on the icon means you have not opened these notes yet. On a tablet and on a computer the button sits left of the search too.
 - **Search** (the magnifier at the right). Opens a search field. While searching, the same place shows an X to close it, and the Back button closes it too.
 
@@ -98,7 +98,7 @@ The **Tools** page has cards that work on files, outside any project. It starts 
 | **Sound** | Videos only: **Off**, **Small**, **Good** or **Best** |
 | **Format** | Pictures only: **JPEG** or **WebP** |
 
-When it is done, the line above the buttons shows the old and the new size and how much smaller the file got, for example "17MB → 5.5MB (66% smaller)". If it did not get smaller, it says so and suggests keeping your original. Under **Result**, the chips **After** and **Before** switch the preview between the new file and the original, and the button at the top right of the preview opens a **Full screen** view with the same two chips. Tap **Save to gallery** to keep the new file (videos go to Movies/AbsentMotion, pictures to Pictures/AbsentMotion) or **Share** to send it to another app.
+When it is done, the line above the buttons shows the old and the new size and how much smaller the file got, for example "17MB → 5.5MB (66% smaller)". If it did not get smaller, it says so and suggests keeping your original. Under **Result**, the chips **After** and **Before** switch the preview between the new file and the original, and the button at the top right of the preview opens a **Full screen** view with the same two chips. Tap **Save to gallery** to keep the new file (videos go to Movies/UnknownMotion, pictures to Pictures/UnknownMotion) or **Share** to send it to another app.
 
 ![The result of Compress: After and Before (1), the preview with its Full screen button (2), the sizes (3), and Save to gallery and Share (4).](img/compress-result.webp)
 
@@ -156,7 +156,7 @@ An animated GIF or WebP stays animated when you convert it to GIF or WebP, with 
 
 ### The result of Trim, Merge, Extract Audio, Make a GIF and Convert Image
 
-A bar shows the progress, and **Cancel** stops it. When it is done, the line above the buttons shows the size of the new file, and **Result** shows it (a sound shows its name). Tap **Save** to keep it, or **Share** to send it to another app. Videos go to Movies/AbsentMotion, GIFs and pictures to Pictures/AbsentMotion and sounds to Music/AbsentMotion. If something goes wrong, the line says what happened, for example "This is too big for this phone. Try a smaller size or a shorter part."
+A bar shows the progress, and **Cancel** stops it. When it is done, the line above the buttons shows the size of the new file, and **Result** shows it (a sound shows its name). Tap **Save** to keep it, or **Share** to send it to another app. Videos go to Movies/UnknownMotion, GIFs and pictures to Pictures/UnknownMotion and sounds to Music/UnknownMotion. If something goes wrong, the line says what happened, for example "This is too big for this phone. Try a smaller size or a shorter part."
 
 ### Video Downloader
 
@@ -168,7 +168,7 @@ The **Video Downloader** saves a video from a link to your phone. It needs a fre
 2. Copy the link of a video in another app, then tap **Paste** (or type the link in the field; the X clears it). The app checks the link and shows its title, a small picture and what it is, for example "YouTube · Video · 10:35".
 3. Under **What to save** choose **Video and audio**, **Video only** or **Audio only**.
 4. Under **Quality** pick one of the qualities the video has. Each shows its size, for example "1080p60 · about 255MB". A post with only pictures has nothing to choose: its pictures are saved as they are.
-5. Tap **Download**. When it is done the message says where the file is, for example "Saved to Movies/AbsentMotion", and two buttons appear: **New project** opens a new project with the video in it, and **Compress** opens the Compress tool with the file.
+5. Tap **Download**. When it is done the message says where the file is, for example "Saved to Movies/UnknownMotion", and two buttons appear: **New project** opens a new project with the video in it, and **Compress** opens the Compress tool with the file.
 
 ![A checked link: the link field (1), the title and picture of the video (2), what to save (3), the quality (4) and Download (5).](img/downloader-link.webp)
 
@@ -186,6 +186,6 @@ By default the home screen has no import button. You can open a project file fro
 
 ## When something is wrong
 
-- If the app closed unexpectedly, the next start shows **AbsentMotion closed unexpectedly** with the reason and, if there were unsaved edits, an offer to restore them.
+- If the app closed unexpectedly, the next start shows **UnknownMotion closed unexpectedly** with the reason and, if there were unsaved edits, an offer to restore them.
 - Crash logs are in Settings under **Crash logs**.
 - For an outdated version, the app can tell you about a newer one: see [Settings](@settings).

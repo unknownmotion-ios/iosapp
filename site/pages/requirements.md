@@ -2,23 +2,23 @@
 title: Requirements and versions
 group: Start
 order: 2
-summary: Which Android versions, phones and Chromebooks AbsentMotion runs on, the difference between the Latest and Compatible versions, and the version for computers.
+summary: Which Android versions, phones and Chromebooks UnknownMotion runs on, the difference between the Latest and Compatible versions, and the version for computers.
 ---
 ## Two versions
 
-AbsentMotion comes in two versions so that more phones can use it.
+UnknownMotion comes in two versions so that more phones can use it.
 
 | Version | Android | Notes |
 |---|---|---|
 | **Latest** | 13 or newer | Every feature. |
 | **Compatible** | 8 to 12 | Some features are left out. See [the Compatible version](@compatible). |
 
-Android 7 and older cannot run AbsentMotion. To find your Android version, open Settings, About phone, Android version.
+Android 7 and older cannot run UnknownMotion. To find your Android version, open Settings, About phone, Android version.
 
 ## What the phone needs
 
 - **An ARM chip.** Usually 64-bit (also called arm64): nearly every phone and tablet launched in the last several years has one. Cheap phones sold as Android Go edition often run a 32-bit system: they need the **Compatible 32-bit** file, on Android 8 or newer.
-- **Vulkan 1.1 or OpenGL ES 3.0.** AbsentMotion draws the preview and the export with the phone's graphics chip, through Vulkan 1.1 when the phone has it and through OpenGL ES 3.0 when it does not. With OpenGL the preview is slower, and **AI Smooth**, **AI Enhance**, **AI background removal 2.0** and **Optical flow High** are left out. **Settings**, **Graphics** switches between the two.
+- **Vulkan 1.1 or OpenGL ES 3.0.** UnknownMotion draws the preview and the export with the phone's graphics chip, through Vulkan 1.1 when the phone has it and through OpenGL ES 3.0 when it does not. With OpenGL the preview is slower, and **AI Smooth**, **AI Enhance**, **AI background removal 2.0** and **Optical flow High** are left out. **Settings**, **Graphics** switches between the two.
 - **Memory.** We recommend 4 GB of RAM or more. Phones with less can work for small 1080p projects, but Android may close the app when a project has 4K video or many heavy effects. If the app closes, see [Troubleshooting](@troubleshooting).
 - **Free storage** for your projects, the media they use and your exports. The export screen checks the free space before it starts.
 - **Portrait screen.** The app is built for phones held upright. Tablets get a layout made for big screens, in portrait and in landscape: see [The editor screen](@editor).
@@ -27,7 +27,7 @@ No account, Google account or internet connection is needed to use the app. Only
 
 ## Chromebooks
 
-AbsentMotion runs on Chromebooks that can install Android apps.
+UnknownMotion runs on Chromebooks that can install Android apps.
 
 - Chromebooks with an ARM chip use the same files as phones.
 - Chromebooks with an **Intel or AMD** chip have their own files, built for x86_64: **Latest, Intel or AMD** (`-foss-x86_64.apk`, Android 13 or newer) and **Compatible, Intel or AMD** (`-compatible-x86_64.apk`, Android 9 to 12). They are in the list of all downloads on the [download page](@download) and on the [releases page](@releases).
@@ -44,15 +44,15 @@ How fast things go depends on the phone's chip. Playing and editing is smooth on
 
 Phones running Android 16 and 17, and emulators from Android 13. Other phones should work if they meet the list above, but nobody can try every model.
 
-## AbsentMotion on your computer
+## UnknownMotion on your computer
 
 From version 5.0 there is also a version for computers. It is the same app as on the phone, with the same effects, projects and export, laid out for a mouse and a keyboard. The phone app still comes first.
 
 - **Mac:** computers with Apple silicon (M1 or newer) or an Intel chip, with macOS 11 or newer. From the [releases page](@releases), download the Mac file for your chip: `-macos-arm64.dmg` for Apple silicon or `-macos-x64.dmg` for Intel. The first time, macOS says it cannot check the app: click **Done**, then open **System Settings** > **Privacy & Security** and click **Open Anyway**.
-- **Linux:** 64-bit computers with an ARM (`arm64`) or Intel or AMD (`x86_64`) chip, running Ubuntu 22.04, Debian 12 or newer, or another Linux with glibc 2.35 or newer. From the [releases page](@releases), download the `.deb` package, which adds AbsentMotion to the app menu of Ubuntu, Debian and similar systems, the `.AppImage`, which runs without installing: mark it as executable and open it, or the `.tar.gz`, which installs for your user on any distribution (Arch, Fedora, openSUSE and others): unpack it and run `install.sh`. Pick the file with `arm64` or `x86_64` in its name. The [README](@repo) has step-by-step install notes for each kind of Linux.
-- **Windows:** 64-bit Windows 10 or 11 on an Intel or AMD chip. From the [releases page](@releases), download the installer (`-windows-x64-setup.exe`). It installs for your user and adds AbsentMotion to the Start menu and the desktop. If Windows says it protected your PC, click **More info**, then **Run anyway**.
+- **Linux:** 64-bit computers with an ARM (`arm64`) or Intel or AMD (`x86_64`) chip, running Ubuntu 22.04, Debian 12 or newer, or another Linux with glibc 2.35 or newer. From the [releases page](@releases), download the `.deb` package, which adds UnknownMotion to the app menu of Ubuntu, Debian and similar systems, the `.AppImage`, which runs without installing: mark it as executable and open it, or the `.tar.gz`, which installs for your user on any distribution (Arch, Fedora, openSUSE and others): unpack it and run `install.sh`. Pick the file with `arm64` or `x86_64` in its name. The [README](@repo) has step-by-step install notes for each kind of Linux.
+- **Windows:** 64-bit Windows 10 or 11 on an Intel or AMD chip. From the [releases page](@releases), download the installer (`-windows-x64-setup.exe`). It installs for your user and adds UnknownMotion to the Start menu and the desktop. If Windows says it protected your PC, click **More info**, then **Run anyway**.
 
-On Linux, AbsentMotion draws with the graphics chip through Vulkan. Without a Vulkan driver (on Ubuntu and Debian, the package `mesa-vulkan-drivers`) it draws with the processor, which is slower, and frame blending, optical-flow and motion-blur smoothing, and Datamosh do not work.
+On Linux, UnknownMotion draws with the graphics chip through Vulkan. Without a Vulkan driver (on Ubuntu and Debian, the package `mesa-vulkan-drivers`) it draws with the processor, which is slower, and frame blending, optical-flow and motion-blur smoothing, and Datamosh do not work.
 
 What is different on a computer:
 
@@ -68,4 +68,4 @@ What is different on a computer:
 - Taking a photo or a video uses the computer's webcam.
 - The Video Downloader is not on the computer yet.
 
-To move a project between your phone and your computer, export it as a **Project Bundle** (`.absproj`) and open the file on the other device. See [Projects, backup and import](@projects).
+To move a project between your phone and your computer, export it as a **Project Bundle** (`.umproj`) and open the file on the other device. See [Projects, backup and import](@projects).

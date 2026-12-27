@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
-  <rect width="108" height="108" fill="#FF5A36"/>
-  <path d="M31.447,45.792 A24,24 0 0 1 74.785,42" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-  <path d="M44.238,75.925 A24,24 0 0 1 30.131,56.509" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-  <path d="M64.521,75.571 A24,24 0 0 1 54.838,77.985" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="72.912" cy="68.776" r="3.5" fill="#FFFFFF"/>
-  <circle cx="54" cy="54" r="7" fill="#FFFFFF"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B12"/>
+      <stop offset="1" stop-color="#0F1C30"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <rect x="23" y="70.5" width="62" height="4.7" rx="2.35" fill="#4FF5DC" fill-opacity="1.0"/>
+  <rect x="31" y="79.2" width="46" height="2.8" rx="1.4" fill="#4FF5DC" fill-opacity="0.72"/>
+  <path d="M52.604 141.768Q37.644 141.768 30.572 133.37Q23.5 124.97200000000001 23.5 108.652V21.0H46.756V107.7Q46.756 110.69200000000001 47.096000000000004 113.446Q47.436 116.2 48.66 117.968Q49.884 119.736 52.604 119.736Q55.391999999999996 119.736 56.616 118.00200000000001Q57.84 116.268 58.146 113.48Q58.452 110.69200000000001 58.452 107.7V21.0H81.708V108.652Q81.708 124.97200000000001 74.636 133.37Q67.56400000000001 141.768 52.604 141.768Z" fill="#F8FBFF"/>
+  <path d="M48.8 140.68V21.0H85.24799999999999L95.312 93.964L105.30799999999999 21.0H142.096V140.68H120.2V54.456L106.464 140.68H84.976L70.42399999999999 54.456V140.68Z" fill="#F8FBFF"/>
 </svg>

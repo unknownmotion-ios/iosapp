@@ -4,7 +4,7 @@ group: Create
 order: 9
 summary: Reuse your best work: save layers as assets, start from templates and keep your favorite looks as presets.
 ---
-AbsentMotion has three ways to reuse work. They differ in what they keep.
+UnknownMotion has three ways to reuse work. They differ in what they keep.
 
 | | Keeps | Used from |
 |---|---|---|
@@ -87,5 +87,5 @@ Each card on **My Presets** shows the preset put on a placeholder, so you can se
 In a preset's menu on **My Presets**, choose **Share to Community** (on a computer, the menu or a right-click on the card). It opens the same page as a Community bundle: **Title** (the preset's name), **Description**, up to 8 **Tags**, **Created by**, the two tick boxes and **Save in**.
 
 - **Placeholder** chooses what others see the preset on, with a live preview: **Random picture** (one of the app's sample pictures; **Shuffle** picks another) or **Choose picture or video…** (your own). A text or shape preset starts on **Its own text** or **Its own shape**.
-- The file is a normal `.absproj` package marked as a preset, at most 20 MB. It holds the preset and its placeholder, and fonts of a text preset. The photos and videos the preset was made on are never added.
+- The file is a normal `.umproj` package marked as a preset, at most 20 MB. It holds the preset and its placeholder, and fonts of a text preset. The photos and videos the preset was made on are never added.
 - Opening such a file on a phone, or dropping it on the computer app or choosing it with **Import**, adds it to **My Presets** with its placeholder and says "Added to My Presets"; it does not make a project. **Add to My Presets** in the **Community** tab does the same.

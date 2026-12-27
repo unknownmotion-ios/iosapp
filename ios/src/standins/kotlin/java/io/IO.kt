@@ -283,7 +283,7 @@ class File(path: String) : Comparable<File> {
         private val container = Regex("^.*?/Containers/Data/Application/([0-9A-Fa-f-]{36})(?=/|$)")
         private val home: String by lazy { platform.Foundation.NSHomeDirectory() }
         private val ownHomes: Set<String> by lazy {
-            val list = "$home/Library/Application Support/AbsentMotion/homes"
+            val list = "$home/Library/Application Support/UnknownMotion/homes"
             val known = platform.Foundation.NSString.create(contentsOfFile = list, encoding = platform.Foundation.NSUTF8StringEncoding, error = null)
                 ?.toString()?.split('\n')?.filter { it.isNotBlank() }.orEmpty().toSet()
             val current = home.substringAfterLast('/')

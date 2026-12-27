@@ -2,20 +2,20 @@
 title: Getting started
 group: Start
 order: 1
-summary: Install AbsentMotion, make your first project, animate something and export it.
+summary: Install UnknownMotion, make your first project, animate something and export it.
 ---
 ## Install
 
 ::: site
 1. Open the [download page](@download) on your Android phone. It picks the right file for your phone.
 2. Open the downloaded file. If Android says your browser is not allowed to install apps, tap Settings, allow it for this install, go back and tap Install.
-3. Open AbsentMotion.
+3. Open UnknownMotion.
 
 Apps installed this way update the same way: install the newer file over the old one and your projects stay. Check your Android version first if you are not sure which file you need: see [Requirements and versions](@requirements).
 :::
 
 ::: app
-AbsentMotion is already installed on this phone. This page walks through a first project. The other pages describe every screen.
+UnknownMotion is already installed on this phone. This page walks through a first project. The other pages describe every screen.
 :::
 
 ## The first start
@@ -44,7 +44,7 @@ There is no Save button. The project is saved a moment after every change.
 
 ## Animate something
 
-Animation in AbsentMotion is made of keyframes: a keyframe stores a value (a position, a size, an opacity) at one moment, and the app fills in the movement between keyframes.
+Animation in UnknownMotion is made of keyframes: a keyframe stores a value (a position, a size, an opacity) at one moment, and the app fills in the movement between keyframes.
 
 1. Tap a layer on the preview or timeline. A grid of tools appears at the bottom.
 2. Tap **Transform**. The **Move** tab is open.
@@ -61,7 +61,7 @@ For quick results, select a layer and tap the round **Animate** button at the bo
 1. Tap the share icon in the top bar (named **Export & Share**).
 2. The **Video** card is selected. Tap **Export**.
 3. Wait for the progress bar to finish. You can switch to another app meanwhile: a notification shows the progress.
-4. Tap **Share Video**, or find the file in Movies/AbsentMotion.
+4. Tap **Share Video**, or find the file in Movies/UnknownMotion.
 
 ![Tap the share icon in the top bar (1), then Export.](img/start-export.webp)
 

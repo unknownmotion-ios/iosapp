@@ -3,7 +3,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-PACKAGE = os.environ.get("AM_PACKAGE") or "app.absentmotion"
+PACKAGE = os.environ.get("AM_PACKAGE") or "app.unknownmotion"
 
 
 def sdk_root():

@@ -20,19 +20,19 @@ MODELS=""
 VERSION="$(sed -n 's/^versionName=//p' "$HERE/../version.properties")"
 case "${AM_VERSION_NAME:-}" in *test) MODELS="${AM_TEST_MODELS:-}" ;; esac
 for pass in 1 2; do
-    xcodebuild -project "$HERE/App/AbsentMotion.xcodeproj" -scheme AbsentMotion -configuration "$CONFIG" -sdk "$SDK" \
+    xcodebuild -project "$HERE/App/UnknownMotion.xcodeproj" -scheme UnknownMotion -configuration "$CONFIG" -sdk "$SDK" \
         -derivedDataPath "$OUT/DerivedData" AM_NATIVE_OUT="$OUT/native" AM_TEST_MODELS="$MODELS" MARKETING_VERSION="$VERSION" "$SIGNING" build
 done
-APP="$OUT/DerivedData/Build/Products/$CONFIG-$SDK/AbsentMotion.app"
+APP="$OUT/DerivedData/Build/Products/$CONFIG-$SDK/UnknownMotion.app"
 if [ "$SDK" = iphoneos ] && [ "$SIGNING" = CODE_SIGNING_ALLOWED=NO ]; then
-    rm -rf "$OUT/ipa" "$OUT/AbsentMotion.ipa"
+    rm -rf "$OUT/ipa" "$OUT/UnknownMotion.ipa"
     mkdir -p "$OUT/ipa/Payload"
-    ditto "$APP" "$OUT/ipa/Payload/AbsentMotion.app"
-    APP="$OUT/ipa/Payload/AbsentMotion.app"
-    for bin in "$APP/AbsentMotion" "$APP"/Frameworks/*.framework/*; do
+    ditto "$APP" "$OUT/ipa/Payload/UnknownMotion.app"
+    APP="$OUT/ipa/Payload/UnknownMotion.app"
+    for bin in "$APP/UnknownMotion" "$APP"/Frameworks/*.framework/*; do
         if [ -f "$bin" ] && file "$bin" | grep -q Mach-O; then xcrun strip -S -x "$bin"; fi
     done
-    (cd "$OUT/ipa" && zip -qry ../AbsentMotion.ipa Payload)
-    echo "$OUT/AbsentMotion.ipa"
+    (cd "$OUT/ipa" && zip -qry ../UnknownMotion.ipa Payload)
+    echo "$OUT/UnknownMotion.ipa"
 fi
 echo "$APP"

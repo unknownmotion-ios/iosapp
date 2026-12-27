@@ -215,7 +215,7 @@ class MediaMuxer(path: String, format: Int) {
 
 open class MediaExtractor {
     private var file: java.io.File? = null
-    private var probe: app.absentmotion.desk.DeskProbe? = null
+    private var probe: app.unknownmotion.desk.DeskProbe? = null
     private val selected = sortedSetOf<Int>()
     private var samples: List<Sample>? = null
     private var at = 0
@@ -229,7 +229,7 @@ open class MediaExtractor {
     fun setDataSource(fd: java.io.FileDescriptor, offset: Long, length: Long): Unit = setDataSource(fd)
 
     private fun open(source: java.io.File) {
-        val found = app.absentmotion.desk.DeskProbe.of(source)
+        val found = app.unknownmotion.desk.DeskProbe.of(source)
         if (found.streams.isEmpty()) throw java.io.IOException("No tracks in ${source.name}")
         file = source
         probe = found
@@ -280,7 +280,7 @@ open class MediaExtractor {
         val list = ArrayList<Sample>()
         for (track in selected) {
             val stream = streams[track]
-            app.absentmotion.media.MediaEngine.current.packets(source, stream.index).forEach { list += Sample(track, Math.round(it.seconds * 1_000_000) - stream.startUs, it.size, it.sync) }
+            app.unknownmotion.media.MediaEngine.current.packets(source, stream.index).forEach { list += Sample(track, Math.round(it.seconds * 1_000_000) - stream.startUs, it.size, it.sync) }
         }
         if (selected.size > 1) list.sortBy { it.timeUs }
         at = 0
@@ -295,7 +295,7 @@ open class MediaExtractor {
         const val SEEK_TO_NEXT_SYNC = 1
         const val SEEK_TO_CLOSEST_SYNC = 2
 
-        fun format(s: app.absentmotion.desk.DeskStream): MediaFormat = MediaFormat().apply {
+        fun format(s: app.unknownmotion.desk.DeskStream): MediaFormat = MediaFormat().apply {
             setString(MediaFormat.KEY_MIME, s.mime)
             if (s.durationUs > 0) setLong(MediaFormat.KEY_DURATION, s.durationUs)
             if (s.bitRate > 0) setInteger(MediaFormat.KEY_BIT_RATE, s.bitRate)
@@ -326,12 +326,12 @@ open class MediaExtractor {
 
 open class MediaMetadataRetriever : AutoCloseable {
     private var file: java.io.File? = null
-    private var stills: app.absentmotion.media.Stills? = null
-    private var probed: Pair<java.io.File?, app.absentmotion.desk.DeskProbe?>? = null
-    private val probe: app.absentmotion.desk.DeskProbe?
+    private var stills: app.unknownmotion.media.Stills? = null
+    private var probed: Pair<java.io.File?, app.unknownmotion.desk.DeskProbe?>? = null
+    private val probe: app.unknownmotion.desk.DeskProbe?
         get() {
             probed?.let { if (it.first == file) return it.second }
-            return file?.let { runCatching { app.absentmotion.desk.DeskProbe.of(it) }.getOrNull() }.also { probed = file to it }
+            return file?.let { runCatching { app.unknownmotion.desk.DeskProbe.of(it) }.getOrNull() }.also { probed = file to it }
         }
 
     private var syncs: LongArray? = null
@@ -373,8 +373,8 @@ open class MediaMetadataRetriever : AutoCloseable {
     fun getScaledFrameAtTime(timeUs: Long, option: Int, width: Int, height: Int): android.graphics.Bitmap? {
         val source = file ?: return null
         val targetUs = if (option == OPTION_CLOSEST) timeUs else {
-            val table = syncs ?: app.absentmotion.media.syncTimestampsUs(source).also { syncs = it }
-            app.absentmotion.media.syncTimeUs(table, timeUs, option)
+            val table = syncs ?: app.unknownmotion.media.syncTimestampsUs(source).also { syncs = it }
+            app.unknownmotion.media.syncTimeUs(table, timeUs, option)
         }
         return tileAt(targetUs, 0, width, height)
     }
@@ -382,7 +382,7 @@ open class MediaMetadataRetriever : AutoCloseable {
     fun tileAt(timeUs: Long, nearUs: Long, width: Int, height: Int): android.graphics.Bitmap? {
         val source = file ?: return null
         val side = maxOf(width, height)
-        val reader = stills?.takeIf { it.maxSide == side } ?: runCatching { app.absentmotion.media.Stills(source, side) }.getOrNull()?.also { stills?.close(); stills = it } ?: return null
+        val reader = stills?.takeIf { it.maxSide == side } ?: runCatching { app.unknownmotion.media.Stills(source, side) }.getOrNull()?.also { stills?.close(); stills = it } ?: return null
         return runCatching { reader.at(timeUs / 1000, nearUs / 1000) }.getOrNull()?.let { android.graphics.Bitmap(it) }
     }
     val embeddedPicture: ByteArray? get() = null

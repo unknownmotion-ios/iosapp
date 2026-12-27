@@ -47,6 +47,10 @@ jobs:
           echo "JAVA_HOME=${JAVA_HOME_21_arm64:-$JAVA_HOME_21_X64}" >> "$GITHUB_ENV"
           echo "xcode=$(xcodebuild -version | tr -cs 'A-Za-z0-9.' '-' | sed 's/-$//')" >> "$GITHUB_OUTPUT"
           df -h /
+          GB=$(( $(sysctl -n hw.memsize) / 1073741824 ))
+          echo "memory: $GB GB, $(sysctl -n hw.ncpu) cores"
+          mkdir -p ~/.gradle
+          echo "org.gradle.jvmargs=-Xmx$(( GB > 12 ? 12 : 10 ))g -Dfile.encoding=UTF-8" >> ~/.gradle/gradle.properties
       - id: skia
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:

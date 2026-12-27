@@ -13,7 +13,8 @@ OUT="${AM_IOS_OUT:-$HERE/build}"
 AM_IOS_OUT="$OUT/native" sh "$HERE/native/build.sh" "$SDK"
 set -- -PamNativeOut="$OUT/native"
 [ -n "${AM_VERSION_NAME:-}" ] && set -- "$@" "-PamVersionName=$AM_VERSION_NAME"
-"${AM_GRADLE:-$HERE/gradlew}" -p "$HERE" ":link${CONFIG}Framework$TARGET" "$@"
+set -- ":link${CONFIG}Framework$TARGET" "$@"
+if [ -n "${AM_GRADLE:-}" ]; then "$AM_GRADLE" -p "$HERE" "$@"; else "$HERE/gradlew" "$@"; fi
 SIGNING=CODE_SIGNING_ALLOWED=NO
 [ -s "$HERE/App/Signing.xcconfig" ] && [ -z "${AM_UNSIGNED:-}" ] && SIGNING=-allowProvisioningUpdates
 MODELS=""

@@ -1,7 +1,7 @@
 package app.unknownmotion.effects
 
 import app.unknownmotion.shapeLayer
-import app.unknownmotion.invalidpat.EffectMigration
+import app.unknownmotion.compat.EffectMigration
 import app.unknownmotion.model.Layer
 import app.unknownmotion.model.MOSH_STEPS
 import app.unknownmotion.model.Scene

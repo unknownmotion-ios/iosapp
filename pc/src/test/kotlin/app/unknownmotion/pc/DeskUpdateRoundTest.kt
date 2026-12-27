@@ -24,7 +24,7 @@ class DeskUpdateRoundTest {
 
     @Test fun aDesktopFileWithoutTheSignedListIsRefusedForEveryKind() {
         val source = FeedSource("http://127.0.0.1:1")
-        val release = Release("5.0.3", "https://github.com/your-org/UnknownMotion/releases/tag/v5.0.3")
+        val release = Release("5.0.3", "https://github.com/unknownmotion-ios/iosapp/releases/tag/v5.0.3")
         for (name in listOf("UnknownMotion-5.0.3-windows-x64.msi", "UnknownMotion-5.0.3-macos-arm64.dmg", "UnknownMotion-5.0.3-linux-x86_64.deb")) {
             val apk = ApkAsset(name, source.asset("v5.0.3", name), 5000, null, source.asset("v5.0.3", "SHA256SUMS.txt"), null)
             val failure = (runCatching { checksumOf(TrustedHttp(source), release, apk) }.exceptionOrNull() as? UpdateProblem)?.failure

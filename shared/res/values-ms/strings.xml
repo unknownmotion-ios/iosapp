@@ -3297,7 +3297,7 @@
     <string name="timing_in">Masuk</string>
     <string name="timing_out">Keluar</string>
     <string name="timing_change">Perubahan</string>
-    <string name="update_ios_body">Muat turun .ipa baharu dari unknownmotion.invalid dan pasangnya dengan cara yang sama seperti anda memasang yang ini. Projek anda kekal.</string>
+    <string name="update_ios_body">Muat turun .ipa baharu dari github.com/unknownmotion-ios/iosapp dan pasangnya dengan cara yang sama seperti anda memasang yang ini. Projek anda kekal.</string>
     <string name="update_open_website">Buka laman web</string>
     <string name="fx_bumpmap2_name">Peta benjolan 2</string>
     <string name="fx_bumpmap2_description">Menerangi lapisan dengan sorotan boleh alih dan pilihan enam tekstur permukaan.</string>

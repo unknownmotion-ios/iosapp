@@ -8,11 +8,11 @@ import app.unknownmotion.i18n.UiText
 import app.unknownmotion.i18n.txt
 import app.unknownmotion.platform.Context
 import app.unknownmotion.platform.Uri
-import app.unknownmotion.invalidpat.EffectMigration
-import app.unknownmotion.invalidpat.FlaPart
-import app.unknownmotion.invalidpat.flaPicture
-import app.unknownmotion.invalidpat.flaSound
-import app.unknownmotion.invalidpat.readFla
+import app.unknownmotion.compat.EffectMigration
+import app.unknownmotion.compat.FlaPart
+import app.unknownmotion.compat.flaPicture
+import app.unknownmotion.compat.flaSound
+import app.unknownmotion.compat.readFla
 import app.unknownmotion.effects.AddedEffectBundleLimit
 import app.unknownmotion.effects.AddedEffectMaxBytes
 import app.unknownmotion.effects.AddedEffectPrefix

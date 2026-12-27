@@ -3297,7 +3297,7 @@
     <string name="timing_in">入點</string>
     <string name="timing_out">出點</string>
     <string name="timing_change">變化</string>
-    <string name="update_ios_body">請從 unknownmotion.invalid 下載新的 .ipa，並用安裝目前版本的方式安裝。你的專案會保留。</string>
+    <string name="update_ios_body">請從 github.com/unknownmotion-ios/iosapp 下載新的 .ipa，並用安裝目前版本的方式安裝。你的專案會保留。</string>
     <string name="update_open_website">開啟網站</string>
     <string name="fx_bumpmap2_name">凹凸貼圖 2</string>
     <string name="fx_bumpmap2_description">以可移動的高光照亮圖層，並可從六種表面紋理中選擇。</string>

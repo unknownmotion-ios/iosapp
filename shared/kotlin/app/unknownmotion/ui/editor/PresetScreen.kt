@@ -104,7 +104,7 @@ fun PresetScreen(state: EditorState) {
     val scope = rememberCoroutineScope()
     var rev by remember { mutableIntStateOf(0) }
     val loaded by produceState<List<SavedPreset>?>(null, rev) {
-        value = withContext(Dispatchers.IO) { store.list(runCatching { app.unknownmotion.invalidpat.EffectMigration.read(context) }.getOrNull()) }
+        value = withContext(Dispatchers.IO) { store.list(runCatching { app.unknownmotion.compat.EffectMigration.read(context) }.getOrNull()) }
     }
     val presets = loaded.orEmpty()
     var chosen by remember { mutableStateOf<String?>(null) }

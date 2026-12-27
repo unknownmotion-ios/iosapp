@@ -1,4 +1,4 @@
-package app.unknownmotion.invalidpat
+package app.unknownmotion.compat
 
 import app.unknownmotion.TestData
 import app.unknownmotion.i18n.txt

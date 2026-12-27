@@ -3297,7 +3297,7 @@
     <string name="timing_in">イン</string>
     <string name="timing_out">アウト</string>
     <string name="timing_change">変化</string>
-    <string name="update_ios_body">unknownmotion.invalidから新しい.ipaをダウンロードし、今回と同じ方法でインストールしてください。プロジェクトはそのまま残ります。</string>
+    <string name="update_ios_body">github.com/unknownmotion-ios/iosappから新しい.ipaをダウンロードし、今回と同じ方法でインストールしてください。プロジェクトはそのまま残ります。</string>
     <string name="update_open_website">ウェブサイトを開く</string>
     <string name="fx_bumpmap2_name">バンプマップ2</string>
     <string name="fx_bumpmap2_description">移動できるハイライトと6種類の表面テクスチャーから選んで、レイヤーに光を当てます。</string>

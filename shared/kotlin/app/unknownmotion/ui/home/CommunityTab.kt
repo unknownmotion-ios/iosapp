@@ -927,7 +927,7 @@ internal fun CommunityItemSheet(
                 val file = withContext(Dispatchers.IO) {
                     val downloaded = runInterruptible { CommunityClient(context.cacheDir) { http }.download(item) }
                     if (item.kind == CommunityKind.Preset) {
-                        if (downloaded.extension != "umproj") addCommunityPreset(downloaded, PresetStore(context), MediaAccess.forApp(context), runCatching { app.unknownmotion.invalidpat.EffectMigration.read(context) }.getOrNull())
+                        if (downloaded.extension != "umproj") addCommunityPreset(downloaded, PresetStore(context), MediaAccess.forApp(context), runCatching { app.unknownmotion.compat.EffectMigration.read(context) }.getOrNull())
                         else if (onPresetBundle == null) app.unknownmotion.library.addPresetBundle(context, downloaded)
                     }
                     downloaded

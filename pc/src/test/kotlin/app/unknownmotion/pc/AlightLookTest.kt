@@ -1,6 +1,6 @@
 package app.unknownmotion.pc
 
-import app.unknownmotion.invalidpat.EffectMigration
+import app.unknownmotion.compat.EffectMigration
 import app.unknownmotion.effects.EffectCatalog
 import app.unknownmotion.model.Scene
 import app.unknownmotion.model.XmlNode

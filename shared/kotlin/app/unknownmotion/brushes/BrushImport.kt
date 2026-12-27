@@ -564,7 +564,7 @@ private fun whitePng(g: Gray): ByteArray {
         rgba[i * 4 + 2] = -1
         rgba[i * 4 + 3] = g.v[i]
     }
-    return app.unknownmotion.invalidpat.png(g.width, g.height, rgba)
+    return app.unknownmotion.compat.png(g.width, g.height, rgba)
 }
 
 internal fun generatedTip(square: Boolean, ratio: Float, fade: Float): Gray {

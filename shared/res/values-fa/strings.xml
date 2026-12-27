@@ -3341,7 +3341,7 @@
     <string name="timing_in">ورود</string>
     <string name="timing_out">خروج</string>
     <string name="timing_change">تغییر</string>
-    <string name="update_ios_body">فایل جدید ‎.ipa‎ را از unknownmotion.invalid دانلود کنید و همان‌طور که این نسخه را نصب کردید نصبش کنید. پروژه‌هایتان می‌مانند.</string>
+    <string name="update_ios_body">فایل جدید ‎.ipa‎ را از github.com/unknownmotion-ios/iosapp دانلود کنید و همان‌طور که این نسخه را نصب کردید نصبش کنید. پروژه‌هایتان می‌مانند.</string>
     <string name="update_open_website">باز کردن وب‌سایت</string>
     <string name="fx_bumpmap2_name">بامپ مپ ۲</string>
     <string name="fx_bumpmap2_description">لایه را با یک برجستگی نوری قابل جابه‌جایی و انتخابی از شش بافت سطحی روشن می‌کند.</string>

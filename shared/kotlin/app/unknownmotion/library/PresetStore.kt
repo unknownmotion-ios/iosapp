@@ -127,10 +127,10 @@ internal suspend fun addPresetBundle(context: Context, file: File, review: suspe
 class PresetStore(private val dir: File) {
     constructor(context: Context) : this(File(context.filesDir, "presets"))
 
-    fun list(migration: app.unknownmotion.invalidpat.EffectMigration? = null): List<SavedPreset> = dir.listFiles { f -> f.extension == "xml" }.orEmpty().sortedByDescending { it.savedTime() }
+    fun list(migration: app.unknownmotion.compat.EffectMigration? = null): List<SavedPreset> = dir.listFiles { f -> f.extension == "xml" }.orEmpty().sortedByDescending { it.savedTime() }
         .mapNotNull { load(it.nameWithoutExtension, migration) }
 
-    fun load(id: String, migration: app.unknownmotion.invalidpat.EffectMigration? = null): SavedPreset? = runCatching {
+    fun load(id: String, migration: app.unknownmotion.compat.EffectMigration? = null): SavedPreset? = runCatching {
         val parsed = Scene.parse(file(id).readText())
         SavedPreset(id, migration?.migrate(parsed)?.scene ?: parsed)
     }.getOrNull()?.takeIf { it.layer != null }

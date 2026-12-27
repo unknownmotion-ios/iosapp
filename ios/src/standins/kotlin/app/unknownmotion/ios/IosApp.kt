@@ -108,7 +108,7 @@ class IosAppState {
     var recovered by mutableStateOf<app.unknownmotion.library.RecoveryOffer?>(null)
     var projectsChanged by globalState { mutableIntStateOf(0) }
     private val closeLock = Mutex()
-    private val migration by lazy { app.unknownmotion.invalidpat.EffectMigration.read(context) }
+    private val migration by lazy { app.unknownmotion.compat.EffectMigration.read(context) }
     internal val addedEffects = app.unknownmotion.ui.editor.effects.AddedEffectImport(context) { engine }
     private val templates = app.unknownmotion.library.TemplateStore(context)
     var imported by mutableStateOf<List<app.unknownmotion.library.ImportReport>>(emptyList())

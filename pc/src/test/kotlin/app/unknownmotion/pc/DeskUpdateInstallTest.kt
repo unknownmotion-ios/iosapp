@@ -222,7 +222,7 @@ class DeskUpdateInstallTest {
         assertEquals("the app did not close", UpdateInstall.lastFailure(result))
     }
 
-    private fun release(version: String = "5.0.3") = Release(version, "https://github.com/your-org/UnknownMotion/releases/tag/v$version")
+    private fun release(version: String = "5.0.3") = Release(version, "https://github.com/unknownmotion-ios/iosapp/releases/tag/v$version")
 
     @Test fun aTarballIsUnpackedChecksAndSwappedThroughThePreparedCommand() {
         Assume.assumeTrue(posix)

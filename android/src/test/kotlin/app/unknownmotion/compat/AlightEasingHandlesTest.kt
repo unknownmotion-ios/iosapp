@@ -1,4 +1,4 @@
-package app.unknownmotion.invalidpat
+package app.unknownmotion.compat
 
 import app.unknownmotion.model.Easing
 import app.unknownmotion.model.handles

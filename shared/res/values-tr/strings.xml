@@ -3341,7 +3341,7 @@
     <string name="timing_in">Giriş</string>
     <string name="timing_out">Çıkış</string>
     <string name="timing_change">Değişim</string>
-    <string name="update_ios_body">Yeni .ipa dosyasını unknownmotion.invalid adresinden indir ve bunu nasıl kurduysan aynı şekilde kur. Projelerin kalır.</string>
+    <string name="update_ios_body">Yeni .ipa dosyasını github.com/unknownmotion-ios/iosapp adresinden indir ve bunu nasıl kurduysan aynı şekilde kur. Projelerin kalır.</string>
     <string name="update_open_website">Web sitesini aç</string>
     <string name="fx_bumpmap2_name">Kabartma haritası 2</string>
     <string name="fx_bumpmap2_description">Katmanı hareket ettirilebilir bir parlamayla ve altı yüzey dokusundan birini seçerek aydınlatır.</string>

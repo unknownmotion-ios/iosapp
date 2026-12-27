@@ -1,4 +1,4 @@
-package app.unknownmotion.invalidpat
+package app.unknownmotion.compat
 
 import android.graphics.BitmapFactory
 import app.unknownmotion.model.finiteFloat

@@ -97,7 +97,7 @@ class DeskParityToolsTest {
         val good = local(name, honest = true)
         try {
             Updates.source = good.source
-            val release = Release("9.0.0", "https://github.com/your-org/UnknownMotion/releases/tag/v9.0.0", ApkAsset(name, "http://127.0.0.1:${good.port}/$name", good.payload.size.toLong(), null, "http://127.0.0.1:${good.port}/SHA256SUMS.txt"))
+            val release = Release("9.0.0", "https://github.com/unknownmotion-ios/iosapp/releases/tag/v9.0.0", ApkAsset(name, "http://127.0.0.1:${good.port}/$name", good.payload.size.toLong(), null, "http://127.0.0.1:${good.port}/SHA256SUMS.txt"))
             Updater.start(android.content.Desk.context, release)
             waitFor("the refusal") { Updater.step is DeskStep.Failed }
             assertEquals(UpdateFailure.Unsigned, (Updater.step as DeskStep.Failed).failure)
@@ -124,14 +124,14 @@ class DeskParityToolsTest {
         assertEquals("unknownmotion_5.0.0-1_amd64.deb", installerName(names, "5.0.0", "Linux", "amd64", deb))
         assertNull(installerName(names + "UnknownMotion-5.0.0-linux-x64.AppImage", "5.0.0", "Linux", "amd64", null))
         assertNull(installerName(listOf("UnknownMotion-5.0.0-foss.apk"), "5.0.0", "Linux", "amd64", deb))
-        val json = """{"tag_name":"v5.0.0","html_url":"https://github.com/your-org/UnknownMotion/releases/tag/v5.0.0","assets":[
-            {"name":"UnknownMotion-5.0.0-macos-arm64.dmg","browser_download_url":"https://github.com/your-org/UnknownMotion/releases/download/v5.0.0/UnknownMotion-5.0.0-macos-arm64.dmg","size":123456789},
-            {"name":"SHA256SUMS.txt","browser_download_url":"https://github.com/your-org/UnknownMotion/releases/download/v5.0.0/SHA256SUMS.txt","size":300}]}"""
+        val json = """{"tag_name":"v5.0.0","html_url":"https://github.com/unknownmotion-ios/iosapp/releases/tag/v5.0.0","assets":[
+            {"name":"UnknownMotion-5.0.0-macos-arm64.dmg","browser_download_url":"https://github.com/unknownmotion-ios/iosapp/releases/download/v5.0.0/UnknownMotion-5.0.0-macos-arm64.dmg","size":123456789},
+            {"name":"SHA256SUMS.txt","browser_download_url":"https://github.com/unknownmotion-ios/iosapp/releases/download/v5.0.0/SHA256SUMS.txt","size":300}]}"""
         val release = parseRelease(json, "desktop")
         assertNotNull(release)
         if (DeskOs.mac && System.getProperty("os.arch") == "aarch64") {
             assertEquals("UnknownMotion-5.0.0-macos-arm64.dmg", release!!.apk!!.name)
-            assertEquals("https://github.com/your-org/UnknownMotion/releases/download/v5.0.0/SHA256SUMS.txt", release.apk!!.sums)
+            assertEquals("https://github.com/unknownmotion-ios/iosapp/releases/download/v5.0.0/SHA256SUMS.txt", release.apk!!.sums)
         }
         assertNull(parseRelease(json.replace("https://github.com/", "https://example.com/"), "desktop")?.apk)
     }

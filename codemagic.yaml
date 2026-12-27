@@ -18,6 +18,7 @@ workflows:
         AM_UNSIGNED: '1'
         AM_JOBS: '4'
         HOMEBREW_NO_AUTO_UPDATE: '1'
+        ORG_GRADLE_PROJECT_amLowMemory: 'true'
     cache:
       cache_paths:
         - $CM_BUILD_DIR/third_party/skia
@@ -32,6 +33,9 @@ workflows:
           xcodebuild -version
           cmake --version | head -n 1
           java -version
+          echo "memory: $(( $(sysctl -n hw.memsize) / 1073741824 )) GB, $(sysctl -n hw.ncpu) cores"
+          mkdir -p ~/.gradle
+          echo 'org.gradle.jvmargs=-Xmx10g -Dfile.encoding=UTF-8' >> ~/.gradle/gradle.properties
       - name: Build Skia unless it is cached
         script: |
           set -e

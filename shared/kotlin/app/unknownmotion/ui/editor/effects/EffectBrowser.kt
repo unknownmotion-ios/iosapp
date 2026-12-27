@@ -1171,7 +1171,7 @@ private fun AddedEffectsEmpty() {
         Text(stringResource(R.string.added_effect_empty_body), color = Am.OnDarkDim, fontSize = 14.sp)
         Text(stringResource(R.string.added_effect_safety), color = Am.OnDarkDim, fontSize = 14.sp)
         Text(stringResource(R.string.added_effect_guide), Modifier.handCursor().clickable {
-            runCatching { links.openUri("https://github.com/your-org/UnknownMotion-Community/blob/main/effects/README.md") }
+            runCatching { links.openUri("https://github.com/unknownmotion-ios/UnknownMotion-Community/blob/main/effects/README.md") }
         }.padding(vertical = 8.dp), color = Am.Accent, fontSize = 14.sp)
     }
 }

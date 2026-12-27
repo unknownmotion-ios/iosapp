@@ -48,7 +48,7 @@ class DeskUpdateSignedTest {
 
     private fun check(size: Long = 5000, listed: String? = sha): Result<String> {
         val source = FeedSource(base)
-        val release = Release("5.0.3", "https://github.com/your-org/UnknownMotion/releases/tag/v5.0.3")
+        val release = Release("5.0.3", "https://github.com/unknownmotion-ios/iosapp/releases/tag/v5.0.3")
         val apk = ApkAsset(name, source.asset("v5.0.3", name), size, listed, null, source.asset("v5.0.3", "update-manifest.json"))
         return runCatching { signedChecksum(TrustedHttp(source), release, apk, listOf(key)) }
     }

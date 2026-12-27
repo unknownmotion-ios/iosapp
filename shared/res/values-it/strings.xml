@@ -3385,7 +3385,7 @@
     <string name="timing_in">In</string>
     <string name="timing_out">Out</string>
     <string name="timing_change">Variazione</string>
-    <string name="update_ios_body">Scarica il nuovo .ipa da unknownmotion.invalid e installalo allo stesso modo in cui hai installato questo. I tuoi progetti restano.</string>
+    <string name="update_ios_body">Scarica il nuovo .ipa da github.com/unknownmotion-ios/iosapp e installalo allo stesso modo in cui hai installato questo. I tuoi progetti restano.</string>
     <string name="update_open_website">Apri il sito web</string>
     <string name="fx_bumpmap2_name">Mappa rilievo 2</string>
     <string name="fx_bumpmap2_description">Illumina il livello con un riflesso spostabile e una scelta di sei texture di superficie.</string>

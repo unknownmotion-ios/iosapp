@@ -1,7 +1,7 @@
 package app.unknownmotion.effects
 
-import app.unknownmotion.invalidpat.EffectMigration
-import app.unknownmotion.invalidpat.ForeignEffectIds
+import app.unknownmotion.compat.EffectMigration
+import app.unknownmotion.compat.ForeignEffectIds
 import app.unknownmotion.editor.PivotEngine
 import app.unknownmotion.engine.TEXT_SPACING_EFFECT
 import app.unknownmotion.engine.animatesTextSpacing

@@ -61,9 +61,9 @@ import app.unknownmotion.R
 import app.unknownmotion.Tier
 import app.unknownmotion.ui.HoldName
 
-internal const val HOME_PAGE ="https://github.com/your-org/UnknownMotion"
+internal const val HOME_PAGE = "https://github.com/unknownmotion-ios/iosapp"
 internal val UPDATE_HOME = if (app.unknownmotion.BuildConfig.TESTER) "$HOME_PAGE-Testing" else HOME_PAGE
-internal const val WEBSITE = "https://unknownmotion.invalid/"
+internal const val WEBSITE = HOME_PAGE
 
 internal const val LICENCES_ASSET = "licenses.txt"
 

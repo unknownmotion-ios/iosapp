@@ -1,4 +1,4 @@
-package app.unknownmotion.invalidpat
+package app.unknownmotion.compat
 
 object ForeignEffectIds {
     const val TEXT_SPACING = "com.alightcreative.effects.textspacing"

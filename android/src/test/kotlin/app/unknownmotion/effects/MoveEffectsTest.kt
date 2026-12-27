@@ -1,6 +1,6 @@
 package app.unknownmotion.effects
 
-import app.unknownmotion.invalidpat.EffectMigration
+import app.unknownmotion.compat.EffectMigration
 import app.unknownmotion.export.frameTimeMs
 import app.unknownmotion.model.Layer
 import app.unknownmotion.model.Scene

@@ -15,7 +15,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runSkikoComposeUiTest
-import app.unknownmotion.invalidpat.readFla
+import app.unknownmotion.compat.readFla
 import app.unknownmotion.desk.DeskApp
 import app.unknownmotion.desk.DeskAppState
 import app.unknownmotion.editor.EditorPanel

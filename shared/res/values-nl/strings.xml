@@ -3341,7 +3341,7 @@
     <string name="timing_in">In</string>
     <string name="timing_out">Uit</string>
     <string name="timing_change">Wijziging</string>
-    <string name="update_ios_body">Download de nieuwe .ipa van unknownmotion.invalid en installeer die op dezelfde manier als deze. Je projecten blijven bewaard.</string>
+    <string name="update_ios_body">Download de nieuwe .ipa van github.com/unknownmotion-ios/iosapp en installeer die op dezelfde manier als deze. Je projecten blijven bewaard.</string>
     <string name="update_open_website">Website openen</string>
     <string name="fx_bumpmap2_name">Bumpmap 2</string>
     <string name="fx_bumpmap2_description">Verlicht de laag met een verplaatsbare glans en een keuze uit zes oppervlaktestructuren.</string>

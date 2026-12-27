@@ -6,6 +6,8 @@ plugins {
 
 val nativeOut = providers.gradleProperty("amNativeOut").getOrElse(rootDir.resolve("build/native").path)
 
+val lowMemory = providers.gradleProperty("amLowMemory").orNull == "true"
+
 val pcStandins = listOf(
     "engine/DeskEngineThread.kt", "engine/DeskInterpolation.kt", "engine/DeskMosh.kt",
     "export/DeskExportStore.kt", "export/DeskVideoExport.kt", "export/DeskExportRun.kt", "export/DeskExportVerify.kt", "export/DeskAudioExport.kt",
@@ -162,6 +164,8 @@ kotlin {
             isStatic = false
             linkerOpts("-F$nativeOut/$sdk", "-framework", "AmEngine")
             freeCompilerArgs += "-Xbinary=sourceInfoType=libbacktrace"
+            freeCompilerArgs += "-Xbinary=bundleId=app.unknownmotion.shared"
+            if (lowMemory) freeCompilerArgs += "-Xdisable-phases=DevirtualizationAnalysis,DCEPhase"
         }
     }
     compilerOptions.freeCompilerArgs.addAll("-Xallow-kotlin-package", "-Xexpect-actual-classes")

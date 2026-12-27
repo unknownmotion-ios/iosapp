@@ -54,9 +54,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import app.unknownmotion.invalidpat.EffectMigration
-import app.unknownmotion.invalidpat.oldAlightImport
-import app.unknownmotion.invalidpat.withReimportTipShown
+import app.unknownmotion.compat.EffectMigration
+import app.unknownmotion.compat.oldAlightImport
+import app.unknownmotion.compat.withReimportTipShown
 import app.unknownmotion.effects.readAddedEffectUri
 import app.unknownmotion.editor.EditorState
 import app.unknownmotion.editor.MultiSelect

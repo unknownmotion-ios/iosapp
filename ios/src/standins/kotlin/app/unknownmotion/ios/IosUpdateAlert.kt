@@ -26,7 +26,7 @@ import app.unknownmotion.ui.home.UpdateAnswer
 import app.unknownmotion.ui.home.Updates
 import app.unknownmotion.ui.theme.Am
 
-private const val SITE = "https://unknownmotion.invalid/"
+private const val SITE = "https://github.com/unknownmotion-ios/iosapp/releases"
 
 @Composable
 internal fun IosUpdateAlert(settings: AppSettings) {

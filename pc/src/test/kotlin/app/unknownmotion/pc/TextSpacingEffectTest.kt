@@ -1,7 +1,7 @@
 package app.unknownmotion.pc
 
 import android.content.Desk
-import app.unknownmotion.invalidpat.ForeignEffectIds
+import app.unknownmotion.compat.ForeignEffectIds
 import app.unknownmotion.engine.EngineThread
 import app.unknownmotion.engine.TEXT_SPACING_EFFECT
 import app.unknownmotion.model.Scene

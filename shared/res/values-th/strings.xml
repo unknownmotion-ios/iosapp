@@ -3297,7 +3297,7 @@
     <string name="timing_in">อิน</string>
     <string name="timing_out">เอาต์</string>
     <string name="timing_change">เปลี่ยน</string>
-    <string name="update_ios_body">ดาวน์โหลด .ipa ใหม่จาก unknownmotion.invalid แล้วติดตั้งด้วยวิธีเดียวกับที่คุณติดตั้งตัวนี้ โปรเจกต์ของคุณจะยังอยู่</string>
+    <string name="update_ios_body">ดาวน์โหลด .ipa ใหม่จาก github.com/unknownmotion-ios/iosapp แล้วติดตั้งด้วยวิธีเดียวกับที่คุณติดตั้งตัวนี้ โปรเจกต์ของคุณจะยังอยู่</string>
     <string name="update_open_website">เปิดเว็บไซต์</string>
     <string name="fx_bumpmap2_name">บัมพ์แมป 2</string>
     <string name="fx_bumpmap2_description">ส่องแสงให้เลเยอร์ด้วยไฮไลต์ที่เลื่อนได้ และเลือกพื้นผิวได้หกแบบ</string>

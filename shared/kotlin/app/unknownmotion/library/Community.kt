@@ -731,7 +731,7 @@ private fun bundleScene(file: File, root: File): Scene? {
     return Importer(store, access = MediaAccess.forPhone(root)).import { file.inputStream() }.singleOrNull()?.let { store.load(it.id) }
 }
 
-fun addCommunityPreset(file: File, store: PresetStore, access: MediaAccess, migration: app.unknownmotion.invalidpat.EffectMigration? = null): String {
+fun addCommunityPreset(file: File, store: PresetStore, access: MediaAccess, migration: app.unknownmotion.compat.EffectMigration? = null): String {
     if (!file.isFile) throw IllegalArgumentException("Preset file does not exist")
     val size = file.length()
     if (size <= 0L || size > CommunityKind.Preset.maxBytes) {

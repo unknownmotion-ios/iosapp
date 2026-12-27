@@ -1,6 +1,6 @@
 package app.unknownmotion.userbugs1213
 
-import app.unknownmotion.invalidpat.EffectMigration
+import app.unknownmotion.compat.EffectMigration
 import app.unknownmotion.editor.applyPreset
 import app.unknownmotion.editor.applyPresetToLayers
 import app.unknownmotion.effects.EffectCatalog

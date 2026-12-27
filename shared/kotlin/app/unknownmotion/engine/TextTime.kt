@@ -1,6 +1,6 @@
 package app.unknownmotion.engine
 
-import app.unknownmotion.invalidpat.ForeignEffectIds
+import app.unknownmotion.compat.ForeignEffectIds
 import app.unknownmotion.model.FONT_AXIS
 import app.unknownmotion.model.XmlNode
 

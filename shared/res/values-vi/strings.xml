@@ -3297,7 +3297,7 @@
     <string name="timing_in">In</string>
     <string name="timing_out">Out</string>
     <string name="timing_change">Thay đổi</string>
-    <string name="update_ios_body">Tải .ipa mới từ unknownmotion.invalid và cài đặt theo đúng cách bạn đã cài bản này. Dự án của bạn vẫn còn nguyên.</string>
+    <string name="update_ios_body">Tải .ipa mới từ github.com/unknownmotion-ios/iosapp và cài đặt theo đúng cách bạn đã cài bản này. Dự án của bạn vẫn còn nguyên.</string>
     <string name="update_open_website">Mở trang web</string>
     <string name="fx_bumpmap2_name">Bản đồ lồi 2</string>
     <string name="fx_bumpmap2_description">Chiếu sáng lớp với điểm sáng di chuyển được và chọn một trong sáu kết cấu bề mặt.</string>

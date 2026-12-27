@@ -3341,7 +3341,7 @@
     <string name="timing_in">ইন</string>
     <string name="timing_out">আউট</string>
     <string name="timing_change">পরিবর্তন</string>
-    <string name="update_ios_body">unknownmotion.invalid থেকে নতুন .ipa ডাউনলোড করুন এবং এটি যেভাবে ইনস্টল করেছিলেন সেভাবেই ইনস্টল করুন। আপনার প্রজেক্ট থেকে যাবে।</string>
+    <string name="update_ios_body">github.com/unknownmotion-ios/iosapp থেকে নতুন .ipa ডাউনলোড করুন এবং এটি যেভাবে ইনস্টল করেছিলেন সেভাবেই ইনস্টল করুন। আপনার প্রজেক্ট থেকে যাবে।</string>
     <string name="update_open_website">ওয়েবসাইট খুলুন</string>
     <string name="fx_bumpmap2_name">বাম্প ম্যাপ ২</string>
     <string name="fx_bumpmap2_description">একটি সরানো যায় এমন হাইলাইট ও ছয়টি সারফেস টেক্সচারের যেকোনো একটি দিয়ে লেয়ারে আলো দেয়।</string>

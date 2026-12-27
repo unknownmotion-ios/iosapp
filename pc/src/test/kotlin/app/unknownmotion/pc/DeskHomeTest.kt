@@ -81,7 +81,7 @@ class DeskHomeTest {
     }
 
     private fun DeskAppState.ioUpdateAnswer() {
-        app.unknownmotion.ui.home.Updates.answer = app.unknownmotion.ui.home.UpdateAnswer.Available(app.unknownmotion.ui.home.Release("5.1.0", "https://github.com/your-org/UnknownMotion/releases/latest"), external = true)
+        app.unknownmotion.ui.home.Updates.answer = app.unknownmotion.ui.home.UpdateAnswer.Available(app.unknownmotion.ui.home.Release("5.1.0", "https://github.com/unknownmotion-ios/iosapp/releases/latest"), external = true)
     }
 
     private fun ComposeUiTest.settle(ms: Long = 600) { mainClock.advanceTimeBy(ms); waitForIdle() }

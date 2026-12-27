@@ -9,7 +9,7 @@ DATA = ROOT / "tools/alight_compat.json"
 FOREIGN = ROOT / "shared/assets/effects/foreign.json"
 EFFECTS = ROOT / "shared/assets/effects"
 PAGE = ROOT / "docs/ALIGHT_COMPATIBILITY.md"
-ISSUE = "https://github.com/your-org/UnknownMotion/issues/new?template=import_problem.yml"
+ISSUE = "https://github.com/unknownmotion-ios/iosapp/issues/new?template=import_problem.yml"
 LABELS = {"same": "Same look", "close": "Very close", "similar": "Similar, not identical", "unmeasured": "Converted, not compared yet", "none": "Not converted yet"}
 ORDER = ["same", "close", "similar", "unmeasured", "none"]
 

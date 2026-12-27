@@ -42,6 +42,11 @@ white Anton `UM` over two mint strokes on a deep ink gradient. The generator wri
 Anton is already bundled under SIL OFL 1.1 (`shared/assets/fonts/Anton/OFL.txt`). The generator requires Pillow and
 fontTools on the machine that regenerates icons; built icons are already present.
 
+The brand-facing palette entries in `shared/kotlin/app/unknownmotion/ui/theme/Am.kt` were retuned to the mark's mint and
+teal: bright `#37DCCB` on dark editor surfaces and deeper `#007269` on the light home/daylight surfaces. The previously
+hard-coded orange in the Settings customization illustration was updated too. Other colours in user-selectable presets
+and the colour swatches are deliberate app features and were not changed.
+
 ## Services and placeholders
 
 The upstream tree hard-codes its public website, GitHub release feed, update checker, community index and Discord/bug

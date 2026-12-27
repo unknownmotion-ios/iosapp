@@ -141,7 +141,7 @@ fun UnsupportedPhone(problem: String, onClose: () -> Unit) {
                 Action(stringResource(R.string.unsupported_requirements), filled = false) { runCatching { links.openUri(HOME_PAGE) } }
                 Action(stringResource(R.string.unsupported_copy), filled = false) {
                     val shown = facts ?: return@Action
-                    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("UnknownMotion", engineProblemDetails(version, shown, problem)))
+                    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Unknown Motion", engineProblemDetails(version, shown, problem)))
                     Toast.makeText(context, context.getString(R.string.unsupported_copied), Toast.LENGTH_SHORT).show()
                 }
                 Action(stringResource(R.string.report_button), filled = false) { if (facts != null) reporting = true }

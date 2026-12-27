@@ -25,7 +25,7 @@ object DeskNotify {
         val tray = java.awt.SystemTray.getSystemTray()
         val size = tray.trayIconSize.width.coerceAtLeast(16)
         val image = DeskWindow.icons.filter { it.getWidth(null) >= size }.minByOrNull { it.getWidth(null) } ?: DeskWindow.icons.lastOrNull() ?: return
-        val icon = java.awt.TrayIcon(image, "UnknownMotion").apply { isImageAutoSize = true }
+        val icon = java.awt.TrayIcon(image, "Unknown Motion").apply { isImageAutoSize = true }
         tray.add(icon)
         icon.displayMessage(title, text, java.awt.TrayIcon.MessageType.INFO)
         Thread.sleep(8000)

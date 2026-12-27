@@ -155,7 +155,7 @@ fun LookStep(settings: AppSettings, onContinue: () -> Unit) {
         Column(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(12.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
             SystemLook(settings, Modifier.widthIn(max = cardWidth).fillMaxWidth())
             Row(Modifier.widthIn(max = cardWidth).fillMaxWidth().weight(1f, fill = false), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                LookCard(settings, "UnknownMotion", app.unknownmotion.ui.theme.Palette.UnknownMotion, R.string.theme_light, Modifier.weight(1f))
+                LookCard(settings, "Unknown Motion", app.unknownmotion.ui.theme.Palette.UnknownMotion, R.string.theme_light, Modifier.weight(1f))
                 LookCard(settings, "Dark", app.unknownmotion.ui.theme.Palette.Dark, R.string.theme_dark, Modifier.weight(1f))
             }
         }

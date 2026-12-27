@@ -119,7 +119,7 @@ Leftovers | Stop-Process -Force
 ${'$'}run = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + ${'$'}msi + '"'), ('INSTALLDIR="' + ${'$'}folder.TrimEnd('\') + '"'), '/passive', '/norestart', '/L*v', ('"' + ${'$'}log + '"')) -Wait -PassThru
 Set-Content -LiteralPath ${'$'}result -Value ('exit ' + ${'$'}run.ExitCode)
 if (-not (Test-Path -LiteralPath ${'$'}launcher)) {
-    ${'$'}entry = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | Get-ItemProperty | Where-Object { ${'$'}_.DisplayName -eq 'UnknownMotion' -and ${'$'}_.InstallLocation } | Select-Object -First 1
+    ${'$'}entry = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | Get-ItemProperty | Where-Object { ${'$'}_.DisplayName -eq 'Unknown Motion' -and ${'$'}_.InstallLocation } | Select-Object -First 1
     if (${'$'}entry) { ${'$'}launcher = Join-Path ${'$'}entry.InstallLocation (Split-Path -Leaf ${'$'}launcher) }
 }
 if (Test-Path -LiteralPath ${'$'}launcher) { Start-Process -FilePath ${'$'}launcher } else { Set-Content -LiteralPath ${'$'}result -Value 'fail the app was installed but could not be found to open' }
@@ -191,7 +191,7 @@ internal object UpdateInstall {
                 if (!staging.mkdirs()) throw IOException("The update folder could not be made")
                 try {
                     run(listOf("tar", "-xzf", file.path, "-C", staging.path, "--no-same-owner"))
-                    val app = File(staging, "UnknownMotion")
+        val app = File(staging, "UnknownMotion")
                     if (!File(app, "bin/UnknownMotion").canExecute() || !File(app, "install.sh").isFile) throw IOException("The update is not an UnknownMotion folder")
                     swap(work, pid, app, site.target, "tarball", result, staging, listOf(staging))
                 } catch (e: Exception) {

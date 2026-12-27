@@ -5,7 +5,6 @@ workflows:
     max_build_duration: 120
     inputs:
       stage:
-        name: Stage
         description: Run skia once first, then app
         type: choice
         options:
@@ -13,7 +12,7 @@ workflows:
           - app
         default: skia
     environment:
-      xcode: 26.6
+      xcode: '26.6'
       java: 21
       vars:
         AM_UNSIGNED: '1'

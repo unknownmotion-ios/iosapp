@@ -5,11 +5,12 @@ workflows:
     max_build_duration: 120
     inputs:
       stage:
-        description: Run skia once first, then app
+        description: skia (once, first), debug (quick, slower app) or app (Release, heavy)
         type: choice
         options:
           - skia
           - app
+          - debug
         default: skia
     environment:
       xcode: '26.6'
@@ -18,7 +19,6 @@ workflows:
         AM_UNSIGNED: '1'
         AM_JOBS: '4'
         HOMEBREW_NO_AUTO_UPDATE: '1'
-        ORG_GRADLE_PROJECT_amLowMemory: 'true'
     cache:
       cache_paths:
         - $CM_BUILD_DIR/third_party/skia
@@ -55,7 +55,13 @@ workflows:
         script: |
           set -e
           if [ "${{ inputs.stage }}" = skia ]; then echo "Skia only"; exit 0; fi
-          AM_SKIA_LIBS="$PWD/third_party/skia/out/ios-device" sh ios/build.sh iphoneos Release
+          CONFIG=Debug
+          if [ "${{ inputs.stage }}" = app ]; then CONFIG=Release; export ORG_GRADLE_PROJECT_amLowMemory=true; fi
+          echo "Building $CONFIG"
+          ( while sleep 60; do echo "[still working $(date +%H:%M:%S)] load $(sysctl -n vm.loadavg) swap $(sysctl -n vm.swapusage)"; done ) &
+          BEAT=$!
+          trap 'kill $BEAT 2>/dev/null || true' EXIT
+          AM_SKIA_LIBS="$PWD/third_party/skia/out/ios-device" sh ios/build.sh iphoneos "$CONFIG"
           unzip -tq ios/build/UnknownMotion.ipa
           lipo ios/build/ipa/Payload/UnknownMotion.app/Frameworks/AmApp.framework/AmApp -verify_arch arm64
           lipo ios/build/ipa/Payload/UnknownMotion.app/Frameworks/AmEngine.framework/AmEngine -verify_arch arm64

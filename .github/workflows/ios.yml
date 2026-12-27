@@ -1,0 +1,94 @@
+name: ios
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner (xlarge has more memory but is always billed)
+        type: choice
+        options:
+          - macos-26
+          - macos-26-xlarge
+        default: macos-26
+      configuration:
+        description: Debug is quicker and needs less memory; Release is the one to install
+        type: choice
+        options:
+          - Release
+          - Debug
+        default: Release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unsigned-ipa:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 350
+    env:
+      CONFIGURATION: ${{ inputs.configuration }}
+      AM_UNSIGNED: '1'
+      AM_JOBS: '3'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: true
+      - name: Show the tools
+        id: tools
+        run: |
+          xcodebuild -version
+          cmake --version | head -n 1
+          echo "ninja $(ninja --version)"
+          echo "JAVA_HOME=$JAVA_HOME_21_arm64" >> "$GITHUB_ENV"
+          echo "xcode=$(xcodebuild -version | tr -cs 'A-Za-z0-9.' '-' | sed 's/-$//')" >> "$GITHUB_OUTPUT"
+          df -h /
+      - id: skia
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: third_party/skia
+          key: ios-skia-${{ steps.tools.outputs.xcode }}-${{ hashFiles('ios/skia.sh', 'ios/skia-args.gn', 'tools/build_skia.sh', 'tools/build_gn.sh', 'tools/skia_sync.py', 'tools/skia-patches/*.patch') }}
+      - name: Build Skia
+        if: steps.skia.outputs.cache-hit != 'true'
+        run: |
+          sh ios/skia.sh iphoneos
+          rm -rf third_party/skia/out/ios-device/obj third_party/gn-src
+          find third_party/skia -name .git -prune -exec rm -rf {} +
+          du -sh third_party/skia
+      - name: Save Skia for the next run
+        if: steps.skia.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: third_party/skia
+          key: ${{ steps.skia.outputs.cache-primary-key }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.konan
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: ios-gradle-${{ hashFiles('ios/build.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
+      - name: Build the app
+        run: AM_SKIA_LIBS="$PWD/third_party/skia/out/ios-device" sh ios/build.sh iphoneos "$CONFIGURATION"
+      - name: Check the IPA
+        run: |
+          APP=ios/build/ipa/Payload/UnknownMotion.app
+          unzip -tq ios/build/UnknownMotion.ipa
+          for bin in "$APP/UnknownMotion" "$APP/Frameworks/AmApp.framework/AmApp" "$APP/Frameworks/AmEngine.framework/AmEngine"; do
+            test -f "$bin"
+            lipo "$bin" -verify_arch arm64
+          done
+          test -f "$APP/assets/absent_bg.abg"
+          plutil -extract CFBundleIdentifier raw "$APP/Info.plist"
+          plutil -extract CFBundleShortVersionString raw "$APP/Info.plist"
+          ls -lh ios/build/UnknownMotion.ipa
+          shasum -a 256 ios/build/UnknownMotion.ipa
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: UnknownMotion-unsigned-${{ inputs.configuration }}
+          compression-level: 0
+          if-no-files-found: error
+          path: ios/build/UnknownMotion.ipa

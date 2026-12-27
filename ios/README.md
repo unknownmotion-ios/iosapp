@@ -15,3 +15,12 @@ The app icon generator is `icon.py`, which imports `../tools/icon/make_icon.py`.
 
 This host has not compiled the project: the analysis workspace was Windows. Treat the first macOS build as the first
 compile of the rebrand.
+
+## Build on GitHub instead of a Mac
+
+`.github/workflows/ios.yml` builds the unsigned `UnknownMotion.ipa` on a macOS runner. Once it is on the default branch of your
+own repository, open Actions > ios > Run workflow, then download the artifact from the finished run. The first run also builds
+Skia and is much slower than later ones, which reuse the cached copy. Sign the IPA with your own Apple ID (see "Installing on the
+iPad" in `SPIKE.md`) before installing it.
+
+On a Mac, `ios/skia.sh iphoneos` (or `iphonesimulator`) replaces the manual Skia steps and prints the folder for `AM_SKIA_LIBS`.

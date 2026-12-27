@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: macOS runner (xlarge has more memory but is always billed)
+        description: macOS runner (Intel and macos-26 are free for public repositories, xlarge is always billed)
         type: choice
         options:
+          - macos-26-intel
           - macos-26
           - macos-26-xlarge
-        default: macos-26
+        default: macos-26-intel
       configuration:
         description: Debug is quicker and needs less memory; Release is the one to install
         type: choice
@@ -43,7 +44,7 @@ jobs:
           xcodebuild -version
           cmake --version | head -n 1
           echo "ninja $(ninja --version)"
-          echo "JAVA_HOME=$JAVA_HOME_21_arm64" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=${JAVA_HOME_21_arm64:-$JAVA_HOME_21_X64}" >> "$GITHUB_ENV"
           echo "xcode=$(xcodebuild -version | tr -cs 'A-Za-z0-9.' '-' | sed 's/-$//')" >> "$GITHUB_OUTPUT"
           df -h /
       - id: skia
@@ -70,7 +71,7 @@ jobs:
             ~/.konan
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper
-          key: ios-gradle-${{ hashFiles('ios/build.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
+          key: ios-gradle-${{ runner.arch }}-${{ hashFiles('ios/build.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
       - name: Build the app
         run: AM_SKIA_LIBS="$PWD/third_party/skia/out/ios-device" sh ios/build.sh iphoneos "$CONFIGURATION"
       - name: Check the IPA
